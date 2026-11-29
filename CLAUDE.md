@@ -91,7 +91,7 @@ Static site, no build step. D3 v7.8.5 and three.js r149 from CDNs. Cloudflare Pa
 branch. `main` is the final version, live at https://cs171finalproject.pages.dev. The prototype
 branches are frozen and locked on GitHub so their links stay as they were: `Prototype1`,
 `prototype-2` and `prototype-3`, at `https://<branch>.cs171finalproject.pages.dev` (lowercased),
-also tagged `prototype-1`, `prototype-2`, `prototype-3`.
+also tagged `prototype-1-frozen`, `prototype-2-frozen`, `prototype-3-frozen`.
 
 `js/main.js` is a small runtime. Each chapter registers hooks:
 
