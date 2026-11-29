@@ -88,7 +88,10 @@ file at the end, where the reader explores rather than being told.
 ## Architecture
 
 Static site, no build step. D3 v7.8.5 and three.js r149 from CDNs. Cloudflare Pages deploys every
-branch; `main` is the graded V1 and is frozen.
+branch. `main` is the final version, live at https://cs171finalproject.pages.dev. The prototype
+branches are frozen and locked on GitHub so their links stay as they were: `Prototype1`,
+`prototype-2` and `prototype-3`, at `https://<branch>.cs171finalproject.pages.dev` (lowercased),
+also tagged `prototype-1`, `prototype-2`, `prototype-3`.
 
 `js/main.js` is a small runtime. Each chapter registers hooks:
 
@@ -152,7 +155,8 @@ Three people push to one branch, so stay in your own files.
   `css/balance.css`, `css/lineup.css`
 - **Shared — announce before editing:** `index.html`, `js/main.js`, `css/base.css`
 
-Branch off the current prototype branch, open a pull request into it, never into `main`.
+Branch off `main` and open a pull request into `main`. Never push to a prototype branch; they're
+locked, and their links are the record of each prototype.
 
 ---
 
