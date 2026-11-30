@@ -33,16 +33,6 @@
     <a href="#friends">Friends</a><a href="#balance">The scale</a><a href="#ladder">The answer</a>
     <a href="#clock">Verdict</a><a href="#file">Your file</a><a href="#methods">Methods</a>
   </nav>
-  <label class="you">I'm
-    <select id="you-age" data-age-picker aria-label="Your age group">
-      <option value="020" selected>20–24</option>
-      <option value="031">25–34</option>
-      <option value="038">35–44</option>
-      <option value="042">45–54</option>
-      <option value="049">55–64</option>
-      <option value="065">65+</option>
-    </select>
-  </label>
 </header>
 
 <main id="top">
@@ -81,8 +71,7 @@
       <div class="step" data-step="1"><p>By 2024–25 it was 35. <strong>Twenty-six minutes a day, gone.</strong></p><p class="stake">Twenty-six minutes a day is six and a half full days a year. Not six days of errands. Six days of being with people.</p></div>
       <div class="step" data-step="2"><p>Every age group lost some. Young people lost the most.</p></div>
       <div class="step" data-step="3">
-        <p>Find your own line.</p>
-        <p class="inline-age">Show me <select data-age-picker aria-label="Your age group"><option value="020" selected>20–24</option><option value="031">25–34</option><option value="038">35–44</option><option value="042">45–54</option><option value="049">55–64</option><option value="065">65+</option></select></p>
+        <p>Hover any line to read that age group.</p>
       </div>
     </div>
     <div class="viz" id="drop-viz" data-placeholder="Socializing by age, 2003–2025, stepped with scroll"></div>
@@ -109,7 +98,7 @@
   <!-- ===== Clue 3 · the empty chair (restored from prototype 2, Nov 29) ===== -->
   <section class="chapter" id="friends" data-chapter="friends" aria-labelledby="friends-title">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">Clue 3</p><h2 id="friends-title">The empty chair</h2><p>Across all ages, time with friends fell from 65 minutes a day in 2010 to 32 in 2024–25.</p><p class="scope-note">These numbers cover all ages 15 and older, whichever group you pick above. Time with friends includes activities beyond socializing.</p></div>
+      <div class="step" data-step="0"><p class="kicker">Clue 3</p><h2 id="friends-title">The empty chair</h2><p>Across all ages, time with friends fell from 65 minutes a day in 2010 to 32 in 2024–25.</p><p class="scope-note">These numbers cover all ages 15 and older. Time with friends includes activities beyond socializing.</p></div>
       <div class="step" data-step="1"><p>And it was going before anything closed. By 2019 it was already down to 43 minutes. The decline was underway before the pandemic.</p></div>
       <div class="step" data-step="2"><p>There is no annual estimate for 2020. By 2021, time with friends was 34 minutes a day. The missing year is a gap in the survey, not a day with nobody there.</p></div>
       <div class="step" data-step="3"><p>In 2024–25, the average was 32 minutes. Each figure stands for about one minute of an average day, not one person followed through the years.</p></div>
@@ -120,7 +109,7 @@
   <!-- ===== Clue 3, continued · who we spend time with (restored from prototype 2) ===== -->
   <section class="chapter" id="who" data-chapter="who">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">Clue 3</p><p>Not everyone left. Time with a spouse or partner didn't move — 158 minutes, then 157. Family held. Coworkers fell by 40 minutes. The people we lose are the ones we have to choose.</p><p class="scope-note">These numbers cover all ages 15 and older, whichever group you pick above.</p></div>
+      <div class="step" data-step="0"><p class="kicker">Clue 3</p><p>Not everyone left. Time with a spouse or partner didn't move — 158 minutes, then 157. Family held. Coworkers fell by 40 minutes. The people we lose are the ones we have to choose.</p><p class="scope-note">These numbers cover all ages 15 and older.</p></div>
     </div>
     <div class="viz" id="who-viz" data-placeholder="Who we spend time with, 2010–2025"></div>
   </section>
@@ -131,7 +120,7 @@
       <div class="step" data-step="0"><p class="kicker">Clue</p><h2>The day went quiet</h2><p>Take every waking hour of an average day for <span data-balance-band>20–24-year-olds</span> in 2010–11. Hours with other people on one side, hours alone on the other.</p></div>
       <div class="step" data-step="1"><p>Now 2024–25. Alone went from 4h13m to 5h37m. <span data-balance-moved>Three people</span> step off the "with others" side and stand alone.</p><p class="stake">Across a year, that's <strong>a month</strong> of other people's company, gone.</p></div>
       <div class="step" data-step="2"><p>It isn't only this age group. Time with other people fell for every age group BLS publishes.</p></div>
-      <div class="step" data-step="3"><p>Drag through the years yourself, or change your age group to weigh a different day.</p></div>
+      <div class="step" data-step="3"><p>Drag through the years yourself.</p></div>
     </div>
     <div class="viz" id="balance-viz" data-owner="Georgia · balance.js" data-placeholder="The balance scale"></div>
   </section>
@@ -217,7 +206,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<!-- Shared runtime: loads data, tracks scroll steps and the "I'm…" age -->
+<!-- Shared runtime: loads data, tracks scroll steps -->
 <script src="js/main.js"></script>
 <!-- One script per chapter. Each registers itself with story.chapter(...) -->
 <script src="js/ch-guess.js"></script>     <!-- Mariah -->

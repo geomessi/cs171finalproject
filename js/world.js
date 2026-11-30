@@ -93,7 +93,30 @@
       : new THREE.MeshPhysicalMaterial({ color: PAL.body, metalness: 0, roughness: 0.2, side: THREE.DoubleSide,
         iridescence: 0.9, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520], clearcoat: 0.6 }),
     stone: new THREE.MeshStandardMaterial({ color: '#E9D3B2', roughness: 1 }),
+    foot: new THREE.MeshStandardMaterial({ color: '#B99F80', roughness: 1 }),   // the stone in its own shade
   };
+  // Plant a stem in the sand. The sand is a painted backdrop and the 3D ground is invisible, so
+  // nothing darkens the ground where a stem meets it and the clocks look like they float. A flared,
+  // darker foot plus a soft dark disc on the ground under it fixes that at any window size.
+  let contactTex = null;
+  function plant(x, z, r) {
+    if (!contactTex) {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const g = c.getContext('2d'), grad = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.35, 'rgba(255,255,255,0.75)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grad; g.fillRect(0, 0, 128, 128);
+      contactTex = new THREE.CanvasTexture(c);
+    }
+    const gy = groundH(x, z);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(r * 1.0, r * 1.3, r * 0.3, 40), MAT.foot);
+    foot.position.set(x, gy + r * 0.02, z);
+    foot.castShadow = true; foot.receiveShadow = true;
+    const disc = new THREE.Mesh(new THREE.PlaneGeometry(r * 6, r * 6).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ color: PAL.shadow, map: contactTex, transparent: true, opacity: 0.8, depthWrite: false }));
+    disc.position.set(x, gy + 0.06, z);
+    disc.renderOrder = 1;
+    scene.add(foot, disc);
+  }
   function loadSurfaces() {
     const loader = new THREE.TextureLoader();
     loader.load('assets/desert.jpg', t => {
@@ -263,6 +286,7 @@
       grp.rotation.set(TILT, Math.atan2(-x, 30 - z) * 0.5, 0, 'YXZ');
       const tag = labelSprite(); tag.position.set(x, gy + ph + 5.5, z); tag.scale.set(10, 5, 1);
       scene.add(grp, plinth, tag);
+      plant(x, z, RS * 1.1 * sc);
       distant.push({ ctx: c.getContext('2d'), tex, k, tag, geos, melt: -1, age: null });
     });
   }
@@ -404,6 +428,7 @@
     plinth.position.set(CLOCK_XZ[0], baseY + (PLINTH - 1) / 2, CLOCK_XZ[1]);
     plinth.castShadow = true; plinth.receiveShadow = true;
     scene.add(plinth);
+    plant(CLOCK_XZ[0], CLOCK_XZ[1], RS * 1.1);
     clockGroup = new THREE.Group();
     clockGroup.position.set(CLOCK_XZ[0], clockY, CLOCK_XZ[1]);
     clockGroup.rotation.x = tiltNow;

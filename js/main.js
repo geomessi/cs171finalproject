@@ -184,7 +184,7 @@
       if (!first || first.querySelector('.scope-note')) return;
       const p = document.createElement('p');
       p.className = 'scope-note';
-      p.textContent = `These numbers are for ages ${name}, whichever group you pick above.`;
+      p.textContent = `These numbers are for ages ${name}.`;
       first.appendChild(p);
     });
   }
