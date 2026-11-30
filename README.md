@@ -1,6 +1,6 @@
 # The Case of the Shrinking Hour
 
-A scrollytelling detective story about where young Americans' social time went. In 2003–04, 20–24-year-olds spent about 61 minutes a day socializing; by 2024–25 it was 35. The site works the case exhibit by exhibit, using the BLS American Time Use Survey. The story runs as a case: a missing hour, four exhibits, a lineup of suspects and a verdict.
+A scrollytelling detective story about where young Americans' social time went. In 2003–04, 20–24-year-olds spent about 61 minutes a day socializing; by 2024–25 it was 35. Built on the BLS American Time Use Survey, the story runs as a case: a missing hour, four exhibits, a lineup of suspects and a verdict.
 
 **Live site:** https://cs171finalproject.pages.dev
 
