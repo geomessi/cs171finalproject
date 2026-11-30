@@ -6,7 +6,7 @@
  *   story.chapter('drop', {
  *     init(el, data) { ... },   // once, after data loads. el = the chapter's .viz div
  *     step(n, dir)  { ... },    // a text step scrolled into view (n = data-step, dir = 'down'|'up')
- *     age(code)     { ... },    // the reader changed "I'm…" (code like '103')
+ *     age(code)     { ... },    // the reader changed "I'm…" (code like '020')
  *     year(y)       { ... },    // another chapter moved the shared year (see story.setYear)
  *   });
  *
@@ -16,19 +16,19 @@
  * year. Whichever one the reader touches calls story.setYear(y, 'its-own-id'); every other chapter
  * gets year(y) and follows. Pass your own id so you don't hear your own change back.
  *
- * A chapter that is locked to one age group should say so: put data-scope="103" on its
+ * A chapter that is locked to one age group should say so: put data-scope="020" on its
  * <section> and this file adds the note under its text.
  *
  * Helpers on window.story:
  *   story.data            the parsed data/atus.json (see WORKPLAN.md for its shape)
  *   story.you             current age code from the "I'm…" menu
- *   story.ageName(code)   '103' -> '15–24'
+ *   story.ageName(code)   '020' -> '20–24'
  *   story.series(age, activity, day='00')   array of minutes per day, one per year (null = no estimate)
  *   story.avg(arr, [years])                 mean of arr over the given years, skipping nulls
  *   story.color(activity) CSS color var for an activity code, e.g. 'var(--c-social)'
  */
 (function () {
-  const AGES = { '000': 'All ages', '103': '15–24', '031': '25–34', '038': '35–44', '042': '45–54', '049': '55–64', '065': '65+' };
+  const AGES = { '000': 'All ages', '020': '20–24', '031': '25–34', '038': '35–44', '042': '45–54', '049': '55–64', '065': '65+' };
   const ACTIVITIES = {
     '600001': { name: 'Sleep & personal care', color: '--c-personal' },
     '600013': { name: 'Working', color: '--c-work' },
@@ -51,7 +51,7 @@
   const chapters = {};
   const story = {
     data: null,
-    you: '103',
+    you: '020',
     year: null,            // the shared year, once a chapter with a year control sets one
     AGES, ACTIVITIES, DAY_PARTS,
 

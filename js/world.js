@@ -60,7 +60,7 @@
   const TILT = 0.12;   // the clock tips its face slightly toward the viewer
   const HERO_TILT = 0.45;   // in the hero and the verdict it tips further, so an eye-level camera still sees the face
   const FAR_BASE = -6;      // the distant plinths reach down to here, so they stand in the painted dunes instead of floating
-  const WHO_BAND = { '000': ['000', 'all ages'], '103': ['020', '20–24'], '031': ['031', '25–34'], '038': ['038', '35–44'], '042': ['042', '45–54'], '049': ['049', '55–64'], '065': ['113', '65–74'] };
+  const WHO_BAND = { '000': ['000', 'all ages'], '020': ['020', '20–24'], '031': ['031', '25–34'], '038': ['038', '35–44'], '042': ['042', '45–54'], '049': ['049', '55–64'], '065': ['113', '65–74'] };
 
   // The world's own painterly palette (STYLEGUIDE.md, "The world"). Socializing keeps the site pink.
   const PAL = {
@@ -113,7 +113,7 @@
     MAT.stone.needsUpdate = true;
   }
 
-  let ready = false, starting = null, age = '103', year = 2003;
+  let ready = false, starting = null, age = '020', year = 2003;
   let renderer, scene, camera, sun, hemi, skyMat, clockGroup, mirrorClock, faceTex, faceCtx, grooves;
   let distant = [];
   let clockY = 4, deformables = [], walkers, walkerShadows, drips = [], ripples = [], pinkPool, clouds = [];
@@ -240,7 +240,7 @@
   }
 
   // ---------- distant clocks: every other age group's day, floating over the far dunes ----------
-  const ALL_AGES = ['000', '103', '031', '038', '042', '049', '065'];
+  const ALL_AGES = ['000', '020', '031', '038', '042', '049', '065'];
   const FAR_SPOTS = [[22, -112, 0.5], [64, -92, 0.46], [104, -124, 0.42], [-4, -158, 0.42], [50, -170, 0.4], [140, -100, 0.38]];
   function buildDistantClocks() {
     const SMALL = 512, k = SMALL / TEX;

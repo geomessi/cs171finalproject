@@ -231,7 +231,7 @@
     el.classList.add('world-card');
     el.innerHTML = `
       <div class="wc-panel">
-        <div class="wc-top"><span class="wc-year" id="wc-year">2003</span><span class="wc-age" data-you-label>15–24-year-olds</span></div>
+        <div class="wc-top"><span class="wc-year" id="wc-year">2003</span><span class="wc-age" data-you-label>20–24-year-olds</span></div>
         <dl class="wc-stats">
           <div><dt>Socializing</dt><dd class="soc" id="wc-soc">–</dd></div>
           <div><dt>Lost since 2003–04</dt><dd class="soc" id="wc-lost">–</dd></div>

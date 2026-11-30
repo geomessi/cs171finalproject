@@ -1,17 +1,17 @@
 /* The case · socializing by age, 2003–2025. Restored from prototype 2 (Nov 29), replacing the
  * tide-mark clock (still in git history: 1a91650). Each state supports reverse and fast scrolling. */
 (function () {
-  const ages = ['103', '031', '038', '042', '049', '065'];
+  const ages = ['020', '031', '038', '042', '049', '065'];
   const format = v => d3.format('.1f')(v).replace(/\.0$/, '');
-  const state = { step: 0, year: null, inspectAge: '103' };
+  const state = { step: 0, year: null, inspectAge: '020' };
   const HOWTO = 'Hover or tap a line to read a year. Keyboard: focus the chart, then ← / →.';
   let root, plot, svg, clip, gap, bridges, paths, labels, endpoints, cursor, input, summary, inspection, x, y, height;
   const average = (age, years) => story.avg(story.series(age, '600024'), years);
-  const primary = () => state.step === 3 ? story.you : '103';
-  const visibleAges = () => state.step >= 2 ? ages : ['103'];
+  const primary = () => state.step === 3 ? story.you : '020';
+  const visibleAges = () => state.step >= 2 ? ages : ['020'];
   function color(age) {
     if (state.step === 3 && age === story.you) return 'var(--accent)';
-    return age === '103' ? 'var(--c-social)' : 'var(--muted)';
+    return age === '020' ? 'var(--c-social)' : 'var(--muted)';
   }
   function inspect(year, age) { state.year = year; state.inspectAge = age || primary(); drawInspection(); }
   function drawInspection() {
@@ -55,7 +55,7 @@
       .attr('d', age => line(story.data.years.map((year,i) => [year, story.series(age,'600024')[i]])))
       .style('stroke', color).style('stroke-width', age => age === primary() ? 3 : 1.5)
       .interrupt().transition().duration(duration ? 450 : 0)
-      .style('opacity', age => state.step < 2 && age !== '103' ? 0 : age === primary() ? 1 : 0.55);
+      .style('opacity', age => state.step < 2 && age !== '020' ? 0 : age === primary() ? 1 : 0.55);
     paths.selectAll('path').filter(age => age === primary()).raise();
     // 2020: BLS published nothing. Mark the gap and bridge each visible line across it.
     story.gapMark(gap, x, 22, bottom);
@@ -91,11 +91,11 @@
       .attr('fill','none').style('stroke',d => color(d.age)).style('opacity',.65);
     lab.select('text').attr('x',x(2025)+21).attr('y',d => d.labelY+4).style('fill',d => color(d.age))
       .text(d => `${state.step===3 && d.age===story.you ? 'You · ':''}${story.ageName(d.age)}`);
-    summary.textContent = state.step===0 ? `${format(start)} min/day for ages 15–24 in 2003–04.`
+    summary.textContent = state.step===0 ? `${format(start)} min/day for ages 20–24 in 2003–04.`
       : `Ages ${story.ageName(age)}: ${format(start)} → ${format(end)} min/day. Down ${format(start-end)} min (${Math.round((start-end)/start*100)}%).`;
     input.attr('x',left).attr('y',20).attr('width',x(2025)-left).attr('height',bottom-20)
       .attr('aria-valuemax',state.step===0 ? 2004:2025)
-      .attr('aria-label',`Inspect annual socializing for ages ${story.ageName(state.step>=2 ? story.you:'103')}`);
+      .attr('aria-label',`Inspect annual socializing for ages ${story.ageName(state.step>=2 ? story.you:'020')}`);
     root.dataset.step=state.step; drawInspection();
   }
   story.chapter('drop', {
@@ -127,14 +127,14 @@
           inspect(year,nearest);
         })
         .on('pointerleave',function() { if (document.activeElement!==this) inspect(null); })
-        .on('focus',() => inspect(state.step===0 ? 2004:2025,state.step>=2 ? story.you:'103'))
+        .on('focus',() => inspect(state.step===0 ? 2004:2025,state.step>=2 ? story.you:'020'))
         .on('blur',() => inspect(null))
         .on('keydown',event => {
           const max=state.step===0 ? 2004:2025, now=state.year==null ? max:state.year;
           const changes={ArrowLeft:now-1,ArrowDown:now-1,ArrowRight:now+1,ArrowUp:now+1,Home:2003,End:max};
           if (event.key==='Escape') { inspect(null); return; }
           if (!(event.key in changes)) return;
-          event.preventDefault(); inspect(Math.max(2003,Math.min(max,changes[event.key])),state.step>=2 ? story.you:'103');
+          event.preventDefault(); inspect(Math.max(2003,Math.min(max,changes[event.key])),state.step>=2 ? story.you:'020');
         });
       new ResizeObserver(() => render()).observe(plot); render();
     },

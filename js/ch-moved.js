@@ -3,7 +3,7 @@
  * Owner: Chloe. Only this package edits this file.
  *
  * Opens on the diverging bar chart: change in minutes a day for every block of the day,
- * 2003–04 → 2024–25, ages 15–24. Scrolling on, every bar swings 90° around its zero point into
+ * 2003–04 → 2024–25, ages 20–24. Scrolling on, every bar swings 90° around its zero point into
  * a column, the blocks that aren't suspects fade away, and the suspects' columns slide into a
  * police lineup: a figure beside each column, against a height wall measured in the same minutes.
  * Scrolling further walks the view sideways from suspect to suspect. The last spot is empty: the
@@ -18,18 +18,18 @@
  *   1: "Round up the usual": the whole lineup
  *   2: Work, cleared        3: TV, cleared
  *   4: Sleep and chores grew (both lit)
- *   5: Games, the one that didn't walk: the bar switches from "other leisure" (15–24) to games (20–24)
+ *   5: Games, the one that didn't walk: the bar switches from "other leisure" to games (both ages 20–24)
  *   6: the empty spot: the phone isn't in the survey
  */
 (function () {
   const START = [2003, 2004], END = [2024, 2025];
-  const AGE = '103';
+  const AGE = '020';
   const SUSPECTS = [
     { id: 'work',   code: '600013', name: 'Work',   long: 'Working',               step: 2, verdict: 'CLEARED' },
     { id: 'tv',     code: '600025', name: 'TV',     long: 'Watching TV',           step: 3, verdict: 'CLEARED' },
     { id: 'sleep',  code: '600001', name: 'Sleep',  long: 'Sleep & personal care', step: 4, verdict: 'GREW' },
     { id: 'chores', code: '600003', name: 'Chores', long: 'Household chores',      step: 4, verdict: 'GREW' },
-    { id: 'games',  code: 'leis',   name: 'Games',  long: 'Games & computer for fun', pre: 'Other leisure & games', step: 5, verdict: "DIDN'T WALK", tag: 'ages 20–24' },
+    { id: 'games',  code: 'leis',   name: 'Games',  long: 'Games & computer for fun', pre: 'Other leisure & games', step: 5, verdict: "DIDN'T WALK", tag: '' },
     { id: 'phone',  code: null,     name: 'Phone',  long: 'Your phone',            step: 6, verdict: 'NOT MEASURED' },
   ];
   const LAST_STEP = 6;
@@ -136,13 +136,13 @@
     const width = Math.max(280, plot.clientWidth), height = Math.max(260, plot.clientHeight);
     const narrow = width < 450;
     const axisW = narrow ? 34 : 42, top = 22, floor = height - 62;
-    const y = d3.scaleLinear().domain([-40, 45]).range([floor - 6, top]);
+    const y = d3.scaleLinear().domain([-45, 50]).range([floor - 6, top]);
     const inner = width - axisW;
     const spO = inner / SUSPECTS.length;
     const spF = Math.max(spO, Math.min(220, inner * 0.56));
     // The diverging chart: names on the left, change along x
     const left = narrow ? 120 : 168, right = 40;
-    const x = d3.scaleLinear().domain([-40, 45]).range([left, width - right]);
+    const x = d3.scaleLinear().domain([-45, 50]).range([left, width - right]);
     const desc = [...BARS].sort((p, q) => q.d - p.d);
     const rows = d3.scaleBand().domain(desc.map(d => d.code)).range([top, floor + 18]).padding(0.28);
     // The flipped chart: 14 columns, smallest change on the left
@@ -187,7 +187,7 @@
     const fade = span(pos, 0.5, 0.6);       // non-suspects fade where they stand
     const filter = span(pos, 0.6, 0.76);    // then the suspects slide into lineup slots
     const enter = span(pos, 0.72, 0.88);    // figures, names and the phone arrive
-    const swap = span(pos, 4.35, 4.9);      // "other leisure" (15–24) becomes games (20–24)
+    const swap = span(pos, 4.35, 4.9);      // "other leisure" becomes games
     const hold = smooth(flip * 4);          // the year control only drives the bar chart
     if (flip > 0 && timer) { stop(); state.at = state.end; }
     const timed = flip <= 0.02;
@@ -313,14 +313,14 @@
   function alibiText() {
     if (state.step === 0) {
       const social = BARS.find(d => d.code === '600024');
-      return `Every block of the day, ages 15–24, 2003–04 → ${period(state.end)}. Socializing: <strong>${fmt(valueAt(social, state.at))} min/day</strong>.`;
+      return `Every block of the day, ages 20–24, 2003–04 → ${period(state.end)}. Socializing: <strong>${fmt(valueAt(social, state.at))} min/day</strong>.`;
     }
     if (state.step === LINEUP) return 'Five blocks of the day that could have taken the time, and one that the survey never measured. Each bar is change since 2003–04.';
     return SUSPECTS.filter(s => s.step === state.step).map(s => {
       if (!s.code) return `<strong>${s.long}</strong> · the survey has no phone category, so there's nothing to measure`;
       if (s.id === 'games') {
         const leis = BARS.find(d => d.code === 'leis');
-        return `<strong>${s.long}</strong> · ${Math.round(games.a)} → ${Math.round(games.b)} min/day (${fmt(games.d)}), ages 20–24. All other leisure, 15–24: ${fmt(leis.d)}`;
+        return `<strong>${s.long}</strong> · ${Math.round(games.a)} → ${Math.round(games.b)} min/day (${fmt(games.d)}). All other leisure: ${fmt(leis.d)}`;
       }
       const v = BARS.find(d => d.code === s.code);
       return `<strong>${s.long}</strong> · ${Math.round(v.a)} → ${Math.round(v.b)} min/day (${fmt(v.d)})`;
@@ -376,12 +376,12 @@
 
       root = document.createElement('div');
       root.className = 'moved-panel';
-      root.innerHTML = `<p class="moved-heading">What moved since 2003–04 <span class="chart-tag">Ages 15–24</span></p>
+      root.innerHTML = `<p class="moved-heading">What moved since 2003–04 <span class="chart-tag">Ages 20–24</span></p>
         <div class="sx-row"><div class="sx-chips" role="group" aria-label="Jump to a suspect"></div>
         <div class="sx-time"><button type="button" class="sx-play"></button><input type="range" min="${FIRST}" max="${LAST}" step="1" aria-label="End period"><output class="year-big"></output></div></div>
         <div class="moved-plot"></div>
         <div class="sx-foot"><p class="sx-alibi" aria-live="polite"></p><button type="button" class="sx-next"></button></div>
-        <p class="moved-caption">American Time Use Survey, BLS. Change in minutes a day, 2003–04 → 2024–25, each end an average of two survey years. Ages 15–24, except games: BLS doesn't publish it for 15–24, so that bar is 20–24. ATUS has no phone category.</p>`;
+        <p class="moved-caption">American Time Use Survey, BLS. Change in minutes a day, 2003–04 → 2024–25, each end an average of two survey years. Ages 20–24. ATUS has no phone category.</p>`;
       el.append(root);
       howto = story.howto(root, 'Press play to run the years, then keep scrolling to line up the suspects.');
       root.prepend(root.querySelector('.chart-howto'));
@@ -417,7 +417,7 @@
       labels = clipped.append('g');
       axis = svg.append('g').attr('class', 'sx-axis').attr('aria-hidden', 'true');
       const list = BARS.map(d => `${d.name} ${fmt(d.d)}`).join(', ');
-      svg.attr('aria-label', `Change in minutes per day, 2003–04 to 2024–25, ages 15–24: ${list}. The suspects then stand in a lineup: work, TV, sleep, chores, games (ages 20–24, ${fmt(games.d)}), and an empty spot for the phone, which the survey doesn't measure.`);
+      svg.attr('aria-label', `Change in minutes per day, 2003–04 to 2024–25, ages 20–24: ${list}. The suspects then stand in a lineup: work, TV, sleep, chores, games (${fmt(games.d)}), and an empty spot for the phone, which the survey doesn't measure.`);
 
       const resize = () => { layout(); readScroll(); render(); };
       new ResizeObserver(resize).observe(plot);

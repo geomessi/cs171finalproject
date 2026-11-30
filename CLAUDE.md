@@ -21,11 +21,11 @@ planning is the time that's gone.
 people do less of it.*
 
 **The beats, in order:**
-1. Young people used to spend about an hour a day with other people. Now it's 36 minutes.
-2. They're not busier. Work down 18 min/day, TV down 34 — **52 minutes handed back** — and
+1. 20–24-year-olds used to spend about an hour a day with other people (61 min). Now it's 35.
+2. They're not busier. Work down 10 min/day, TV down 32 — **42 minutes handed back** — and
    socializing fell anyway.
-3. They didn't spend it on fun either. Total leisure fell too, 333 → 305. It went to **sleep
-   (+39) and chores (+18)**.
+3. They didn't spend it on fun either. Total leisure fell too, 317 → 280. It went to **sleep
+   (+45), chores (+25)** and games (29 → 60).
 4. Phones are the suspect everyone names and we can't convict them: ATUS has **no phone
    category**, so phone time is scattered across every activity. We say this on the page.
 5. **The ladder** (the payoff): sort company by how much has to be arranged before you see that
@@ -53,14 +53,23 @@ All from `data/atus.json`. Re-derive before changing any figure in copy; don't t
 | Family elsewhere | 61 → 43 | −30% |
 | Friends | 64 → 32 | −50% |
 
-**Ages 15–24, 2003–04 → 2024–25:** socializing 59 → 36 (−23, −39%) · work −18 · TV −34 ·
-sleep & personal care +39 · chores +18 · other leisure +29 · total leisure 333 → 305.
+**The story follows ages 20–24** (code `020`): the youngest group BLS publishes for every activity,
+games included, and for time alone vs. with others. Companion series (friends, coworkers…) are all
+ages only. Don't mix in 15–24 (`103`): it has no games and no alone/with-others data.
 
-**Other:** weekdays 50 → 28 (−44%), weekends 80 → 54 (−33%) · parents −6 vs. no kids −13 (weekends
-−4 vs −17) · alone, 20–24: 4h13m → 5h37m, peak 2021 at 6h44m · games/computer, 20–24: 29 → 60.
+**Ages 20–24, 2003–04 → 2024–25:** socializing 61 → 35 (−26, −43%) · work −10 · TV −32 ·
+sleep & personal care +45 · chores +25 · games 29 → 60 · other leisure +21 · total leisure 317 → 280.
+
+**Age check** (does a claim hold for other ages?): socializing fell and time alone rose for every
+age. Work fell only under 35; TV rose for 55+. So the suspects hold for young people only.
+Weekday/weekend splits aren't published for 20–24.
+
+**Other:** alone, 20–24: 4h13m → 5h37m, peak 2021 at 6h44m · with others, 20–24: −117 min/day.
+Friends, all ages: 64 (2010–11) → 46 (2018–19) → 32, so most of it went before COVID; coworkers
+148 → 141 → 108, mostly after.
 
 **In human time** (use these — "23 minutes a day" lands as nothing, "six days a year" lands):
-15–24 socializing −23 min/day = **six full days a year** · 20–24 time with others −117 min/day =
+20–24 socializing −26 min/day = **six and a half days a year** · 20–24 time with others −117 min/day =
 **a month a year** · friends −32 min/day = **eight days a year**, leaving under one evening a week.
 
 ---

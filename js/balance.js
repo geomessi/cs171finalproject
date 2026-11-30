@@ -9,10 +9,10 @@
  * - The 24 tiny figures split between the pans in proportion to the minutes, so each figure is
  *   about 1/24 of waking time. "With others" figures stand in groups of three; "alone" figures apart.
  * - Steps show two-year averages (2010–11, then 2024–25); the slider shows single years.
- * - Age band follows the "I'm…" menu (the "who with" bands differ: 15–24 → 20–24, 65+ → 65–74).
+ * - Age band follows the "I'm…" menu (the "who with" bands differ for 65+: 65–74).
  */
 (function () {
-  const BAND = { '000': ['000', 'all ages', 'Americans'], '103': ['020', '20–24', '20–24-year-olds'], '031': ['031', '25–34', '25–34-year-olds'], '038': ['038', '35–44', '35–44-year-olds'], '042': ['042', '45–54', '45–54-year-olds'], '049': ['049', '55–64', '55–64-year-olds'], '065': ['113', '65–74', '65–74-year-olds'] };
+  const BAND = { '000': ['000', 'all ages', 'Americans'], '020': ['020', '20–24', '20–24-year-olds'], '031': ['031', '25–34', '25–34-year-olds'], '038': ['038', '35–44', '35–44-year-olds'], '042': ['042', '45–54', '45–54-year-olds'], '049': ['049', '55–64', '55–64-year-olds'], '065': ['113', '65–74', '65–74-year-olds'] };
   const F = 24;                       // figures shared between the pans
   const W = 600, H = 560, PX = 300, PY = 168, ARM = 214, DROP = 150, GROUND = 478;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +20,7 @@
   const words = ['No one', 'One person', 'Two people', 'Three people', 'Four people', 'Five people', 'Six people', 'Seven people', 'Eight people'];
 
   let svg, beam, panL, panR, tagL, tagR, stringsL, stringsR, yearText, bandText, slider, out;
-  let age = '103', theta = 0, mode = { kind: 'period', years: [2010, 2011] };
+  let age = '020', theta = 0, mode = { kind: 'period', years: [2010, 2011] };
 
   function minutes(years) {
     const [band] = BAND[age] || BAND['000'];
