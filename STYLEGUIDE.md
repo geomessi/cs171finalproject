@@ -39,7 +39,7 @@ The mood board images are reference only. Don't put them on the site, and don't 
 | `--sheen` | pearl gradient | A thin highlight edge on the socializing wedge. Nowhere else. |
 | `--sand` (`--accent`) | `#D8C2A0` | The reader: the "I'm…" menu, your guess, your age group's line. |
 | `--c-more` | `#8FD8CB` | Time gained, in the diverging chart. |
-| `--c-less` | same as socializing | Time lost, in the diverging chart. |
+| `--c-less` | `#E9765F` | Time lost, in the diverging chart. Not pink: pink means socializing only. |
 
 ### Activities
 

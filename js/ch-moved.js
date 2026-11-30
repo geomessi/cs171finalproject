@@ -376,7 +376,7 @@
 
       root = document.createElement('div');
       root.className = 'moved-panel';
-      root.innerHTML = `<p class="moved-heading">What moved since 2003–04 <span class="chart-tag">Ages 20–24</span></p>
+      root.innerHTML = `<p class="moved-heading">Work and TV gave time back; sleep and chores grew <span class="chart-tag">Ages 20–24</span></p>
         <div class="sx-row"><div class="sx-chips" role="group" aria-label="Jump to a suspect"></div>
         <div class="sx-time"><button type="button" class="sx-play"></button><input type="range" min="${FIRST}" max="${LAST}" step="1" aria-label="End period"><output class="year-big"></output></div></div>
         <div class="moved-plot"></div>

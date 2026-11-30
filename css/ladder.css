@@ -4,7 +4,8 @@
 .ladder-viz svg { flex: 1 1 auto; min-height: 0; }
 
 .ld-year { font: 600 30px var(--display) !important; font-variation-settings: "SOFT" 100; fill: var(--ink) !important; font-variant-numeric: tabular-nums; }
-.ld-head-left { font: 10px var(--mono) !important; letter-spacing: .09em; fill: var(--muted) !important; }
+.ld-head-left { font: 19px var(--mono) !important; letter-spacing: .06em; fill: var(--muted) !important; }
+.ld-head-sub { font-size: 16px !important; letter-spacing: .02em; }
 .ld-axis { stroke: var(--line); stroke-width: 1.5; }
 .ld-axis-head { fill: var(--line); }
 
@@ -45,6 +46,6 @@
   .ld-why { font-size: 15px !important; }
   .ld-mins { font-size: 16px !important; }
   .ld-pct { font-size: 19px !important; }
-  .ld-head-left { font-size: 13px !important; letter-spacing: .04em; }
+  .ld-head-left { letter-spacing: .04em; }
   .ladder-note { font-size: 11px; }
 }
