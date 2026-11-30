@@ -69,6 +69,17 @@
     render();
   }
 
+  // Whole day → one hour, then one nudge of the hand, 60 → 52 → 60, the first time: it starts full, and shrinks.
+  let armed = false, opening = 0;
+  function openHour() {
+    zoom(true, 1600);
+    if (!nudged && !reduceMotion && root.dataset.touched !== 'true') {
+      nudged = true;
+      setTimeout(() => d3.transition().duration(1400).ease(d3.easeSinInOut)
+        .tween('nudge', () => k => { if (root.dataset.touched !== 'true') { guess = Math.round(HOUR - 8 * Math.sin(k * Math.PI)); render(); } }), 1800);
+    }
+  }
+
   // ----- the flight from the 3D clock into the card -----
   // Scroll progress p runs 0 → 1 as the card slides up to its sticky spot. Until LAND the 3D clock flies
   // (world.js); by SWAP this chart has faded in on top of it, then it fades the dial into the site's colors.
@@ -86,6 +97,10 @@
     svg.style('opacity', p >= 1 ? null : Math.max(0, Math.min(1, (p - LAND) / (SWAP - LAND))));
     const nq = p >= 1 ? 1 : Math.max(0, (p - SWAP) / (1 - SWAP));
     if (nq !== q) { q = nq; drawDay(); }
+    // The day opens into the hour only once the dial has landed, so the reader sees the pink hour fill the circle.
+    if (armed && q >= 1 && !zoomed && !opening) opening = setTimeout(() => { opening = 0; openHour(); }, 250);
+    // Flying back up resets it to the whole day (unless they've already guessed), so it plays again on the way down.
+    if (p < LAND && zoomed && !revealed && root.dataset.touched !== 'true') { clearTimeout(opening); opening = 0; zoom(false, 0); }
     // The card's frosted glass stays clear while the clock flies in, so the clock isn't blurred behind it.
     card.style.background = q >= 1 ? '' : `color-mix(in srgb, var(--surface) ${80 * q}%, transparent)`;
     card.style.backdropFilter = card.style.webkitBackdropFilter = q >= 1 ? '' : `blur(${14 * q}px)`;
@@ -291,15 +306,11 @@
       if (gFace) world.onFrame(flyFrame);
       drawDay(); render();
     },
-    // The opener already showed the whole day and named the hour, so the guess goes straight to the hour.
+    // The dial lands showing the whole day, then the pink hour opens up to fill the circle (see flyFrame).
+    // Without the 3D world there's no flight, so it opens straight away.
     step() {
-      zoom(true, 1600);
-      // One nudge of the hand, 60 → 52 → 60, the first time the dial is on screen: it starts full, and shrinks.
-      if (!nudged && !reduceMotion && root.dataset.touched !== 'true') {
-        nudged = true;
-        setTimeout(() => d3.transition().duration(1400).ease(d3.easeSinInOut)
-          .tween('nudge', () => k => { if (root.dataset.touched !== 'true') { guess = Math.round(HOUR - 8 * Math.sin(k * Math.PI)); render(); } }), 1800);
-      }
+      armed = true;
+      if (!gFace || q >= 1) openHour();
     },
     age() { guess = HOUR; revealed = false; drawDay(); render(); },
   });

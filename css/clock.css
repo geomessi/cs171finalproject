@@ -118,6 +118,8 @@ html.hero-visible .topbar { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .poster { animation: none; } }
 
 /* The list: a key beside the clock. Each name carries its slice's color. */
+/* While the opener plays, the page stays at the top; scrolling steps the sequence instead (clock.js) */
+html.op-lock, html.op-lock body { overflow: hidden; overscroll-behavior: none; }
 .op-labels { list-style: none; margin: 4px 0 0; padding: 0; display: none; }
 .op-labels.on { display: block; }
 .op-labels li { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; width: max-content;

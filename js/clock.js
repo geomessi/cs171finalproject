@@ -283,13 +283,19 @@
   // Hero opener: a ~12-second title sequence that plays by itself.
   // A DAY → 24 HOURS → 1,440 MINUTES → the clock turns into view, only pink lit → AN HOUR → 60 MINUTES
   // → "Some of those minutes have gone missing" (one pink drop falls) → the title.
-  // Any scroll, key, click or touch skips to the end. It plays once per visit; ↺ replays it.
+  // While it plays the page is locked at the top: each scroll (wheel, swipe, ↓/Space/PageDown, click)
+  // moves it on one beat instead of skipping it, and normal scrolling returns once it ends.
+  // Left alone it plays by itself. It plays once per visit; ↺ replays it.
   function heroOpener() {
     const box = document.querySelector('.opener');
     if (!box) return;
     const sub = box.querySelector('.op-sub'), word = box.querySelector('.op-word'), after = box.querySelector('.op-after');
     const fmt = n => Math.round(n).toLocaleString('en-US');
     let timers = [], raf = 0, playing = false, waiting = false;
+    let beats = [], next = 0;   // the timeline: [{ t, fn }] in ms, and the index of the next beat to run
+    let locked = false, unlockPending = false, gesture = 0;   // gesture: timer id while a swipe is still coasting
+    const html = document.documentElement;
+    function lock(on) { locked = on; unlockPending = false; html.classList.toggle('op-lock', on); }
 
     function say(text) {   // the small line above the big word: fades rather than snapping
       if (sub.textContent === text) return;
@@ -325,7 +331,26 @@
       };
       tick(t0);   // draw the first number now, so the old word never flashes
     }
-    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const at = (ms, fn) => beats.push({ t: ms, fn });
+    // Run beat i now. Beats are scheduled from `base` (the time of the last beat run), so skipping ahead
+    // shifts the rest of the timeline instead of letting the old timers fire on top of it.
+    function runBeat(i) { next = i + 1; beats[i].fn(); }
+    function schedule(base) {
+      timers.forEach(clearTimeout); timers = [];
+      for (let i = next; i < beats.length; i++) {
+        const k = i;
+        timers.push(setTimeout(() => { if (playing && next === k) runBeat(k); }, Math.max(0, beats[k].t - base)));
+      }
+    }
+    // One step forward: the next beat, plus any that follow within 400ms (they belong to the same moment).
+    function advance() {
+      if (playing) {
+        if (next >= beats.length) return;
+        const T = beats[next].t;
+        while (playing && next < beats.length && beats[next].t <= T + 400) runBeat(next);
+        if (playing) schedule(beats[next - 1].t);
+      } else if (waiting) drip();   // from the reveal, the next scroll brings the poster
+    }
 
     // The list: a key beside the clock, each name with its slice's color, so the eye goes from word to slice.
     const LIST = [['Sleep', '600001'], ['Work', '600013'], ['TV', '600025'], ['School', '600016'], ['Chores', '600003'], ['Socializing', '600024']];
@@ -467,12 +492,15 @@
       world.intro({ away: false, focus: false, labels: false }); world.leak(true);   // the poster screen: a clean face, no labels
       box.classList.remove('center', 'reveal'); box.classList.add('done');
       try { sessionStorage.setItem('opener-seen', '1'); } catch (e) { /* private mode */ }
+      // Scrolling comes back, but not mid-swipe: a trackpad's coasting would otherwise fling the page.
+      if (locked) { if (gesture) unlockPending = true; else lock(false); }
     }
     function play() {
       playing = true; waiting = false; box.classList.remove('done', 'reveal', 'ask'); box.classList.add('center');
       say(''); after.textContent = ''; word.textContent = ''; labelsOn(false);
       world.leak(false); world.intro({ away: true, focus: false, snap: true, labels: false });
-      scrollTo(0, 0);
+      scrollTo(0, 0); lock(true);
+      beats = []; next = 0;
       at(300,   () => show('A DAY'));
       at(1800,  () => { show('24 HOURS'); count(1, 24, 'HOURS', 700); });
       at(3300,  () => { show('1,440 MINUTES'); count(24, 1440, 'MINUTES', 900); });
@@ -491,20 +519,47 @@
       at(t + 4500,  () => { say(''); word.textContent = ''; word.classList.remove('soc'); });
       at(t + 5100,  () => { say('Today, some of those minutes'); });
       at(t + 6300,  reveal);
+      schedule(0);
     }
 
     // Labels come back once the hero is gone, for the chapters that read the clock.
     new IntersectionObserver(([e]) => world.intro({ labels: e.intersectionRatio < 0.2 }), { threshold: [0, 0.2, 1] })
       .observe(document.getElementById('hero'));
 
-    // Skip on the reader's first move, but only while it's playing.
-    // A move during the sequence skips ahead to the reveal (not past it); scrolling on from the reveal brings the title.
-    const skip = () => { if (playing) reveal(); };
+    // Scroll input while locked steps the sequence instead of moving the page.
+    // A swipe and its coasting count as one gesture (it ends after 250ms of quiet); a long, continuous
+    // scroll still moves on, one beat every 900ms.
+    let lastStep = 0, touchY = null;
+    function nudge() {
+      const now = performance.now();
+      if (!gesture || now - lastStep > 900) { lastStep = now; advance(); }
+      clearTimeout(gesture);
+      gesture = setTimeout(() => { gesture = 0; if (unlockPending) lock(false); }, 250);
+    }
+    addEventListener('wheel', e => {
+      if (!locked) return;
+      e.preventDefault();
+      if (e.deltaY > 0) nudge();
+    }, { passive: false });
+    addEventListener('touchstart', e => { if (locked) touchY = e.touches[0].clientY; }, { passive: true });
+    addEventListener('touchmove', e => {
+      if (!locked) return;
+      e.preventDefault();
+      if (touchY != null && touchY - e.touches[0].clientY > 40) { touchY = null; nudge(); }   // a swipe up = scrolling down
+    }, { passive: false });
+    addEventListener('touchend', () => { touchY = null; if (unlockPending && !gesture) lock(false); }, { passive: true });
+    addEventListener('keydown', e => {
+      if (!locked || (e.target.closest && e.target.closest('button, a, select, input, textarea'))) return;
+      if (['ArrowDown', 'PageDown', ' ', 'Spacebar', 'Enter'].includes(e.key)) { e.preventDefault(); advance(); }
+      else if (['ArrowUp', 'PageUp', 'Home', 'End'].includes(e.key)) e.preventDefault();
+    });
+    addEventListener('pointerdown', e => {
+      if (!locked || e.pointerType === 'touch') return;   // a touch is handled as a swipe above
+      if (e.target.closest && e.target.closest('.op-replay, a, button, select, input')) return;
+      advance();
+    });
+    // Fallback, if something scrolled the page anyway (e.g. a scrollbar drag before the lock took).
     addEventListener('scroll', () => { if (waiting && scrollY > 30) finish(); }, { passive: true });
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, e => {
-      if (e.target.closest && e.target.closest('.op-replay')) return;
-      skip();
-    }, { passive: true }));
     document.querySelector('.op-replay').addEventListener('click', play);
 
     let seen = false;
