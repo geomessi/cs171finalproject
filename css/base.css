@@ -22,9 +22,9 @@
   /* Activities. Socializing is the only luminous color; everything else stays at dusk. */
   --c-social: #FF8DB8;
   --c-personal: #34466A;  /* sleep & personal care: the night wedge */
-  --c-work: #7C6B45;
-  --c-edu: #66603F;
-  --c-home: #594F47;
+  --c-work: #9A7A3E;     /* ochre */
+  --c-edu: #3E6F73;      /* teal */
+  --c-home: #7B4A3A;     /* terracotta */
   --c-care: #4F463F;
   --c-shop: #4A453F;
   --c-eat: #40604A;
@@ -64,6 +64,12 @@ h2 { font-size: clamp(26px, 3.4vw, 38px); }
 .hero-title-visible .brand { opacity: 0; pointer-events: none; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
 .topbar nav a { color: var(--muted); text-decoration: none; }
+/* Links appear as their chapter is reached; the current one is lit (main.js updateNav). */
+.topbar nav a { display: none; position: relative; padding-bottom: 3px; }
+.topbar nav a.seen { display: inline; animation: nav-in .4s ease; }
+.topbar nav a.now { color: var(--ink); }
+.topbar nav a.now::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--sand); }   /* sand = "you": you are here. Pink is kept for socializing only. */
+@keyframes nav-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 .topbar nav a:hover { color: var(--ink); }
 .you { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .you select { font: 500 13px var(--body); background: var(--surface); color: var(--ink); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 10px; }
@@ -187,3 +193,56 @@ html.has-world .step { background: color-mix(in srgb, var(--surface) 72%, transp
   .chapter .viz { top: 52px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* The case tag: who every chart is about and where the numbers come from, said once, always in view.
+   Charts only label exceptions (e.g. "All ages"). Links to the methods. */
+.case-tag { margin-left: auto; font: 12px var(--mono); letter-spacing: .03em; color: var(--muted); text-decoration: none; white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.case-tag::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sand); margin-right: 8px; vertical-align: 1px; }
+.case-tag:hover { color: var(--ink); }
+@media (max-width: 820px) { .case-tag { font-size: 11px; padding: 3px 8px; } }
+
+/* Story text sits straight on the desert, like the opener and the guess: no cards. The scene is veiled
+   behind the evidence chapters, and a soft shadow keeps every line readable over it. */
+html.has-world .step { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; padding: 0; }
+html.has-world .chapter .step { text-shadow: 0 1px 3px rgba(8,10,30,.65), 0 2px 24px rgba(8,10,30,.55); }
+html.has-world .chapter .step h2 { font-size: clamp(34px, 3.6vw, 56px); color: #fffaf2; margin-bottom: 12px; }
+html.has-world .chapter .step p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; }
+/* Exhibit labels: the case-file stamp above each chapter, in the poster's typewriter type. */
+.kicker.exhibit { display: inline-block; margin: 0 0 14px; padding: 4px 10px 3px; border: 1.5px solid currentColor; border-radius: 3px;
+  font: 600 12px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--sand); text-shadow: none;
+  transform: rotate(-1.2deg); }
+@media (max-width: 820px) {
+  html.has-world .step { background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 14px 16px; border-radius: 10px; }   /* phones: text sits over the chart, so it keeps a backing */
+}
+
+/* A quiet second tag beside an exhibit stamp: plain small caps, no box. */
+.kicker.new-evidence { display: inline-block; margin: 0 0 14px 12px; padding: 0; border: 0; background: none;
+  color: var(--muted); font: 600 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; text-shadow: none;
+  vertical-align: 6px; }
+.kicker.new-evidence::before { content: '+ '; color: var(--sand); }
+
+/* Exhibit C: scrolling steps the chairs through the years; the extra period menu was a second driver. */
+#friends .friends-control { display: none; }
+.ladder-heading { margin: 0 0 8px; font: 600 14px var(--body); color: var(--ink); }
+
+/* A reader-driven moment gets its own space: set apart from the story steps, with a quiet "Your turn" tag. */
+.step.step-explore { margin-top: 40vh; margin-bottom: 30vh; }
+.step-explore .explore-tag { display: inline-block; margin: 0 0 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--sand);
+  color: var(--sand); font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.step-explore h2 { margin: 0 0 8px; }
+/* "New evidence" lives in the headline now, not a separate tag: a quieter lead-in in sand. */
+h2 .h-lead { color: var(--sand); }
+
+/* Outside the story: the data file and methods sit apart, at the right, always available and never "revealed". */
+.nav-aside { margin-left: auto; display: flex; gap: 14px; font: 12px var(--mono); }
+.nav-aside a { color: var(--muted); text-decoration: none; }
+.nav-aside a:hover { color: var(--ink); }
+.nav-aside + .case-tag { margin-left: 16px; }
+@media (max-width: 820px) { .nav-aside { display: none; } }
+.topbar .nav-aside a { display: inline; animation: none; }   /* never hidden or revealed: always available */
+
+/* Right of the bar: the case tag, with the data file and methods small underneath it. */
+.topbar-right { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.topbar-right .case-tag { margin-left: 0; }
+.topbar-right .nav-aside { margin: 0 10px 0 0; gap: 12px; font-size: 10.5px; letter-spacing: .04em; }

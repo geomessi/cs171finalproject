@@ -40,8 +40,8 @@
 /* "Round up the usual" pins at mid-screen while the bars flip into the lineup, then lets go */
 #moved .sx-hold-lineup { min-height: 150vh; }
 /* "A day can't grow" pins too; scrolling through this stretch runs the years (Play shortens it) */
-#moved .sx-hold-day { min-height: 190vh; }
-#moved .sx-hold-day > .step, #moved .sx-hold-lineup > .step { position: sticky; top: calc(50vh - 10px); }
+#moved .sx-hold-day { min-height: 0; }   /* no longer pinned: the text scrolls normally and the years autoplay */
+#moved .sx-hold-lineup > .step { position: sticky; top: calc(50vh - 10px); }
 /* On phones the text column sits on top of the chart; let taps through to the chart except on the text cards */
 #moved .steps { pointer-events: none; }
 #moved .step { pointer-events: auto; }
@@ -83,8 +83,8 @@
 .sx-slot:hover .sx-body { stroke: var(--ink); }
 
 /* Stamp colors by verdict: cleared and grew in teal, the holdouts in sand */
-.stamp[data-kind="games"] rect, .stamp[data-kind="phone"] rect { stroke: var(--accent); }
-.viz svg .stamp[data-kind="games"] text, .viz svg .stamp[data-kind="phone"] text { fill: var(--accent); }
+.stamp[data-kind="phone"] rect { stroke: var(--accent); }
+.viz svg .stamp[data-kind="phone"] text { fill: var(--accent); }
 
 /* Chapter 5 · Alone or together. "Alone" is the story line (pearl ink); "with others" recedes (muted). */
 .alone-panel { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px 0; min-height: 0; }
@@ -166,3 +166,28 @@
   .sx-alibi { font-size: 11px; }
   .moved-caption { display: none; }   /* the games bar carries its own age tag; full note in Methods */
 }
+
+/* Scrolling walks the lineup; the "Line them up / Next suspect" button repeated it. */
+#moved .sx-next { display: none; }
+
+/* Props: chunky, rounded, each in its activity's color, matching the clock and the opener's list. */
+.sx-slot { --prop: var(--muted); }
+.sx-work { --prop: var(--c-work); } .sx-tv { --prop: var(--c-tv); } .sx-sleep { --prop: var(--c-personal); }
+.sx-chores { --prop: var(--c-home); } .sx-games { --prop: var(--c-leis); }
+.sx-p-fill { fill: var(--prop); stroke: #fffaf2; stroke-width: .5; stroke-opacity: .55; }
+.sx-p-line { fill: none; stroke: var(--prop); stroke-width: 1.6; stroke-linecap: round; }
+.sx-p-thick { stroke-width: 1.9; }
+.sx-p-ink { fill: #fffaf2; opacity: .85; }
+.sx-p-cream { fill: #fffaf2; }
+.sx-p-dust { fill: var(--muted); opacity: .5; }
+.sx-p-z { font: 700 4.6px var(--display); fill: #fffaf2; opacity: .8; }
+.sx-p-z2 { font-size: 3.4px; opacity: .55; }
+.sx-p-dashed { fill: none; stroke: var(--accent); stroke-width: .9; stroke-dasharray: 1.4 1; }
+
+/* The phone's moment: everyone else steps out of the lineup. */
+#moved [data-em="gone"] { opacity: 0 !important; transition: opacity .5s; }
+
+/* Verdicts read apart at a glance: SUSPECT keeps the green of the time-gained bars it stands on,
+   CLEARED goes quiet gray (they're off the hook), NO RECORD stays dashed sand. */
+.stamp[data-kind="work"] rect, .stamp[data-kind="tv"] rect { stroke: var(--muted); }
+.viz svg .stamp[data-kind="work"] text, .viz svg .stamp[data-kind="tv"] text { fill: var(--muted); }

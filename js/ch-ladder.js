@@ -90,8 +90,9 @@
     out = c.append('output').attr('class', 'ladder-out').text('2010');
 
     story.howto(el, 'Drag the slider, or press play. Watch how many figures leave each row.');
+    d3.select(el).insert('p', ':first-child').attr('class', 'ladder-heading').html('Time with each kind of company <span class="chart-tag">All ages 15+</span>');
     d3.select(el).append('p').attr('class', 'ladder-note')
-      .text('Rows are normalised: each starts at its own 2010–11 level so the share lost can be compared across them. Actual minutes a day are printed on the right. ATUS companion series, all ages 15 and over; no 2020 estimate. Categories can overlap and should not be added together.');
+      .text('Rows are normalised: each starts at its own 2010–11 level so the share lost can be compared across them. Actual minutes a day are printed on the right. No 2020 estimate. Categories can overlap and should not be added together.');
     built = true;
   }
 

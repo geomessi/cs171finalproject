@@ -2,7 +2,7 @@
 (function () {
   const format = n => d3.format('.1f')(n).replace(/\.0$/, '');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const steps = ['2010', '2019', '2021', 'recent'];
+  const steps = ['2010', '2019', 'recent'];   // 2021 dropped: the 2020 gap is noted on the chart instead
   let root, plot, svg, seats, picker, metric, label, summary, noData, series;
   let selected = '2010';
   let capacity;
@@ -75,11 +75,11 @@
       root = document.createElement('div');
       root.className = 'friends-panel';
       root.innerHTML = `<div class="friends-heading"><output class="friends-metric"></output><span class="friends-period"></span></div>
-        <p class="friends-scope">Time with friends · all ages 15+</p>
+        <p class="friends-scope">Time with friends <span class="chart-tag">All ages 15+</span> · no survey in 2020</p>
         <div class="friends-plot"><p class="friends-no-data" hidden>No annual estimate for 2020.<br>Choose another period.</p></div>
         <p class="friends-summary" role="status" aria-live="polite" aria-atomic="true"></p>
         <label class="friends-control" for="friends-period">Inspect a period<select id="friends-period"></select></label>
-        <p class="friends-caption">American Time Use Survey, BLS. One figure ≈ one minute a day, not one person. Empty chairs compare with 2010. <a href="#methods">Methods</a>.</p>`;
+        <p class="friends-caption">One figure ≈ one minute a day, not one person. Empty chairs compare with 2010. <a href="#methods">Methods</a>.</p>`;
       el.append(root);
       plot = root.querySelector('.friends-plot');
       picker = root.querySelector('select');

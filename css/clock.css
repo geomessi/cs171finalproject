@@ -42,3 +42,141 @@ html.has-world #clock-viz.world-card { background: none !important; border: 0 !i
   .wc-panel .clock-note { display: none; }
   .wc-year { font-size: 28px; }
 }
+
+
+/* ---------- Hero opener: a short title sequence that plays by itself (clock.js heroOpener) ---------- */
+.opener { position: relative; min-height: 60vh; display: flex; flex-direction: column; justify-content: flex-start; }
+/* Pinned stage: the small line sits at a fixed height and the big word hangs below it, so a longer or
+   two-line word never pushes anything else around. */
+html.has-world .hero-text.opener { padding-top: 22vh; min-height: calc(100vh - 130px); box-sizing: border-box; }
+/* Opening words: big, centered on the empty desert. Once the clock arrives, the text steps left to make room. */
+.opener .op-sub, .opener .op-word, .opener .op-after { text-shadow: 0 2px 4px rgba(8,10,30,.55), 0 4px 40px rgba(8,10,30,.6); }
+.op-sub, .op-after { font: 500 clamp(24px, 2.6vw, 34px)/1.3 var(--sans, system-ui); color: #fffaf2; margin: 0; min-height: 1.3em;
+  max-width: 22ch; transition: opacity .6s; }
+.op-after { font-style: italic; margin-top: 18px; }
+.op-word { font-family: var(--display); font-weight: 700; font-size: clamp(56px, 7.4vw, 124px); line-height: .95; letter-spacing: .01em;
+  color: #fffaf2; margin: 12px 0 0; min-height: .95em; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; transition: color .6s; }
+.opener.center .op-word { font-size: clamp(72px, 10vw, 168px); }
+.op-num { display: inline-block; text-align: right; }
+.op-sub.swap { animation: op-swap .45s ease; }
+.op-word.soc { color: var(--c-social); }
+html .opener.ask .op-word { font-size: clamp(36px, 5vw, 84px); }   /* the question: big, but a step down from the units */
+/* The mystery lands bigger than anything before it. */
+.opener.reveal .op-word { font-size: clamp(64px, 9vw, 150px); }
+.opener.reveal .op-after { font: 14px var(--mono); font-style: normal; letter-spacing: .08em; margin-top: 28px; animation: op-swap .8s ease 1.2s both; }
+.op-word.swap { animation: op-swap .5s ease; }
+@keyframes op-swap { from { opacity: 0; filter: blur(10px); transform: translateY(8px); } to { opacity: 1; filter: none; transform: none; } }
+html.has-world .hero:has(.opener.center) { max-width: none; }
+html.has-world .hero-text.opener.center { align-items: center; padding-top: 30vh; text-align: center; width: 100%; max-width: none; }
+.opener.center .op-sub, .opener.center .op-after { max-width: 30ch; }
+.op-sub sup a { color: inherit; text-decoration: none; font-size: .7em; }
+.op-final { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity .9s; }
+.op-note { font: 12px/1.4 var(--mono); color: var(--ink); opacity: .75; margin-top: 22px; }
+.op-replay { font: 12px var(--mono); color: var(--ink); background: none; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  border-radius: 999px; padding: 3px 10px; margin-left: 14px; cursor: pointer; opacity: .75; }
+.op-replay:hover { opacity: 1; }
+.opener.done .op-final { opacity: 1; pointer-events: auto; transition-delay: .45s; }   /* after the reveal has faded */
+.opener.done .op-sub, .opener.done .op-word, .opener.done .op-after { opacity: 0; transition: opacity .4s; animation: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The top bar stays out of the way on the first screen. */
+html.hero-visible .topbar { opacity: 0; pointer-events: none; }
+.topbar { transition: opacity .4s; }
+
+/* The missing poster: the title screen. One sheet of paper pinned over the desert. */
+.poster { width: min(340px, 86vw); color: #23201f; padding: 26px 26px 16px; text-align: center; position: relative; text-shadow: none;
+  transform: perspective(900px) rotate(-1.6deg); transform-origin: 50% 0;   /* hangs from the tape */
+  animation: poster-wind 7s ease-in-out infinite;
+  /* Lit by the same low sun as the desert: warm from the lower left, cooler toward the top right. */
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(255,196,140,.35), transparent 60%),
+    linear-gradient(160deg, #efe4d0 0%, #f2e2c8 55%, #e8cfae 100%);
+  /* Long, soft, purple-ish shadow falling to the right, like everything else in the scene. */
+  box-shadow: 18px 22px 40px rgba(42,30,58,.45), 2px 3px 6px rgba(42,30,58,.3), inset 0 0 40px rgba(120,80,40,.12); }
+.poster::before { content: ''; position: absolute; top: -12px; left: 50%; width: 96px; height: 26px; transform: translateX(-50%) rotate(2deg);
+  background: rgba(236,226,200,.75); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.p-head { font: 800 52px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+.p-photo { width: 150px; height: 150px; display: block; margin: 0 auto 12px; background: rgba(120,90,60,.12); padding: 10px; }
+.p-day { fill: rgba(120,90,60,.22); } .p-hour { fill: var(--c-social); }
+.p-name { font: 600 22px/1.2 var(--display); margin: 0 0 12px; }
+.p-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; text-align: left; font: 13px/1.35 var(--mono); margin: 0 0 16px; }
+.p-facts dt { text-transform: uppercase; letter-spacing: .06em; opacity: .6; } .p-facts dd { margin: 0; }
+.poster .p-case { font-size: 20px; line-height: 1.15; border-top: 1.5px solid #1b1a22; padding-top: 12px; margin: 0 0 8px; color: #1b1a22; }
+.p-cta { font: 12px var(--mono); margin: 0; opacity: .7; }
+.p-fine { font: 10px/1.3 var(--mono); margin: 12px 0 0; opacity: .55; }
+.op-cue { font: 15px var(--mono); color: #fffaf2; letter-spacing: .04em; margin: 26px 0 0 4px; text-shadow: 0 1px 6px rgba(8,10,30,.7); }
+.op-cue .op-replay { margin-left: 16px; }
+
+/* A light desert wind: the sheet hangs from its tape and the bottom edge lifts and settles. */
+@keyframes poster-wind {
+  0%, 100% { transform: perspective(900px) rotate(-1.6deg) rotateX(0deg) skewX(0deg); }
+  30%      { transform: perspective(900px) rotate(-1.2deg) rotateX(7deg) skewX(-.8deg); }
+  45%      { transform: perspective(900px) rotate(-1.4deg) rotateX(3deg) skewX(-.3deg); }
+  60%      { transform: perspective(900px) rotate(-1.1deg) rotateX(9deg) skewX(-1deg); }
+  80%      { transform: perspective(900px) rotate(-1.5deg) rotateX(2deg) skewX(0deg); }
+}
+@media (prefers-reduced-motion: reduce) { .poster { animation: none; } }
+
+/* The list: a key beside the clock. Each name carries its slice's color. */
+.op-labels { list-style: none; margin: 4px 0 0; padding: 0; display: none; }
+.op-labels.on { display: block; }
+.op-labels li { display: flex; align-items: center; gap: 16px; margin: 0 0 6px; width: max-content;
+  font: 700 clamp(30px, 3.2vw, 50px)/1.1 var(--display); color: #fffaf2;
+  text-shadow: 0 2px 4px rgba(8,10,30,.55), 0 4px 30px rgba(8,10,30,.6);
+  opacity: 0; transform: translateY(8px); transition: opacity .45s, transform .45s; }
+.op-labels li.seen { opacity: .55; transform: none; }
+.op-labels li.now { opacity: 1; }
+/* The line from the current name to its slice. */
+.op-lead { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .3s; overflow: visible; }
+.op-lead.on { opacity: 1; }
+.op-lead line { stroke: #fffaf2; stroke-width: 1.5; stroke-dasharray: 2 5; }
+.op-lead circle { fill: none; stroke: #fffaf2; stroke-width: 2; }
+.op-labels li i { width: .55em; height: .55em; border-radius: 3px; flex: none; box-shadow: 0 0 0 2px rgba(255,250,242,.85); }
+.op-dust { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 3; pointer-events: none; }
+/* Long words shrink to fit the column instead of running into the clock (clock.js fits them). */
+.opener:has(.op-labels.on) .op-word { display: none; }   /* the key takes the big word's place */
+
+/* MISSING dripping into the poster: the poster's own heading waits until the letters land. */
+.opener.dripping .p-head { visibility: hidden; }
+.op-drip { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+.op-drip span { position: absolute; transform-origin: 0 0; white-space: pre; font-weight: 700; }
+.opener.dripping .op-final { transition-delay: 0s; }
+.op-keep { display: inline-block; transform-origin: 0 0; }
+.op-labels li.soc { color: var(--c-social); }
+
+/* Poster screen: the title stands big to the right, under the clock; the cue is centered; replay sits top right. */
+.hero-title, .hero > .op-cue, .hero > .op-replay { position: absolute; opacity: 0; pointer-events: none; transition: opacity .9s .5s; }
+.hero:has(.opener.done) .hero-title, .hero:has(.opener.done) > .op-cue { opacity: 1; pointer-events: auto; }
+.hero:has(.opener.done) > .op-replay { opacity: .8; pointer-events: auto; }   /* only on the title screen, never during the intro */
+.hero-title { left: 20px; top: 7vh; max-width: 40vw; margin: 0; text-align: left;
+  font-size: clamp(40px, 4.4vw, 76px); line-height: 1; color: #fffaf2; text-shadow: 0 2px 4px rgba(8,10,30,.5), 0 4px 40px rgba(8,10,30,.55); }
+.hero > .op-cue { left: 0; right: 0; bottom: 4vh; text-align: center; margin: 0; }
+.hero > .op-replay { top: 18px; right: 4vw; margin: 0; z-index: 7; }
+@media (max-width: 820px) { .hero-title { left: 20px; right: 20px; max-width: none; text-align: left; bottom: 10vh; font-size: 40px; } }
+#hero { position: relative; box-sizing: border-box; }   /* exactly one screen tall; the title, cue and replay are placed against it */
+
+/* Poster screen layout: the title heads the left column, the poster hangs under it, and the clock and its
+   drops keep the right side to themselves. */
+.op-final { top: calc(7vh + 2 * clamp(40px, 4.4vw, 76px) + 40px); transform: none; }
+.poster { width: min(300px, 80vw); padding: 22px 22px 14px; }
+.p-head { font-size: 44px; }
+.p-photo { width: 130px; height: 130px; }
+.op-word { width: max-content; }   /* so fit() measures the word itself, not the column */
+
+/* ---------- The verdict: the opener's big type again, over the desert clock ---------- */
+#clock .viz { display: none; }
+#clock.verdict .steps { width: 100%; max-width: none; }
+#clock .step.verdict-step { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border: 0;
+  max-width: 46ch; min-height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; opacity: .25; }
+#clock .step.verdict-step.is-active, #clock .step.verdict-step.active { opacity: 1; }
+#clock .step .verdict-big { font: 700 clamp(56px, 8vw, 128px)/.95 var(--display); color: #fffaf2; margin: 0;
+  text-shadow: 0 2px 4px rgba(8,10,30,.55), 0 4px 40px rgba(8,10,30,.6); }
+#clock .step .verdict-mid { font: 600 clamp(30px, 3.6vw, 54px)/1.1 var(--display); color: #fffaf2; margin: 0;
+  text-shadow: 0 2px 4px rgba(8,10,30,.55), 0 4px 30px rgba(8,10,30,.6); }
+.verdict-soc { color: var(--c-social); }
+#clock .step .verdict-small { font: 500 clamp(17px, 1.6vw, 21px)/1.45 var(--body); color: #fffaf2; opacity: .9; margin: 18px 0 0;
+  text-shadow: 0 1px 6px rgba(8,10,30,.7); }
+.verdict-small a { color: var(--sand); }
+.poster.poster-final { margin: 0 0 22px; animation: none; transform: rotate(-1.6deg); }
+.poster-final .p-facts { margin: 0; }
+.poster-final s { opacity: .55; }

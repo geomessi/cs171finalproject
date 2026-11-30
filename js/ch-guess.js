@@ -14,8 +14,8 @@
   const arc = d3.arc();
   const polar = (r, a) => [C + r * Math.sin(a), C - r * Math.cos(a)];
   let root, svg, output, button, feedback, question, legend, slot;
-  let gFace, gDay, gDayTicks, gHourTicks, gGuess, guessWedge, hand, knob, band;
-  let guess = 30, revealed = false, bandShown = false, span = DAY, zoomed = false, dragging = false;
+  let centerNum, gFace, gDay, gDayTicks, gHourTicks, gGuess, guessWedge, hand, knob, band, hintG, nudged = false;
+  let guess = HOUR, revealed = false, bandShown = false, span = DAY, zoomed = false, dragging = false;
   let q = 1;   // 0 = looks like the painted 3D face, 1 = the chart in the site's colors
 
   const actualNow = () => story.avg(story.series(story.you, SOCIAL) || [], [2024, 2025]);
@@ -93,8 +93,8 @@
 
   function setGuess(m) {
     m = Math.max(0, Math.min(HOUR, m));
-    if (m === guess && !revealed) return;
-    guess = m; revealed = false; render();
+    if (revealed || m === guess) return;   // once locked in, the guess stays put
+    guess = m; render();
   }
 
   // Minutes under the pointer. While dragging, the hand stops at 0 or 60 instead of jumping across 12 o'clock.
@@ -110,25 +110,52 @@
   function render() {
     if (!root) return;
     const age = story.ageName(story.you), actual = actualNow(), base = then();
-    question.textContent = zoomed
-      ? `One hour on the clock. Ages ${age} had ${format(base)} minutes of it in 2003–04. How much is left?`
-      : `One average day in 2003–04, ages ${age}. Socializing is pink.`;
-    output.value = `${guess} min/day`;
+    // The question lives in the text beside the chart; the chart only says what's being drawn, for screen readers.
+    question.textContent = `One hour. Ages ${age}: ${format(base)} minutes in 2003–04. Your guess for 2024–25.`;
+    output.value = `${guess} min`;
+    centerNum.text('');   // the number lives in the left column now
     const a = guess / HOUR * TAU;
     guessWedge.attr('d', arc.innerRadius(0).outerRadius(R)({ startAngle: 0, endAngle: a }));
     const [hx, hy] = polar(R - 10, a);
     hand.attr('x2', hx).attr('y2', hy);
+    // The tag sits outside the dial, beside the knob, on whichever side has room.
+    // Near the top the tag would cover the "One hour" label, so it drops just below the knob there.
+    const left = hx < C, top = hy < C - R * 0.75;
+    const bx = top ? hx + 18 : left ? hx - 18 - 118 : hx + 18, by = top ? hy + 22 : hy - 14;
+    hintG.select('.guess-pulse').attr('cx', hx).attr('cy', hy);
+    hintG.select('rect').attr('x', bx).attr('y', by);
+    hintG.select('text').attr('x', bx + 14).attr('y', by + 15);
+    hintG.style('display', zoomed && root.dataset.touched !== 'true' ? null : 'none');
     knob.attr('cx', hx).attr('cy', hy).style('opacity', zoomed ? 1 : 0)
       .attr('aria-valuenow', guess).attr('aria-valuetext', `${guess} minutes per day`);
-    button.textContent = revealed ? 'Try again' : 'Reveal the average';
+    button.textContent = revealed ? 'See what happened ↓' : 'Lock it in';
     button.disabled = actual == null;
+    // Big number, few words: the answer, then the reader's own guess beside it.
     if (actual == null) feedback.textContent = 'No estimate is available for this age group.';
-    else if (!zoomed) feedback.textContent = '';
-    else if (!revealed) feedback.textContent = 'Drag the hand around the clock, then see how it compares.';
-    else {
-      const diff = actual - guess;
-      feedback.textContent = diff === 0 ? `Exactly right: ${format(actual)} min/day in 2024–25.`
-        : `The average is ${format(actual)} min/day — ${format(Math.abs(diff))} min ${diff > 0 ? 'higher' : 'lower'} than your guess.`;
+    else if (!revealed) feedback.textContent = '';
+    else feedback.textContent = `${Math.round(actual)} minutes today. You guessed ${guess}.`;   // for screen readers; the answer shows on the left
+    // The left column carries the whole interaction: "How many?" becomes your guess as you drag, with
+    // "Lock it in" under it; once locked, it becomes the answer, your guess, and the way on.
+    const ask = document.querySelector('#guess .guess-ask');
+    if (ask) {
+      const h = ask.querySelector('h2'), touched = root.dataset.touched === 'true';
+      let act = ask.querySelector('.ask-act');
+      if (!act) {
+        ask.insertAdjacentHTML('beforeend', '<p class="ask-you"></p><button type="button" class="ask-act"></button>');
+        act = ask.querySelector('.ask-act');
+        act.addEventListener('click', () => button.click());
+      }
+      const you = ask.querySelector('.ask-you');
+      if (revealed && actual != null) {
+        h.innerHTML = `<span class="ask-tag">Now</span><span class="ask-answer">${Math.round(actual)} minutes</span>`;
+        you.textContent = `You guessed ${guess}.`;
+        act.innerHTML = 'See the evidence <span aria-hidden="true">↓</span>'; act.classList.add('next');
+      } else if (touched) {
+        h.innerHTML = `<span class="ask-tag">Now</span><span class="ask-guess">${guess} minutes?</span>`;
+        you.textContent = '';
+        act.textContent = 'Lock it in'; act.classList.remove('next');
+      }
+      ask.classList.toggle('has-act', touched || revealed);
     }
     // The real answer: a glowing ring around the rim that sweeps out to today's minutes.
     const show = revealed && actual != null;
@@ -151,10 +178,10 @@
       root.innerHTML = `<div class="guess-top"><p class="opening-heading" id="guess-question"></p>
           <p class="guess-readout">Your guess <output id="guess-output"></output></p></div>
         <div class="guess-clock"></div>
-        <p class="guess-legend" aria-hidden="true"></p>
+        <p class="guess-legend" aria-hidden="true" hidden></p>
         <div class="guess-actions"><button class="opening-button" type="button" aria-controls="guess-feedback">Reveal the average</button>
           <p class="guess-feedback" id="guess-feedback" role="status" aria-live="polite" aria-atomic="true"></p></div>
-        <p class="opening-caption">American Time Use Survey, BLS. Averages of 2003–04 and 2024–25, across all days.</p>`;
+`;
       el.append(root);
       question = root.querySelector('#guess-question'); output = root.querySelector('output'); slot = root.querySelector('.guess-clock');
       button = root.querySelector('button'); feedback = root.querySelector('#guess-feedback'); legend = root.querySelector('.guess-legend');
@@ -174,6 +201,8 @@
           .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').style('fill', world.palette.ink)
           .text(h => (h === 0 ? '24h' : `${h}h`));
       }
+      // The dial is painted like the clock in the desert: an opaque cream face under a bronze rim.
+      svg.append('circle').attr('class', 'guess-paper').attr('cx', C).attr('cy', C).attr('r', R);
       gDay = svg.append('g').attr('transform', `translate(${C},${C})`);
       svg.append('circle').attr('class', 'guess-rim').attr('cx', C).attr('cy', C).attr('r', R);
       // 24 hour ticks (the day) and 60 minute ticks (the hour); the zoom crossfades them
@@ -185,43 +214,93 @@
       gHourTicks.selectAll('line').data(d3.range(60)).join('line')
         .each(function (d) { const a = d / 60 * TAU, [x1, y1] = polar(R - (d % 5 ? 5 : 11), a), [x2, y2] = polar(R, a); d3.select(this).attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2); })
         .attr('stroke-width', d => (d % 5 ? 1 : 1.8));
-      gHourTicks.selectAll('text').data([15, 30, 45, 60]).join('text').attr('class', 'guess-tick-label')
+      gHourTicks.selectAll('text').data([60]).join('text').attr('class', 'guess-tick-label')
         .each(function (d) { const [x, y] = polar(R + 30, d / 60 * TAU); d3.select(this).attr('x', x).attr('y', y); })
-        .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').text(d => (d === 60 ? '60 min' : d));
+        .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').text('1 hour');   // the dial is an hour now, not the day
 
       band = svg.append('path').attr('class', 'guess-band').attr('transform', `translate(${C},${C})`).attr('filter', 'url(#guess-glow)').attr('opacity', 0);
       gGuess = svg.append('g').style('opacity', 0);
       guessWedge = gGuess.append('path').attr('class', 'guess-wedge').attr('transform', `translate(${C},${C})`);
       hand = gGuess.append('line').attr('class', 'guess-hand').attr('x1', C).attr('y1', C);
       gGuess.append('circle').attr('class', 'guess-pivot').attr('cx', C).attr('cy', C).attr('r', 5);
+      centerNum = svg.append('text').attr('class', 'guess-center').attr('x', C).attr('y', C + 54).attr('text-anchor', 'middle');
 
       // The whole face is the drag target, so a tap anywhere on it moves the hand there.
       const face = svg.append('circle').attr('class', 'guess-face').attr('cx', C).attr('cy', C).attr('r', R + 22);
+      // Until the reader touches it, the knob pulses and carries a "Drag me" tag, and the hand nudges once,
+      // so it's obvious this is the moment to do something and how.
+      hintG = svg.append('g').attr('class', 'guess-hint').attr('aria-hidden', 'true');
+      hintG.append('circle').attr('class', 'guess-pulse').attr('r', 11);
+      hintG.append('rect').attr('class', 'guess-hint-box').attr('rx', 14).attr('height', 28).attr('width', 118);
+      hintG.append('text').attr('class', 'guess-hint-text').attr('dominant-baseline', 'middle').text('↻ Drag me');
       knob = svg.append('circle').attr('class', 'guess-knob').attr('r', 11).attr('tabindex', 0).attr('role', 'slider')
         .attr('aria-label', 'Your guess, minutes per day').attr('aria-valuemin', 0).attr('aria-valuemax', HOUR)
         .attr('aria-describedby', 'guess-question');
       [face, knob].forEach(s => s
         .on('pointerdown', e => {
           e.preventDefault(); zoom(true, 1400); knob.node().focus({ preventScroll: true });
-          dragging = false; setGuess(minutesAt(e)); dragging = true; e.target.setPointerCapture(e.pointerId);
+          root.dataset.touched = 'true'; dragging = false; setGuess(minutesAt(e)); render(); dragging = true; e.target.setPointerCapture(e.pointerId);
         })
-        .on('pointermove', e => { if (dragging) setGuess(minutesAt(e)); })
+        .on('pointermove', e => { if (dragging) { root.dataset.touched = 'true'; setGuess(minutesAt(e)); } })
         .on('pointerup pointercancel', () => { dragging = false; }));
       knob.on('keydown', e => {
         const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 5, PageDown: -5 }[e.key];
-        if (step != null) setGuess(guess + step);
+        if (step != null) { root.dataset.touched = 'true'; setGuess(guess + step); }
         else if (e.key === 'Home') setGuess(0);
         else if (e.key === 'End') setGuess(HOUR);
         else return;
         e.preventDefault(); zoom(true, 1400);
       });
-      button.addEventListener('click', () => { zoom(true, 1400); revealed = !revealed; render(); if (!revealed) knob.node().focus(); });
+      // First click locks the guess in and shows the answer; after that the same button takes the reader on.
+      button.addEventListener('click', () => {
+        if (!revealed) { zoom(true, 1400); revealed = true; render(); return; }
+        document.getElementById('drop').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+
+      // Soft gate: the rest of the story stays dimmed until the reader locks in a guess or chooses to skip.
+      // Nothing blocks scrolling; a line under the dial says what to do, with a skip link.
+      const html = document.documentElement;
+      let open = false;   // resets on every load
+      const gate = document.createElement('p');
+      gate.className = 'guess-gate'; gate.setAttribute('role', 'status');
+      gate.innerHTML = 'Make your guess first, or <button type="button">skip ↓</button>';
+      document.getElementById('guess').appendChild(gate);
+      const openGate = () => {
+        if (open) return; open = true; html.classList.remove('guess-pending'); gate.classList.remove('on');
+      };
+      if (!open) html.classList.add('guess-pending');
+      gate.querySelector('button').addEventListener('click', () => {
+        openGate(); document.getElementById('drop').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+      button.addEventListener('click', () => { if (revealed) openGate(); });
+      // The line only shows once the reader has scrolled past the dial without guessing.
+      const sec = document.getElementById('guess');
+      // Scrolling past without a guess glides the reader back to the dial, with the pill showing.
+      // The skip link is always there, so nobody is trapped.
+      let returning = false;
+      addEventListener('scroll', () => {
+        if (open || returning) return;
+        if (sec.getBoundingClientRect().bottom < innerHeight * 0.45) {
+          returning = true; gate.classList.add('on');
+          const dial = slot.getBoundingClientRect();
+          scrollTo({ top: scrollY + dial.top + dial.height / 2 - innerHeight / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+          setTimeout(() => { returning = false; }, 1200);
+        }
+      }, { passive: true });
 
       if (gFace) world.onFrame(flyFrame);
       drawDay(); render();
     },
-    // Step 0 shows the whole day, like the clock in the hero. Step 1 zooms into that hour to guess.
-    step(n) { zoom(n >= 1, 1600); },
-    age() { guess = 30; revealed = false; drawDay(); render(); },
+    // The opener already showed the whole day and named the hour, so the guess goes straight to the hour.
+    step() {
+      zoom(true, 1600);
+      // One nudge of the hand, 60 → 52 → 60, the first time the dial is on screen: it starts full, and shrinks.
+      if (!nudged && !reduceMotion && root.dataset.touched !== 'true') {
+        nudged = true;
+        setTimeout(() => d3.transition().duration(1400).ease(d3.easeSinInOut)
+          .tween('nudge', () => k => { if (root.dataset.touched !== 'true') { guess = Math.round(HOUR - 8 * Math.sin(k * Math.PI)); render(); } }), 1800);
+      }
+    },
+    age() { guess = HOUR; revealed = false; drawDay(); render(); },
   });
 })();

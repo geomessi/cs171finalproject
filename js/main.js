@@ -170,12 +170,39 @@
     document.querySelectorAll('[data-age-picker]').forEach(s => { if (s.value !== code) s.value = code; });
     Object.values(chapters).forEach(h => h.age && h.age(code));
   }
-  // Hide the top bar's title while the hero's own title is on screen, so it isn't shown twice.
-  const heroTitle = document.querySelector('.hero h1');
-  if (heroTitle && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('hero-title-visible');
-    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('hero-title-visible', e.isIntersecting))
-      .observe(heroTitle);
+  // Chapter links in the top bar: each one appears once the reader reaches that chapter, and the
+  // chapter they're in is lit, so they can see where they are without seeing what's ahead.
+  const navLinks = [...document.querySelectorAll('.topbar nav:not(.nav-aside) a[href^="#"]')]
+    .map(a => ({ a, sec: document.getElementById(a.getAttribute('href').slice(1)) })).filter(d => d.sec);
+  let navTick = false;
+  function updateNav() {
+    navTick = false;
+    const mid = innerHeight * 0.5;
+    let now = null;
+    navLinks.forEach(d => {
+      const r = d.sec.getBoundingClientRect();
+      if (r.top < mid) { d.a.classList.add('seen'); now = d; }   // the last chapter whose top has passed the middle
+    });
+    navLinks.forEach(d => {
+      const on = d === now;
+      d.a.classList.toggle('now', on);
+      if (on) d.a.setAttribute('aria-current', 'location'); else d.a.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', () => { if (!navTick) { navTick = true; requestAnimationFrame(updateNav); } }, { passive: true });
+  addEventListener('resize', updateNav);
+  updateNav();
+
+  // The first screen is the hero alone: the top bar (and its copy of the title) waits until the
+  // reader scrolls most of the hero away.
+  const heroSection = document.getElementById('hero');
+  if (heroSection && 'IntersectionObserver' in window) {
+    const root = document.documentElement;
+    root.classList.add('hero-visible', 'hero-title-visible');
+    new IntersectionObserver(([e]) => {
+      const on = e.intersectionRatio > 0.35;
+      root.classList.toggle('hero-visible', on); root.classList.toggle('hero-title-visible', on);
+    }, { threshold: [0, 0.35, 1] }).observe(heroSection);
   }
 
   document.querySelectorAll('[data-age-picker]').forEach(s => {
@@ -186,6 +213,7 @@
   // under the text instead of letting the chart look broken.
   function scopeNotes() {
     document.querySelectorAll('[data-chapter][data-scope]').forEach(section => {
+      if (section.dataset.scope === story.you) return;   // the default group is already in the case tag; only exceptions get a note
       const name = AGES[section.dataset.scope] || section.dataset.scope;
       // Inside the first step, not the steps column: the column is a grid with huge scroll gaps.
       const first = section.querySelector('.step');

@@ -216,7 +216,7 @@
         });
       out = c.append('output').attr('for', 'clock-year').attr('class', 'clock-out');
       d3.select(el).append('p').attr('class', 'clock-note')
-        .text('Each tick is one hour. Wedges show how much of an average day goes to each activity, not when. Each drop is about 2 minutes of socializing lost since 2003–04. American Time Use Survey, BLS; no 2020 estimates.');
+        .text('Each tick is one hour. Wedges show how much of an average day goes to each activity, not when. Each drop is about 2 minutes of socializing lost since 2003–04. No 2020 estimate.');
     }
 
     return {
@@ -279,11 +279,249 @@
   }
 
   let hero, main;
+
+  // Hero opener: a ~12-second title sequence that plays by itself.
+  // A DAY → 24 HOURS → 1,440 MINUTES → the clock turns into view, only pink lit → AN HOUR → 60 MINUTES
+  // → "Some of those minutes have gone missing" (one pink drop falls) → the title.
+  // Any scroll, key, click or touch skips to the end. It plays once per visit; ↺ replays it.
+  function heroOpener() {
+    const box = document.querySelector('.opener');
+    if (!box) return;
+    const sub = box.querySelector('.op-sub'), word = box.querySelector('.op-word'), after = box.querySelector('.op-after');
+    const fmt = n => Math.round(n).toLocaleString('en-US');
+    let timers = [], raf = 0, playing = false, waiting = false;
+
+    function say(text) {   // the small line above the big word: fades rather than snapping
+      if (sub.textContent === text) return;
+      sub.textContent = text;
+      sub.classList.remove('swap'); void sub.offsetWidth; if (text) sub.classList.add('swap');
+    }
+    // Beside the clock, a long word shrinks to fit its column instead of running into the clock.
+    function fit() {
+      word.style.fontSize = '';
+      if (box.classList.contains('center')) return;
+      const max = innerWidth * 0.36, w = word.scrollWidth;   // the clock begins a little past 40% of the width
+      if (w > max) word.style.fontSize = `${parseFloat(getComputedStyle(word).fontSize) * max / w}px`;
+    }
+    function show(text, { pink = false } = {}) {
+      cancelAnimationFrame(raf);
+      word.textContent = text; word.classList.toggle('soc', pink); fit();
+      word.classList.remove('swap'); void word.offsetWidth; word.classList.add('swap');
+    }
+    function count(from, to, unit, ms, opts) {   // the number runs up, so it reads as the same amount in a new unit
+      cancelAnimationFrame(raf);
+      word.classList.toggle('soc', !!(opts && opts.pink));
+      // Size the line once, for its final text, so the type never jumps while the number runs.
+      const render = n => {
+        const w = fmt(to).length;
+        word.innerHTML = `<span class="op-lead-in">${(opts && opts.pre) || ''}<span class="op-num" style="min-width:${w}ch">${n}</span> </span><span class="op-keep">${n === '1' ? unit.replace(/S$/, '') : unit}</span><span class="op-tail"></span>`;
+      };
+      render(fmt(to)); if (!(opts && opts.keepSize)) fit();
+      const t0 = performance.now();
+      const tick = now => {
+        const f = Math.min(1, (now - t0) / ms), e = 1 - (1 - f) ** 3;
+        render(fmt(from + (to - from) * e));
+        if (f < 1) raf = requestAnimationFrame(tick);
+      };
+      tick(t0);   // draw the first number now, so the old word never flashes
+    }
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
+    // The list: a key beside the clock, each name with its slice's color, so the eye goes from word to slice.
+    const LIST = [['Sleep', '600001'], ['Work', '600013'], ['TV', '600025'], ['School', '600016'], ['Chores', '600003'], ['Socializing', '600024']];
+    const labelBox = box.querySelector('.op-labels');
+    const pal = world.palette.act;
+    labelBox.innerHTML = LIST.map(([w, code], i) => `<li style="--i:${i}"${code === '600024' ? ' class="soc"' : ''}><i style="background:${pal[code] || world.palette.social}"></i><span>${w}</span></li>`).join('');
+    // A thin line runs from the current name to its slice, and that slice is the only one lit.
+    const lead = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    lead.setAttribute('class', 'op-lead'); lead.innerHTML = '<line/><circle r="5"/>';
+    box.appendChild(lead);
+    let active = -1;
+    function labelsOn(on) {
+      labelBox.classList.toggle('on', on);
+      if (!on) { active = -1; labelBox.querySelectorAll('li').forEach(li => li.classList.remove('seen', 'now')); lead.classList.remove('on'); }
+    }
+    function pick(i) {   // name i appears, its slice lights, the line points at it
+      active = i;
+      labelBox.querySelectorAll('li').forEach((li, k) => { li.classList.toggle('seen', k <= i); li.classList.toggle('now', k === i); });
+      world.intro({ focus: LIST[i][1] }); lead.classList.add('on');
+    }
+    world.onFrame(() => {
+      if (active < 0) return;
+      const li = labelBox.children[active], p = world.slicePoint(LIST[active][1]);
+      if (!li || !p) return;
+      const r = li.getBoundingClientRect(), x1 = r.right + 18, y1 = r.top + r.height / 2;
+      const l = lead.querySelector('line'), c = lead.querySelector('circle');
+      l.setAttribute('x1', x1); l.setAttribute('y1', y1); l.setAttribute('x2', p.x); l.setAttribute('y2', p.y);
+      c.setAttribute('cx', p.x); c.setAttribute('cy', p.y);
+    });
+
+    function promote() {
+      const li = labelBox.lastElementChild, from = li.querySelector('span').getBoundingClientRect();
+      active = -1; lead.classList.remove('on');
+      say(''); labelsOn(false);
+      // SOCIALIZING and ~60 MINUTES share one size, set by whichever is wider, so neither jumps nor crowds the clock.
+      word.textContent = '~60 MINUTES'; fit(); const a = parseFloat(getComputedStyle(word).fontSize);
+      show('SOCIALIZING', { pink: true }); word.classList.remove('swap');
+      const b = parseFloat(getComputedStyle(word).fontSize);
+      word.style.fontSize = `${Math.min(a, b)}px`;
+      world.intro({ focus: true });
+      if (story.reduceMotion) return;
+      const to = word.getBoundingClientRect(), k = from.height / to.height;
+      word.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${k})`, transformOrigin: '0 0' },
+                    { transform: 'none', transformOrigin: '0 0' }], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' });
+    }
+
+    // 1,440 MINUTES becomes WHERE DO THE MINUTES GO?: "MINUTES" stays and glides to its new place,
+    // the number gives way to "WHERE DO THE" and "GO?" arrives after it.
+    function morphToQuestion() {
+      const keep = word.querySelector('.op-keep'), lead = word.querySelector('.op-lead-in'), tail = word.querySelector('.op-tail');
+      if (!keep || story.reduceMotion) { box.classList.add('ask'); show('WHERE DO THE MINUTES GO?'); return; }
+      cancelAnimationFrame(raf);
+      const before = keep.getBoundingClientRect();
+      lead.textContent = 'WHERE DO THE '; tail.textContent = ' GO?';
+      box.classList.add('ask');
+      const after = keep.getBoundingClientRect(), k = before.height / after.height;
+      keep.animate([{ transform: `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${k})` }, { transform: 'none' }],
+        { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)' });
+      [lead, tail].forEach((el, i) => el.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 0, offset: .35 }, { opacity: 1, filter: 'none' }],
+        { duration: 900, delay: i * 120, easing: 'ease-out', fill: 'backwards' }));
+    }
+
+    // 1,440 specks, one per minute, lift off the question and blow right, toward where the clock is.
+    const dustCanvas = box.querySelector('.op-dust');
+    function dust() {
+      if (story.reduceMotion) return;
+      const c = dustCanvas, g = c.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
+      c.width = innerWidth * dpr; c.height = innerHeight * dpr; g.scale(dpr, dpr);
+      const r = word.getBoundingClientRect(), N = 1440;
+      const pts = Array.from({ length: N }, (_, i) => ({
+        x: r.left + Math.random() * r.width, y: r.top + Math.random() * r.height,
+        vx: 60 + Math.random() * 220, vy: -20 - Math.random() * 60, delay: (i / N) * 1.6, s: .8 + Math.random() * 1.4,
+      }));
+      const t0 = performance.now();
+      const step = now => {
+        const t = (now - t0) / 1000;
+        g.clearRect(0, 0, innerWidth, innerHeight);
+        let alive = 0;
+        pts.forEach(p => {
+          const u = t - p.delay;
+          if (u < 0) { alive++; return; }
+          const a = Math.max(0, 1 - u / 2.2);
+          if (a <= 0) return;
+          alive++;
+          g.fillStyle = `rgba(255,246,232,${(a * .85).toFixed(3)})`;
+          g.fillRect(p.x + p.vx * u + 40 * u * u, p.y + p.vy * u + Math.sin(u * 3 + p.x) * 6, p.s, p.s);
+        });
+        if (alive && !box.classList.contains('done')) requestAnimationFrame(step); else g.clearRect(0, 0, innerWidth, innerHeight);
+      };
+      requestAnimationFrame(step);
+    }
+    // The reveal holds until the reader scrolls; the title comes with their scroll.
+    function reveal() {
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
+      playing = false;
+      timers.push(setTimeout(() => { waiting = true; }, 900));   // so the gesture that skipped here doesn't also skip the reveal
+      world.intro({ away: false, focus: true }); labelsOn(false);
+      box.classList.remove('center'); box.classList.add('reveal');
+      say('Today, some of those minutes');
+      show('ARE MISSING.'); world.leak(true);
+      word.innerHTML = 'ARE <span class="op-miss">' + [...'MISSING'].map(c => `<span>${c}</span>`).join('') + '</span>.';
+      fit();
+      after.textContent = '';
+      // Hold on the reveal, then the word drips down into the poster by itself.
+      timers.push(setTimeout(drip, story.reduceMotion ? 0 : 3400));
+    }
+
+    // MISSING slides and drips, letter by letter, from the reveal into the poster's heading.
+    function drip() {
+      if (box.classList.contains('done')) return;
+      const src = [...word.querySelectorAll('.op-miss span')];
+      const dst = [...box.querySelectorAll('.p-head span')];
+      box.classList.add('dripping');
+      finish();                                     // the poster starts fading in underneath
+      if (story.reduceMotion || src.length !== dst.length) { box.classList.remove('dripping'); return; }
+      const from = src.map(e => e.getBoundingClientRect()), to = dst.map(e => e.getBoundingClientRect());
+      const cs = getComputedStyle(src[0]);
+      const layer = document.createElement('div'); layer.className = 'op-drip'; document.body.appendChild(layer);
+      let done = 0;
+      src.forEach((e, i) => {
+        const a = from[i], b = to[i], k = b.height / a.height;
+        const c = document.createElement('span');
+        c.textContent = e.textContent;
+        Object.assign(c.style, { left: a.left + 'px', top: a.top + 'px', font: cs.font, color: cs.color, lineHeight: a.height + 'px' });
+        layer.appendChild(c);
+        const dx = b.left - a.left, dy = b.top - a.top, sag = 26 + (i % 3) * 14;
+        c.animate([
+          { transform: 'translate(0,0) scale(1,1)', color: '#fffaf2' },
+          { transform: `translate(0,${sag}px) scale(.92,1.35)`, color: '#fffaf2', offset: .3 },             // the drip: it stretches and sags
+          { transform: `translate(${dx * .5}px,${dy * .6 + sag}px) scale(${(1 + k) / 2},${(1 + k) / 2 * 1.1})`, offset: .65 },
+          { transform: `translate(${dx}px,${dy}px) scale(${k},${k})`, color: '#23201f' },
+        ], { duration: 1500, delay: i * 90, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' }).onfinish = () => {
+          if (++done === src.length) { box.classList.remove('dripping'); setTimeout(() => layer.remove(), 60); }
+        };
+      });
+    }
+    function finish() {
+      timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); playing = false; waiting = false;
+      world.intro({ away: false, focus: false, labels: false }); world.leak(true);   // the poster screen: a clean face, no labels
+      box.classList.remove('center', 'reveal'); box.classList.add('done');
+      try { sessionStorage.setItem('opener-seen', '1'); } catch (e) { /* private mode */ }
+    }
+    function play() {
+      playing = true; waiting = false; box.classList.remove('done', 'reveal', 'ask'); box.classList.add('center');
+      say(''); after.textContent = ''; word.textContent = ''; labelsOn(false);
+      world.leak(false); world.intro({ away: true, focus: false, snap: true, labels: false });
+      scrollTo(0, 0);
+      at(300,   () => show('A DAY'));
+      at(1800,  () => { show('24 HOURS'); count(1, 24, 'HOURS', 700); });
+      at(3300,  () => { show('1,440 MINUTES'); count(24, 1440, 'MINUTES', 900); });
+      // Bridge: the clock turns into view and the same big type names where the minutes go, one slice lit at a time.
+      at(4900,  () => { morphToQuestion(); dust(); });   // still on the empty desert; the minutes blow away toward the clock
+      at(6900,  () => { box.classList.remove('center', 'ask'); word.textContent = ''; world.intro({ away: false, focus: false }); });
+      // Each slice lights as it's named, long enough to read the word and find the slice.
+      // The list, all at once: each name sits on its own slice of the clock. Then only socializing stays.
+      at(7900,  () => { say('They go to'); labelsOn(true); });
+      LIST.forEach((_, i) => at(8000 + i * 1100, () => pick(i)));
+      // Socializing joins the list last, then lifts out of it and becomes the big word: the one this is about.
+      const t = 8000 + LIST.length * 1100 + 400;   // 15000
+      at(t, promote);
+      at(t + 1500,  () => { say('~20 years ago, that was'); word.classList.remove('swap'); count(1, 60, 'MINUTES', 1000, { pink: true, pre: '~', keepSize: true }); /* same size as SOCIALIZING, so the line doesn't shrink */ word.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); });
+      // The reveal: clear the stage, set it up, then land it with the first drop.
+      at(t + 4500,  () => { say(''); word.textContent = ''; word.classList.remove('soc'); });
+      at(t + 5100,  () => { say('Today, some of those minutes'); });
+      at(t + 6300,  reveal);
+    }
+
+    // Labels come back once the hero is gone, for the chapters that read the clock.
+    new IntersectionObserver(([e]) => world.intro({ labels: e.intersectionRatio < 0.2 }), { threshold: [0, 0.2, 1] })
+      .observe(document.getElementById('hero'));
+
+    // Skip on the reader's first move, but only while it's playing.
+    // A move during the sequence skips ahead to the reveal (not past it); scrolling on from the reveal brings the title.
+    const skip = () => { if (playing) reveal(); };
+    addEventListener('scroll', () => { if (waiting && scrollY > 30) finish(); }, { passive: true });
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(ev => addEventListener(ev, e => {
+      if (e.target.closest && e.target.closest('.op-replay')) return;
+      skip();
+    }, { passive: true }));
+    document.querySelector('.op-replay').addEventListener('click', play);
+
+    let seen = false;
+    try { seen = sessionStorage.getItem('opener-seen') === '1'; } catch (e) { /* private mode */ }
+    if (story.reduceMotion || seen || scrollY > innerHeight * 0.3) finish(); else play();
+  }
   const useWorld = () => !!window.world;
+
+  // Back in the hero, the clock is 2003 again, whatever the verdict left it at.
+  if (window.IntersectionObserver) addEventListener('DOMContentLoaded', () => {
+    const h = document.getElementById('hero');
+    if (h) new IntersectionObserver(([e]) => { if (e.isIntersecting && window.world) world.setYear(2003); }).observe(h);
+  });
 
   story.chapter('hero', {
     init(el) {
-      if (useWorld()) { world.init(); world.setAge(story.you); return; }
+      if (useWorld()) { world.init(); world.setAge(story.you); heroOpener(); return; }
       hero = makeClock(el, { interactive: false }); hero.render(2003, { t: 0 });
     },
     age(code) {
@@ -294,15 +532,17 @@
 
   story.chapter('clock', {
     init(el) {
-      if (useWorld()) { world.init(); world.setAge(story.you); main = worldCard(el); return; }
+      // The verdict returns to the desert clock itself (no card): the camera's 'verdict' shot frames it.
+      if (useWorld()) { world.init(); world.setAge(story.you); main = { show() {}, play() {}, stop() {} }; return; }
       main = makeClock(el, { interactive: true }); main.render(2003, { t: 0 });
     },
     step(n, dir) {
       if (!main) return;
       if (useWorld()) {
-        if (n === 0) { main.stop(); main.show(2003); }
-        if (n === 1 && dir === 'down') main.play();
-        if (n === 2 && world.year < 2025) { main.stop(); main.show(2025); }
+        // "Nobody stole it" over the 2003 clock; "It's still there" turns it to today, only the pink lit.
+        world.leak(false);
+        world.setYear(n >= 2 ? 2025 : 2003);
+        world.intro({ focus: n >= 2 ? true : false, labels: false });
         return;
       }
       if (n === 0) { main.stop(); main.render(2003, { t: 400 }); }

@@ -29,34 +29,52 @@
 <header class="topbar">
   <a class="brand" href="#top">The Case of the Shrinking Hour</a>
   <nav aria-label="Chapters">
-    <a href="#guess">Guess</a><a href="#drop">The case</a><a href="#moved">The day</a>
-    <a href="#friends">Friends</a><a href="#balance">The scale</a><a href="#ladder">The answer</a>
-    <a href="#clock">Verdict</a><a href="#file">Your file</a><a href="#methods">Methods</a>
+    <a href="#guess">Your guess</a><a href="#drop">Exhibit A</a><a href="#moved">Exhibit B</a><a href="#suspects">Suspects</a>
+    <a href="#friends">Exhibit C</a><a href="#balance">Exhibit D</a>
+    <a href="#who">The answer</a><a href="#clock">Verdict</a>
   </nav>
+  <div class="topbar-right">
+    <a class="case-tag" href="#methods" title="About the data">20–24-year-olds · American Time Use Survey</a>
+    <nav class="nav-aside" aria-label="Beyond the story"><a href="#file">Data file</a><a href="#methods">Methods</a></nav>
+  </div>
 </header>
 
 <main id="top">
 
   <!-- ===== HERO · the world is the hero; #hero-viz is the 2D fallback ===== -->
   <section class="hero" id="hero" data-chapter="hero">
-    <div class="hero-text">
-      <p class="eyebrow">American Time Use Survey · 2003–2025</p>
-      <h1>The case of the shrinking hour</h1>
-      <p class="dek">In 2003, young Americans spent about an hour a day just being with other people. Nobody can tell you who took the rest. The day can tell you exactly which hours went missing.</p>
-      <p class="scroll-cue">Scroll to investigate ↓</p>
+    <div class="hero-text opener">
+      <p class="op-sub" aria-hidden="true"></p>
+      <p class="op-word" aria-hidden="true"></p>
+      <ul class="op-labels" aria-hidden="true"></ul>
+      <p class="op-after" aria-hidden="true"></p>
+      <div class="op-final">
+        <div class="poster">
+          <p class="p-head" aria-label="Missing"><span>M</span><span>I</span><span>S</span><span>S</span><span>I</span><span>N</span><span>G</span></p>
+          <svg class="p-photo" viewBox="-50 -50 100 100" role="img" aria-label="One day as a circle; the pink sliver is 60 of its 1,440 minutes">
+            <circle r="46" class="p-day"/>
+            <path class="p-hour" d="M0 0 L-6.004 45.607 A46 46 0 0 0 6.004 45.607 Z"/>
+          </svg>
+          <dl class="p-facts"><dt>Last seen</dt><dd>2003–04, with Americans ages 20–24</dd><dt>Height</dt><dd>about 60 minutes</dd></dl>
+          <p class="p-fine">Source: American Time Use Survey, Bureau of Labor Statistics</p>
+        </div>
+      </div>
+      <canvas class="op-dust" aria-hidden="true"></canvas>
+      <p class="sr-only">A day is 24 hours, or 1,440 minutes. They go to sleep, work, school, TV, chores and socializing. About 20 years ago, young Americans spent roughly 60 minutes a day socializing. Some of those minutes have gone missing.</p>
     </div>
+    <h1 class="hero-title">The case of the shrinking hour</h1>
+    <p class="op-cue">Scroll to investigate ↓</p>
+    <button type="button" class="op-replay">↺ Replay intro</button>
     <div class="viz" id="hero-viz" data-owner="Georgia · clock.js" data-placeholder="The melting clock: one average day, 2003"></div>
   </section>
 
   <!-- ===== 2 · Make a guess · Mariah ===== -->
   <section class="chapter" id="guess" data-chapter="guess">
     <div class="steps">
-      <div class="step" data-step="0">
-        <p class="kicker">Before we start</p><h2>Make a guess</h2>
-        <p>In 2003–04, <span data-you-label>20–24-year-olds</span> spent <strong>61 minutes a day</strong> socializing. That's the wedge drawn on the clock.</p>
-        <p class="defn">Socializing means time spent with people — talking, hanging out, parties. Texting, calls and social media are counted separately.</p>
+      <div class="step guess-ask" data-step="0">
+        <p class="ask-then"><span class="ask-tag">Then</span>~60 minutes socializing</p>
+        <h2><span class="ask-tag">Now</span>How many?</h2>
       </div>
-      <div class="step" data-step="1"><p>Drag the edge of the wedge to where you think it is <strong>today</strong>. Then reveal the real number.</p></div>
     </div>
     <div class="viz" id="guess-viz" data-owner="Mariah · ch-guess.js" data-placeholder="Drag the 2003 wedge to your guess, then reveal"></div>
   </section>
@@ -65,14 +83,11 @@
   <section class="chapter" id="drop" data-chapter="drop">
     <div class="steps">
       <div class="step" data-step="0">
-        <p class="kicker">The case</p><h2>More than 40% gone</h2>
-        <p>In 2003–04, 20–24-year-olds spent 61 minutes a day socializing.</p>
+        <p class="kicker exhibit">Exhibit A</p><h2>People in their early 20s used to be the most social age group.</h2>
       </div>
-      <div class="step" data-step="1"><p>By 2024–25 it was 35. <strong>Twenty-six minutes a day, gone.</strong></p><p class="stake">Twenty-six minutes a day is six and a half full days a year. Not six days of errands. Six days of being with people.</p></div>
-      <div class="step" data-step="2"><p>Every age group lost some. Young people lost the most.</p></div>
-      <div class="step" data-step="3">
-        <p>Hover any line to read that age group.</p>
-      </div>
+      <div class="step" data-step="1"><p>Then it slid: 61 minutes a day in 2003–04, down to 34 by 2018–19, <strong>before COVID</strong>.</p></div>
+      <div class="step" data-step="2"><p>Everyone else spent 40 to 46 minutes. <strong>Now every age is at 34 to 38.</strong> The most social group fell into the pack.</p></div>
+      <div class="step step-explore" data-step="3"><p class="explore-tag">Your turn</p><h2>Find your age group.</h2><p>Hover any line to read it, year by year.</p></div>
     </div>
     <div class="viz" id="drop-viz" data-placeholder="Socializing by age, 2003–2025, stepped with scroll"></div>
   </section>
@@ -82,13 +97,13 @@
   <!-- ===== 5 · The suspects · police lineup, absorbs the phones chapter · Chloe ===== -->
   <section class="chapter" id="moved" data-chapter="moved" data-scope="020" aria-labelledby="day-title">
     <div class="steps">
-      <div class="sx-hold-day"><div class="step" data-step="0"><p class="kicker">The constraint</p><h2 id="day-title">A day can't grow</h2><p>Twenty-four hours. Fourteen hundred and forty minutes, every one of them written down. When one part of the day grows, another has to shrink.</p></div></div>
-      <div class="sx-hold-lineup"><div class="step" data-step="1"><p class="kicker">The suspects</p><h2>Round up the usual</h2><p>If young people stopped seeing each other, the easy story is that they got busier. Line up the blocks of the day and check their alibis.</p></div></div>
-      <div class="step" data-step="2"><p><strong>Work: cleared.</strong> Ten fewer minutes a day than in 2003–04.</p></div>
-      <div class="step" data-step="3"><p><strong>TV: cleared.</strong> Thirty-two fewer. With work, that's <strong>forty-two minutes a day, handed back.</strong> Young people are less busy than they were in 2003, and they still spent less of that time together.</p></div>
-      <div class="step" data-step="4"><p><strong>Sleep and chores: both grew.</strong> Sleep and personal care went up 45 minutes, chores up 25. <strong>We got forty-two minutes back and spent it sleeping and tidying up.</strong> The day didn't get busier. It got quieter.</p></div>
-      <div class="step" data-step="5"><p><strong>One didn't walk.</strong> So we spent it on fun? Not overall. Total leisure fell, 317 to 280 minutes, because TV and socializing dropped. What's left of it grew, and games grew most: 29 minutes a day to 60, more than double.</p></div>
-      <div class="step" data-step="6"><p><strong>And the obvious suspect isn't in this lineup at all.</strong> The survey has no category for your phone. Phone time is scattered through every figure standing here, which is exactly why we can't convict it.</p><p>By now you may be wondering whether there's a culprit to find. Hold that thought — it's the right one.</p></div>
+      <div class="sx-hold-day"><div class="step" data-step="0"><p class="kicker exhibit">Exhibit B</p><h2 id="day-title">The minutes couldn't have just disappeared.</h2><p>A day is always 1,440 minutes. If one part shrank, another grew. <strong>So who took them?</strong></p></div></div>
+      <div class="sx-hold-lineup" id="suspects"><div class="step" data-step="1"><p class="kicker exhibit">The suspects</p><h2>Round up the usual suspects</h2><p>The easy theory: young people got busier. Time to check every alibi.</p></div></div>
+      <div class="step" data-step="2"><p><strong>Work: cleared.</strong> Ten minutes a day <em>less</em> than in 2003. Work didn't take the time. It gave some back.</p></div>
+      <div class="step" data-step="3"><p><strong>TV: cleared.</strong> Down 32 minutes. Between work and TV, young people got <strong>42 minutes a day back</strong>, and still spent less of it together.</p></div>
+      <div class="step" data-step="4"><p><strong>Sleep and chores: suspects.</strong> Both were caught with extra time. Sleep: <strong>45 minutes more</strong> a day. Chores: <strong>25 more</strong>.</p></div>
+      <div class="step" data-step="5"><p><strong>Games: suspect.</strong> Twice the time it had in 2003: 29 minutes a day, now 60. <strong>The only kind of fun that grew.</strong></p></div>
+      <div class="step" data-step="6"><p><strong>The most obvious person of interest isn't in our lineup at all.</strong> The survey has no category for your phone. Phone time hides inside every figure standing here, which makes it hard to convict.</p></div>
     </div>
     <div class="viz" id="moved-viz" data-owner="Chloe · ch-moved.js" data-placeholder="The day's blocks in a lineup, each with its alibi"></div>
   </section>
@@ -98,62 +113,55 @@
   <!-- ===== Clue 3 · the empty chair (restored from prototype 2, Nov 29) ===== -->
   <section class="chapter" id="friends" data-chapter="friends" aria-labelledby="friends-title">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">Clue 3</p><h2 id="friends-title">The empty chair</h2><p>Across all ages, time with friends fell from 65 minutes a day in 2010 to 32 in 2024–25.</p><p class="scope-note">These numbers cover all ages 15 and older. Time with friends includes activities beyond socializing.</p></div>
-      <div class="step" data-step="1"><p>And it was going before anything closed. By 2019 it was already down to 43 minutes. The decline was underway before the pandemic.</p></div>
-      <div class="step" data-step="2"><p>There is no annual estimate for 2020. By 2021, time with friends was 34 minutes a day. The missing year is a gap in the survey, not a day with nobody there.</p></div>
-      <div class="step" data-step="3"><p>In 2024–25, the average was 32 minutes. Each figure stands for about one minute of an average day, not one person followed through the years.</p></div>
+      <div class="step" data-step="0"><p class="kicker exhibit">Exhibit C</p><h2 id="friends-title"><span class="h-lead">New evidence:</span> the missing time was time with friends.</h2><p>The lineup showed what filled the day. This shows who we stopped seeing. Each chair is a minute a day with friends, back in 2010.</p></div>
+      <div class="step" data-step="1"><p>Time with friends was falling long before COVID: from 64 minutes a day to <strong>43 by 2019</strong>.</p></div>
+      <div class="step" data-step="2"><p>Today it's <strong>32 minutes a day</strong>. Half of what it was.</p></div>
     </div>
     <div class="viz" id="friends-viz" data-placeholder="Minutes with friends, as a table emptying"></div>
   </section>
 
-  <!-- ===== Clue 3, continued · who we spend time with (restored from prototype 2) ===== -->
-  <section class="chapter" id="who" data-chapter="who">
+
+  <section class="chapter" id="lines" data-chapter="lines">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">Clue 3</p><p>Not everyone left. Time with a spouse or partner didn't move — 158 minutes, then 157. Family held. Coworkers fell by 40 minutes. The people we lose are the ones we have to choose.</p><p class="scope-note">These numbers cover all ages 15 and older.</p></div>
+      <div class="step" data-step="0"><p><strong>But not everyone left.</strong> Time with a spouse and with family at home barely moved. Friends slid, year after year. Coworkers held, then fell between 2019 and 2021.</p></div>
     </div>
-    <div class="viz" id="who-viz" data-placeholder="Who we spend time with, 2010–2025"></div>
+    <div class="viz" id="lines-viz" data-placeholder="Who we spend time with, 2010–2025"></div>
   </section>
 
-  <!-- ===== 7 · The day went quiet · the scale, absorbs Clue 2 · Georgia ===== -->
   <section class="chapter" id="balance" data-chapter="balance">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">Clue</p><h2>The day went quiet</h2><p>Take every waking hour of an average day for <span data-balance-band>20–24-year-olds</span> in 2010–11. Hours with other people on one side, hours alone on the other.</p></div>
-      <div class="step" data-step="1"><p>Now 2024–25. Alone went from 4h13m to 5h37m. <span data-balance-moved>Three people</span> step off the "with others" side and stand alone.</p><p class="stake">Across a year, that's <strong>a month</strong> of other people's company, gone.</p></div>
-      <div class="step" data-step="2"><p>It isn't only this age group. Time with other people fell for every age group BLS publishes.</p></div>
-      <div class="step" data-step="3"><p>Drag through the years yourself.</p></div>
+      <div class="step" data-step="0"><p class="kicker exhibit">Exhibit D</p><h2>The day went quiet.</h2><p>So where did that time go? More of it was spent alone. Here's a waking day for <span data-balance-band>20–24-year-olds</span>, with others on one side and alone on the other. First, 2010–11.</p></div>
+      <div class="step" data-step="1"><p>Today: <strong>5h37m alone</strong>, up from 4h13m. Across a year, that's a month less time with other people.</p></div>
     </div>
     <div class="viz" id="balance-viz" data-owner="Georgia · balance.js" data-placeholder="The balance scale"></div>
   </section>
 
-  <!-- ===== 8 · THE ANSWER · the ladder of choice · Mariah ===== -->
-  <section class="chapter" id="ladder" data-chapter="ladder" aria-labelledby="ladder-title">
+  <section class="chapter" id="who" data-chapter="who">
     <div class="steps">
-      <div class="step" data-step="0">
-        <p class="kicker">The answer</p><h2 id="ladder-title">The hours nobody had to plan</h2>
-        <p>We can't tell you what took the hour. We can tell you exactly which hours went missing. Sort every kind of company by one thing: <strong>how much has to be arranged before you see that person.</strong></p>
-        <p class="scope-note">All ages 15 and older, 2010–11 to 2024–25. The companion series starts in 2010 and isn't published by age group.</p>
-      </div>
-      <div class="step" data-step="1"><p>A <strong>spouse or partner</strong> takes no arranging at all. They're already there. 158 minutes a day then, 157 now. Nobody left.</p></div>
-      <div class="step" data-step="2"><p><strong>Family in your household</strong>, same house, same answer: 262 to 243.</p></div>
-      <div class="step" data-step="3"><p><strong>Coworkers</strong> you don't choose either — but you do have to go there. 148 to 108. That drop is where the office went.</p></div>
-      <div class="step" data-step="4"><p><strong>Family elsewhere</strong> takes a phone call and a drive. 61 to 43.</p></div>
-      <div class="step" data-step="5"><p><strong>Friends.</strong> Nothing happens unless somebody picks up the phone. 64 minutes to 32 — half the row walks off. That's <strong>eight days a year</strong>, and it leaves friends at under one evening a week.</p></div>
-      <div class="step" data-step="6"><p><strong>The ladder only goes one way.</strong> It isn't that we stopped liking each other. It's that seeing people used to take no arranging — somebody was around, you were bored, you walked past a door.</p><p class="stake">Now every hour with a friend has to be proposed, agreed and scheduled. And the things that have to be arranged are the first things to go. That's what <em>we should get dinner sometime</em> means.</p></div>
+      <div class="step" data-step="0"><p class="kicker exhibit">The answer</p><h2>The people we live with kept their seats.</h2><p>Here's everyone we spend our days with in 2010–11, from the people under our roof to the people we have to go see.</p></div>
+      <div class="step" data-step="1"><h2>The ones we have to plan for lost theirs.</h2><p>Friends take a text, a time and a place. Half of those seats are empty.</p></div>
     </div>
-    <div class="viz" id="ladder-viz" data-owner="Mariah · ch-ladder.js" data-placeholder="Five rungs, ordered by how much choosing it takes"></div>
+    <div class="viz" id="who-viz" data-placeholder="Who we spend time with, 2010–2025"></div>
   </section>
+
 
   <!-- "Everyone's clock is melting" (lineup.js) was removed Nov 29; restore it from git history if needed. -->
 
-  <!-- ===== 10 · The verdict · the closing folded in · Georgia ===== -->
-  <section class="chapter wide" id="clock" data-chapter="clock">
+  <section class="chapter wide verdict" id="clock" data-chapter="clock">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">The verdict</p><h2>Nobody stole it</h2><p>One average day for <span data-you-label>20–24-year-olds</span> in 2003, as a clock. The pink wedge by the water is time spent with other people. The hands hold it in place.</p></div>
-      <div class="step" data-step="1"><p>Run it to 2025. The hands close in, and the front of the clock melts into the lake.</p></div>
-      <div class="step" data-step="2"><p class="verdict-line"><strong>Nobody stole the hour. It just stopped happening by itself.</strong></p><p>Work gave time back. TV gave time back. Parents, with the least room in a day, kept the most of their social lives — because their company is built in. Nothing had to take the hour. Nobody has to steal time that nobody is defending.</p></div>
-      <div class="step" data-step="3"><p>Which is why the next part matters. AI is about to hand back a lot of hours, and the last twenty years are a clean record of what happens to returned time: it goes wherever no decision is required.</p><p class="closing-question">The next hour you get back won't go to anyone unless you decide it does.</p><p>These are changes in averages, not proof that any one activity displaced another. <a href="#methods">Sources and limits of the case ↓</a></p></div>
+      <div class="step verdict-step" data-step="0"><p class="kicker exhibit">The verdict</p><p class="verdict-big">Nobody stole the hour.</p></div>
+      <div class="step verdict-step" data-step="1"><p class="verdict-mid">Seeing someone you don't live with takes a plan.<br>Fewer plans got made.</p></div>
+      <div class="step verdict-step" data-step="2"><p class="verdict-mid">It's still there: <span class="verdict-soc">35 minutes a day.</span></p><p class="verdict-small">Lost to every <em>“we should get dinner sometime”</em> that never got a date.</p></div>
+      <div class="step verdict-step" data-step="3">
+        <div class="poster poster-final" aria-label="The missing poster, updated">
+          <p class="p-head">Missing</p>
+          <dl class="p-facts"><dt>Last seen</dt><dd><s>2003–04</s></dd><dt>Can be found</dt><dd>wherever someone makes a plan</dd></dl>
+        </div>
+        <p class="verdict-small">Phones fill the gaps between plans. AI will soon hand back hours, too.</p>
+      </div>
+      <div class="step verdict-step" data-step="4"><p class="verdict-mid">The next hour you get back won't go to anyone<br><strong>unless you decide it does.</strong></p><p class="verdict-small"><a href="#methods">Sources and limits of the case ↓</a></p></div>
     </div>
-    <div class="viz" id="clock-viz" data-owner="Georgia · clock.js" data-placeholder="The melting clock: novel view"></div>
+    <div class="viz" id="clock-viz" data-owner="Georgia · clock.js" data-placeholder="Back to the desert clock"></div>
   </section>
 
   <!-- ===== 11 · Your case file · explorable ending, linked views · Chloe ===== -->
@@ -201,7 +209,7 @@
 
 <footer class="site-foot">
   <p>Data: <a href="https://www.bls.gov/tus/" target="_blank" rel="noopener">BLS American Time Use Survey</a>, published time series, civilian population ages 15+. "2003–04" and "2024–25" are two-year averages. No estimates were published for 2020. Changes show what moved together, not what caused what.</p>
-  <p>Georgia Messinger · Chloe Nelson-Arzuaga · Mariah Crawford · CS171 Fall 2026 · <a href="prototypes/">Earlier prototypes</a> · <a href="styleguide/">Style guide</a></p>
+  <p>Georgia Messinger · Chloe Nelson-Arzuaga · Mariah Crawford · CS171 Fall 2026 · <a href="styleguide/">Style guide</a></p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
@@ -212,9 +220,9 @@
 <script src="js/ch-guess.js"></script>     <!-- Mariah -->
 <script src="js/ch-drop.js"></script>      <!-- Mariah -->
 <script src="js/ch-day.js"></script>       <!-- Mariah -->
-<script src="js/ch-ladder.js"></script>    <!-- Mariah · the answer -->
 <script src="js/ch-moved.js"></script>     <!-- Chloe -->
 <script src="js/ch-friends.js"></script>   <!-- the empty chair -->
+<script src="js/ch-lines.js"></script>   <!-- Exhibit C, over time -->
 <script src="js/ch-who.js"></script>       <!-- who we spend time with -->
 <script src="js/ch-file.js"></script>      <!-- Chloe -->
 <script src="js/world.js"></script>        <!-- Georgia -->

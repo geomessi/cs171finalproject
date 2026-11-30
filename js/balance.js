@@ -6,14 +6,14 @@
  *
  * What is data:
  * - Tilt is proportional to the difference: (with others − alone) / (with others + alone).
- * - The 24 tiny figures split between the pans in proportion to the minutes, so each figure is
- *   about 1/24 of waking time. "With others" figures stand in groups of three; "alone" figures apart.
+ * - The 24 weights split between the pans in proportion to the minutes, so each weight is
+ *   about 1/24 of waking time. Both pans stack them the same way.
  * - Steps show two-year averages (2010–11, then 2024–25); the slider shows single years.
  * - Age band follows the "I'm…" menu (the "who with" bands differ for 65+: 65–74).
  */
 (function () {
   const BAND = { '000': ['000', 'all ages', 'Americans'], '020': ['020', '20–24', '20–24-year-olds'], '031': ['031', '25–34', '25–34-year-olds'], '038': ['038', '35–44', '35–44-year-olds'], '042': ['042', '45–54', '45–54-year-olds'], '049': ['049', '55–64', '55–64-year-olds'], '065': ['113', '65–74', '65–74-year-olds'] };
-  const F = 24;                       // figures shared between the pans
+  const F = 24;                       // weights shared between the pans
   const W = 600, H = 560, PX = 300, PY = 168, ARM = 214, DROP = 150, GROUND = 478;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hm = m => `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m`;
@@ -31,23 +31,17 @@
   const counts = ({ A, O }) => { const nA = Math.round(F * A / (A + O)); return { nA, nO: F - nA }; };
   const tiltFor = ({ A, O }) => -26 * (O - A) / (O + A);   // degrees; negative lowers the left ("with others") pan
 
-  // A tiny standing person with a long shadow (sun from the left)
+  // One weight = 1/24 of waking time (time, not people). A small cast-iron weight with a handle.
   function person(sel) {
-    sel.append('ellipse').attr('class', 'bp-shadow').attr('cx', 9).attr('cy', 0).attr('rx', 10).attr('ry', 2.2);
-    sel.append('rect').attr('class', 'bp-body').attr('x', -4.5).attr('y', -18).attr('width', 9).attr('height', 18).attr('rx', 4);
-    sel.append('circle').attr('class', 'bp-body').attr('cx', 0).attr('cy', -22.5).attr('r', 4.2);
+    sel.append('path').attr('class', 'bp-weight').attr('d', 'M-7.5,0 L-5.5,-11 L5.5,-11 L7.5,0 Z');
+    sel.append('path').attr('class', 'bp-handle').attr('d', 'M-2.6,-11 C-2.6,-15.4 2.6,-15.4 2.6,-11');
   }
-  function layout(n, alone) {
-    const pts = [];
-    if (alone) {
-      const step = Math.min(30, 150 / Math.max(n, 1));
-      for (let i = 0; i < n; i++) { const row = i % 2; pts.push([(i - (n - 1) / 2) * step, row ? 5 : -3]); }
-    } else {
-      const groups = Math.ceil(n / 3), gap = Math.min(44, 160 / Math.max(groups, 1));
-      for (let i = 0; i < n; i++) {
-        const g = Math.floor(i / 3), m = i % 3;
-        pts.push([(g - (groups - 1) / 2) * gap + (m - 1) * 8, (g % 2 ? 5 : -3) + (m === 1 ? 2 : 0)]);
-      }
+  // Both pans stack the same way: rows of up to 7, bottom row widest, like weights piled on a scale.
+  function layout(n) {
+    const pts = [], per = 7, w = 16, h = 12;
+    for (let i = 0; i < n; i++) {
+      const row = Math.floor(i / per), inRow = Math.min(per, n - row * per) - 0, k = i % per;
+      pts.push([(k - (inRow - 1) / 2) * w, -row * h + 2]);
     }
     return pts;
   }
@@ -74,7 +68,7 @@
     } else placeAt(target);
 
     [[panL, nO, false], [panR, nA, true]].forEach(([pan, n, alone]) => {
-      const pts = layout(n, alone);
+      const pts = layout(n);
       pan.select('.bp-people').selectAll('g.bp-person').data(pts, (d, i) => i).join(
         enter => enter.append('g').attr('class', 'bp-person').style('opacity', 0).call(person)
           .attr('transform', d => `translate(${d[0]},${d[1] - 3})`),
@@ -121,11 +115,7 @@
       .append('feGaussianBlur').attr('stdDeviation', 12);
 
     const scene = svg.append('g').attr('clip-path', 'url(#bp-clip)');
-    scene.append('rect').attr('width', W).attr('height', H).attr('fill', 'url(#bp-sky)');
-    [[120, 120, 90, 26], [470, 92, 110, 30], [380, 250, 70, 18]].forEach(([x, y, rx, ry]) =>
-      scene.append('ellipse').attr('cx', x).attr('cy', y).attr('rx', rx).attr('ry', ry).attr('fill', '#F4A9C8').attr('opacity', 0.8).attr('filter', 'url(#bp-blur)'));
-    scene.append('path').attr('fill', '#E2C29A').attr('d', `M0,${GROUND - 40} C140,${GROUND - 90} 260,${GROUND - 30} 380,${GROUND - 56} S560,${GROUND - 70} ${W},${GROUND - 44} L${W},${H} L0,${H} Z`);
-    scene.append('path').attr('fill', '#D8B489').attr('d', `M0,${GROUND + 6} C170,${GROUND - 20} 420,${GROUND + 24} ${W},${GROUND - 4} L${W},${H} L0,${H} Z`);
+    // No painted sky or dunes of its own: the scale stands in the site's desert like the clock does.
 
     // stand
     scene.append('ellipse').attr('cx', PX + 40).attr('cy', GROUND + 6).attr('rx', 90).attr('ry', 9).attr('fill', '#2A2320').attr('opacity', 0.22);
@@ -172,7 +162,7 @@
     // Testing: "So what am I doing here? What am I doing here?" — say it, where the chart is.
     story.howto(el, 'Drag the slider to move through the years. The verdict below is on the same year, so it moves with it.');
     d3.select(el).append('p').attr('class', 'balance-note')
-      .text('Each figure is about 1/24 of waking time. Tilt and figures are proportional to the hours. BLS American Time Use Survey, "who with" data; no 2020 estimates.');
+      .text('Each weight is about 1/24 of waking time.');
 
     placeAt(0);
   }

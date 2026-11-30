@@ -206,7 +206,7 @@
         <div class="file-grid-wrap">
           <div class="file-card file-hour"></div><div class="file-card file-moved"></div><div class="file-card file-alone"></div>
         </div>
-        <p class="file-caption">American Time Use Survey, BLS. "Then" and "now" average the first and last two years of the range. No estimates exist for 2020. Changes show what moved together, not what caused what.</p>`;
+        <p class="file-caption">"Then" and "now" average the first and last two years of the range. No estimates exist for 2020. Changes show what moved together, not what caused what.</p>`;
       el.append(root);
 
       panels.hour = linePanel(makePanel('hour', 'The hour: socializing'));

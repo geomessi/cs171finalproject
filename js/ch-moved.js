@@ -27,10 +27,10 @@
   const SUSPECTS = [
     { id: 'work',   code: '600013', name: 'Work',   long: 'Working',               step: 2, verdict: 'CLEARED' },
     { id: 'tv',     code: '600025', name: 'TV',     long: 'Watching TV',           step: 3, verdict: 'CLEARED' },
-    { id: 'sleep',  code: '600001', name: 'Sleep',  long: 'Sleep & personal care', step: 4, verdict: 'GREW' },
-    { id: 'chores', code: '600003', name: 'Chores', long: 'Household chores',      step: 4, verdict: 'GREW' },
-    { id: 'games',  code: 'leis',   name: 'Games',  long: 'Games & computer for fun', pre: 'Other leisure & games', step: 5, verdict: "DIDN'T WALK", tag: '' },
-    { id: 'phone',  code: null,     name: 'Phone',  long: 'Your phone',            step: 6, verdict: 'NOT MEASURED' },
+    { id: 'sleep',  code: '600001', name: 'Sleep',  long: 'Sleep & personal care', step: 4, verdict: 'SUSPECT' },
+    { id: 'chores', code: '600003', name: 'Chores', long: 'Household chores',      step: 4, verdict: 'SUSPECT' },
+    { id: 'games',  code: 'leis',   name: 'Games',  long: 'Games & computer for fun', pre: 'Other leisure & games', step: 5, verdict: 'SUSPECT', tag: '' },
+    { id: 'phone',  code: null,     name: 'Phone',  long: 'Your phone',            step: 6, verdict: 'NO RECORD' },
   ];
   const LAST_STEP = 6;
   const LINEUP = 1;   // the step where the flip lands: the whole lineup
@@ -48,7 +48,7 @@
   const FIRST = 2004, LAST = 2025;   // end years the opening chart plays through; 2004 = the 2003–04 baseline, every bar at zero
   const period = end => `${end - 1}–${String(end).slice(2)}`;
   const state = { step: 0, pos: 0, end: FIRST, at: FIRST, f0: null };   // bars start at zero
-  let timer = null, playBtn, slider, sliderOut, timeBox, howto;
+  let autoPlayed = false, timer = null, playBtn, slider, sliderOut, timeBox, howto;
   let section, root, plot, svg, wall, hAxis, hNames, bars, labels, strip, axis, chips, alibi, nextBtn, clipRect;
   let BARS = [];      // all 14 blocks of the day
   let games = null;   // games 20–24, which replaces "other leisure" at step 4
@@ -99,6 +99,7 @@
     return { hold, card, r, pin, f: clamp((pin - r.top) / room) };
   }
   function readYear(list) {
+    return;   // the day step no longer pins; the years play on their own (see step 0 below)
     const h = dayHold(list);
     if (!h || h.f === state.f0) return;
     state.f0 = h.f;
@@ -129,6 +130,42 @@
   function figure(g) {
     g.append('circle').attr('class', 'sx-head').attr('cx', 0).attr('cy', -17).attr('r', 4.1);
     g.append('path').attr('class', 'sx-body').attr('d', 'M0,-12.4 L0,2 M0,-8 L-5.4,-1.4 M0,-8 L5.4,-1.4 M0,2 L-4.6,13 M0,2 L4.6,13');
+  }
+  // One prop per suspect, chunky and rounded, each in its activity's own color (same tokens as the clock
+  // and the opener's list). Head at (0,-17) r 4.1; hands at (±5.4,-1.4). [tag, class, ...geometry]
+  const PROPS = {
+    work: [   // a tie and a briefcase
+      ['path', 'sx-p-fill', 'M-1.2,-12.2 L1.2,-12.2 L0.9,-11 L1.5,-6.6 L0,-5.2 L-1.5,-6.6 L-0.9,-11 Z'],
+      ['path', 'sx-p-line', 'M5.6,-0.6 C5.6,-2.4 9.4,-2.4 9.4,-0.6'],
+      ['rect', 'sx-p-fill', 3.4, -0.8, 8.2, 6, 1.4],
+      ['rect', 'sx-p-ink', 6.9, 1, 1.2, 1.2, 0.3]],
+    tv: [     // big headphones and a remote
+      ['path', 'sx-p-line sx-p-thick', 'M-5,-17.2 C-5,-24.2 5,-24.2 5,-17.2'],
+      ['rect', 'sx-p-fill', -7.2, -19.6, 3.4, 5.4, 1.6], ['rect', 'sx-p-fill', 3.8, -19.6, 3.4, 5.4, 1.6],
+      ['rect', 'sx-p-fill', 4.6, -3.2, 2.4, 5, 0.9]],
+    sleep: [  // a floppy nightcap with a pompom, a mask, and z's
+      ['path', 'sx-p-fill', 'M-4.6,-19.2 C-3.6,-24.6 3.8,-26.4 8.6,-21.2 C6.2,-21.6 4.6,-21 3.6,-19.8 C0.6,-20.8 -2.4,-20.6 -4.6,-19.2 Z'],
+      ['circle', 'sx-p-cream', 8.8, -21, 1.5],
+      ['rect', 'sx-p-fill', -4.4, -18.4, 8.8, 2.4, 1.2],
+      ['text', 'sx-p-z', 9.2, -27, 'z'], ['text', 'sx-p-z sx-p-z2', 12.2, -31, 'z']],
+    chores: [ // a broom with fanned bristles and a puff of dust
+      ['path', 'sx-p-line', 'M8.2,-12.4 L4.2,6.2'],
+      ['path', 'sx-p-fill', 'M2.6,5.6 L6,6.4 L7.4,12.8 C5.4,13.8 1.6,13.4 0,12.2 Z'],
+      ['circle', 'sx-p-dust', -1.6, 13.4, 1.3], ['circle', 'sx-p-dust', -3.6, 12.2, 0.9]],
+    games: [  // a game controller held in both hands
+      ['path', 'sx-p-fill', 'M-6.6,-3.4 C-6.6,-5.2 -3.6,-5 -2,-4.4 L2,-4.4 C3.6,-5 6.6,-5.2 6.6,-3.4 C6.6,-0.6 5.4,1.4 3.8,0.2 L2.4,-1 L-2.4,-1 L-3.8,0.2 C-5.4,1.4 -6.6,-0.6 -6.6,-3.4 Z'],
+      ['circle', 'sx-p-cream', 3.4, -3, 0.7], ['rect', 'sx-p-cream', -4.6, -3.4, 2.4, 0.8, 0.3]],
+    phone: [  // the phone the survey never measured: dashed
+      ['rect', 'sx-p-dashed', 5, -5.4, 3.8, 6.4, 1]],
+  };
+  function props(g, id) {
+    (PROPS[id] || []).forEach(([tag, cls, ...a]) => {
+      const el = g.append(tag).attr('class', cls);
+      if (tag === 'path') el.attr('d', a[0]);
+      else if (tag === 'circle') el.attr('cx', a[0]).attr('cy', a[1]).attr('r', a[2]);
+      else if (tag === 'text') el.attr('x', a[0]).attr('y', a[1]).text(a[2]);
+      else el.attr('x', a[0]).attr('y', a[1]).attr('width', a[2]).attr('height', a[3]).attr('rx', a[4] ?? 0.9);
+    });
   }
 
   let geo = null;
@@ -195,7 +232,7 @@
     chips.classed('is-off', timed);
     if (howto && howto.dataset.phase !== String(timed)) {
       howto.dataset.phase = String(timed);
-      howto.textContent = timed ? 'Press play to run the years, then keep scrolling to line up the suspects.' : 'Keep scrolling to walk the lineup, or pick a suspect.';
+      howto.textContent = timed ? 'Press play to run the years, then keep scrolling to line up the suspects.' : '';   // the lineup walks itself as you scroll
     }
     hAxis.select('.sx-hunit').text(`change since 2003–04, as of ${period(state.end)}`);
     slider.property('value', state.end); sliderOut.text(period(state.end));
@@ -237,6 +274,7 @@
       if (g.slot < 0) return g.d.code === '600024' ? 'social' : 'other';
       if (state.step <= LINEUP) return 'idle';
       const s = SUSPECTS[g.slot];
+      if (state.step === LAST_STEP && s.id !== 'phone') return 'gone';   // the phone gets the stage to itself
       return state.step === s.step ? 'focus' : state.step > s.step ? 'done' : 'wait';
     };
     bars.selectAll('rect.sx-bar').data(shown, g => g.d.code).join('rect')
@@ -267,7 +305,7 @@
       g.append('rect').attr('class', 'sx-hit');
       g.append('rect').attr('class', 'sx-unknown');
       g.append('text').attr('class', 'sx-qmark').text('?');
-      g.append('g').attr('class', 'sx-fig').call(figure);
+      g.append('g').attr('class', 'sx-fig').call(figure).each(function (d) { props(d3.select(this), d.id); });
       g.append('text').attr('class', 'sx-num');
       g.append('text').attr('class', 'sx-name');
       g.append('text').attr('class', 'sx-tag');
@@ -277,7 +315,7 @@
     });
     const reached = d => state.step >= d.step;
     slot.attr('transform', (d, i) => `translate(${slotX(i)},0)`)
-      .attr('data-em', d => (state.step <= LINEUP ? 'idle' : state.step === d.step ? 'focus' : reached(d) ? 'done' : 'wait'))
+      .attr('data-em', d => (state.step <= LINEUP ? 'idle' : state.step === LAST_STEP && d.id !== 'phone' ? 'gone' : state.step === d.step ? 'focus' : reached(d) ? 'done' : 'wait'))
       .style('opacity', enter).style('pointer-events', enter > 0.5 ? null : 'none');
     const figScale = Math.max(1.4, Math.min(narrow ? 2.2 : 3.2, (floor - y(0)) / 30));
     slot.select('.sx-hit').attr('x', -sp / 2).attr('width', sp).attr('y', geo.top - 8).attr('height', geo.height - geo.top + 8);
@@ -351,7 +389,7 @@
   }
   function play() {
     if (timer) { stop(); render(); return; }
-    if (state.at >= LAST) state.at = FIRST;   // start over from zero
+    state.at = FIRST;   // every press plays the whole run, 2003 → 2025
     state.end = Math.round(state.at);
     playBtn.text('❚❚ Pause');
     tweenTo(LAST, (LAST - state.at) * (story.PLAY_MS || 520), d3.easeLinear, true);
@@ -376,15 +414,16 @@
 
       root = document.createElement('div');
       root.className = 'moved-panel';
-      root.innerHTML = `<p class="moved-heading">What moved since 2003–04 <span class="chart-tag">Ages 20–24</span></p>
+      root.innerHTML = `<p class="moved-heading">What moved since 2003–04</p>
         <div class="sx-row"><div class="sx-chips" role="group" aria-label="Jump to a suspect"></div>
         <div class="sx-time"><button type="button" class="sx-play"></button><input type="range" min="${FIRST}" max="${LAST}" step="1" aria-label="End period"><output class="year-big"></output></div></div>
         <div class="moved-plot"></div>
         <div class="sx-foot"><p class="sx-alibi" aria-live="polite"></p><button type="button" class="sx-next"></button></div>
-        <p class="moved-caption">American Time Use Survey, BLS. Change in minutes a day, 2003–04 → 2024–25, each end an average of two survey years. Ages 20–24. ATUS has no phone category.</p>`;
+        <p class="moved-caption">Change in minutes a day, 2003–04 → 2024–25, each end an average of two survey years. ATUS has no phone category.</p>`;
       el.append(root);
       howto = story.howto(root, 'Press play to run the years, then keep scrolling to line up the suspects.');
       root.prepend(root.querySelector('.chart-howto'));
+      howto.classList.add('sr-only');   // the Play button and the scroll steps say it; kept for screen readers
       root.prepend(root.querySelector('.moved-heading'));
       plot = root.querySelector('.moved-plot');
       timeBox = d3.select(root.querySelector('.sx-time'));
@@ -428,6 +467,8 @@
       state.step = Math.max(0, Math.min(LAST_STEP, n));
       readScroll();
       render();
+      // First time the reader reaches the day: run the years once by themselves. Play replays them.
+      if (n === 0 && !autoPlayed) { autoPlayed = true; state.at = FIRST; if (!timer) play(); }
     },
   });
 })();

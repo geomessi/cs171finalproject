@@ -52,3 +52,98 @@
 .drop-input { cursor:crosshair; touch-action:pan-y; }
 .drop-input:focus-visible { outline-offset:2px; }
 @media (max-width:820px) { .opening-panel { gap:8px; padding:8px 0; } .opening-caption { font-size:11px; } .opening-summary { font-size:12px; } .opening-button { min-height:40px; padding:8px 12px; } #guess .viz { min-height:500px; } #drop .viz { min-height:440px; } }
+
+/* Guess, stripped down: one question beside the hour dial, no cards, no captions. The button waits for a drag. */
+#guess .step.guess-ask { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border: 0; }
+.guess-ask .ask-then { font: 500 clamp(20px, 2vw, 26px)/1.3 var(--body); color: var(--c-social); margin: 0 0 6px; }
+.guess-ask h2 { font-size: clamp(44px, 5.2vw, 84px); color: #fffaf2; margin: 0 0 12px; text-shadow: 0 2px 4px rgba(8,10,30,.5), 0 4px 40px rgba(8,10,30,.55); }
+.guess-ask .ask-how { font: 14px var(--mono); color: var(--muted); }
+#guess .viz { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.opening-guess .guess-top .opening-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }   /* kept for screen readers */
+.opening-guess:not([data-touched="true"]) .opening-button { visibility: hidden; }
+.guess-feedback { gap: 14px; }
+.guess-answer { font: 700 clamp(56px, 6vw, 96px)/1 var(--display); color: var(--c-social); }
+.guess-legend[hidden] { display: none; }
+
+/* "Drag me": a pulsing ring on the knob and a tag beside it, until the reader touches the dial. */
+.guess-pulse { fill: none; stroke: var(--sand); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: guess-pulse 1.6s ease-out infinite; }
+@keyframes guess-pulse { from { transform: scale(1); opacity: .9; } to { transform: scale(3); opacity: 0; } }
+.guess-hint-box { fill: var(--sand); }
+.opening-panel .guess-hint-text { fill: #1b1a22; font: 600 14px var(--body); }
+.guess-hint { pointer-events: none; animation: guess-hint-in .5s ease 1s both; }
+@keyframes guess-hint-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .guess-pulse { animation: none; } }
+
+/* Soft gate after the guess: later chapters dim until a guess is locked in or skipped. */
+html.guess-pending #guess ~ section { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }   /* nothing after the guess shows until there is one */
+#guess ~ section { transition: opacity .8s, visibility 0s; }
+.guess-gate { position: fixed; left: 50%; bottom: 7vh; transform: translate(-50%, 12px); z-index: 8; margin: 0;
+  padding: 12px 18px; border-radius: 999px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line);
+  font: 15px var(--body); color: var(--ink); white-space: nowrap; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; }
+html.guess-pending .guess-gate.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.guess-gate button { font: inherit; color: var(--sand); background: none; border: 0; padding: 0 0 0 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Make the moment unmistakable: a "Your turn" stamp, an instruction in the imperative, an arrow to the dial. */
+.guess-ask .ask-turn { display: inline-block; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: var(--sand); color: #1b1a22;
+  font: 700 13px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.guess-ask .ask-how { font: 600 clamp(17px, 1.6vw, 21px) var(--body); color: var(--sand); margin-top: 6px; }
+.guess-ask .ask-how span { display: inline-block; animation: ask-nudge 1.4s ease-in-out infinite; }
+@keyframes ask-nudge { 0%, 100% { transform: none; } 50% { transform: translateX(8px); } }
+html:not(.guess-pending) .guess-ask .ask-how span { animation: none; }
+@media (prefers-reduced-motion: reduce) { .guess-ask .ask-how span { animation: none; } }
+
+/* Then / Now: the same little label on both lines, so the comparison reads at a glance. */
+.guess-ask .ask-tag { display: block; font: 700 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 4px; opacity: .8; }
+.guess-ask .ask-then { margin-bottom: 18px; }
+.guess-ask h2 .ask-tag { color: var(--sand); text-shadow: none; }
+.opening-guess:not([data-touched="true"]) .guess-readout { visibility: hidden; }   /* "Your guess" appears once there is one */
+
+/* Calmer dial: a light sand fill with an edge instead of a solid disc, no readout above, the number inside. */
+.guess-wedge { fill-opacity: .38; stroke: var(--sand); stroke-width: 2; }
+.opening-guess .guess-readout { display: none; }
+.opening-panel .guess-center { fill: #fffaf2; font: 700 34px var(--display); paint-order: stroke; stroke: rgba(10,10,30,.35); stroke-width: 6px; }
+.opening-panel .guess-tick-label { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.opening-guess { padding-top: 48px; }   /* room for the "1 hour" label above the dial */
+.opening-guess[data-revealed="true"] .guess-knob, .opening-guess[data-revealed="true"] .guess-face { cursor: default; }   /* locked in */
+
+
+/* The dial in the site's chart style (like the line chart): dark glass, thin muted rings, the 2003 hour
+   in faint pink, your guess in sand, the answer as a pink ring. */
+.guess-paper { fill: rgba(14,14,28,.55); }
+.guess-rim { fill: none; stroke: var(--muted); stroke-opacity: .6; stroke-width: 1.2; }
+.opening-guess .guess-ticks { stroke: var(--faint); stroke-opacity: 1; }
+.guess-wedge { fill: var(--sand); fill-opacity: .8; stroke: none; }
+.guess-hand { stroke: #fffaf2; stroke-width: 2.5; }
+.guess-pivot { fill: #fffaf2; }
+.guess-knob { fill: var(--sand); stroke: var(--bg); stroke-width: 2; }
+.guess-pulse { stroke: var(--sand); }
+.opening-panel .guess-tick-label { fill: var(--muted); opacity: 1; }
+.opening-panel .guess-center { fill: #fffaf2; stroke: rgba(10,10,30,.5); stroke-width: 5px; }
+.guess-hint-box { fill: rgba(14,14,28,.85); stroke: var(--sand); stroke-width: 1; }
+.opening-panel .guess-hint-text { fill: var(--sand); font: 600 13px var(--mono); letter-spacing: .04em; }
+.guess-band { fill: var(--c-social); }
+.opening-guess[data-revealed="true"] .guess-knob, .opening-guess[data-revealed="true"] .guess-face { cursor: default; }
+
+/* The reveal, on the left where the question was. The dial's own button and readout step aside. */
+.opening-guess[data-revealed="true"] .opening-button, .opening-guess .guess-feedback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.guess-ask .ask-answer { display: block; color: var(--c-social); }
+.guess-ask .ask-you { font: 500 clamp(18px, 1.7vw, 22px) var(--body); color: #fffaf2; margin: 4px 0 26px; opacity: .85; }
+.guess-ask .ask-next { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+  background: var(--sand); color: #1b1a22; font: 600 16px var(--body); text-decoration: none; box-shadow: 0 8px 30px rgba(0,0,0,.35);
+  animation: op-swap .5s ease .4s both; }
+.guess-ask .ask-next span { display: inline-block; animation: ask-bob 1.4s ease-in-out infinite; }
+@keyframes ask-bob { 0%, 100% { transform: none; } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .guess-ask .ask-next span { animation: none; } }
+
+/* One column for the whole interaction. The dial's own button stays for keyboard users but is hidden. */
+.opening-guess .opening-button { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.guess-ask .ask-guess { display: block; color: var(--sand); font-variant-numeric: tabular-nums; }
+.guess-ask .ask-act { display: none; align-items: center; gap: 10px; margin-top: 18px; padding: 12px 22px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--sand); color: #1b1a22; font: 600 16px var(--body); box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.guess-ask.has-act .ask-act { display: inline-flex; animation: op-swap .4s ease both; }
+.guess-ask .ask-act span { display: inline-block; animation: ask-bob 1.4s ease-in-out infinite; }
+.guess-ask .ask-you:empty { display: none; }
+.guess-ask .ask-you { margin: 4px 0 0; }
+.guess-ask .ask-next { display: none; }
+@media (prefers-reduced-motion: reduce) { .guess-ask .ask-act span { animation: none; } }

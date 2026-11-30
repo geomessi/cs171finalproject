@@ -8,7 +8,8 @@
   let root, plot, svg, clip, gap, bridges, paths, labels, endpoints, cursor, input, summary, inspection, x, y, height;
   const average = (age, years) => story.avg(story.series(age, '600024'), years);
   const primary = () => state.step === 3 ? story.you : '020';
-  const visibleAges = () => state.step >= 2 ? ages : ['020'];
+  // Step 0 shows every age at its 2003 start (the claim is "most social", so the others must be there); step 1 is pink alone.
+  const visibleAges = () => state.step === 1 ? ['020'] : ages;
   function color(age) {
     if (state.step === 3 && age === story.you) return 'var(--accent)';
     return age === '020' ? 'var(--c-social)' : 'var(--muted)';
@@ -55,7 +56,7 @@
       .attr('d', age => line(story.data.years.map((year,i) => [year, story.series(age,'600024')[i]])))
       .style('stroke', color).style('stroke-width', age => age === primary() ? 3 : 1.5)
       .interrupt().transition().duration(duration ? 450 : 0)
-      .style('opacity', age => state.step < 2 && age !== '020' ? 0 : age === primary() ? 1 : 0.55);
+      .style('opacity', age => state.step === 1 && age !== '020' ? 0 : age === primary() ? 1 : 0.55);
     paths.selectAll('path').filter(age => age === primary()).raise();
     // 2020: BLS published nothing. Mark the gap and bridge each visible line across it.
     story.gapMark(gap, x, 22, bottom);
@@ -75,21 +76,23 @@
     });
     point.attr('transform', d => `translate(${x(d.year)},${y(d.value)})`).style('color',color(age));
     point.select('circle').style('fill',color(age));
-    point.select('.drop-end-value').attr('x',d => d.id === 'first' ? 8 : -8).attr('y',-23)
+    point.select('.drop-end-value').attr('x',d => d.id === 'first' ? 8 : -8).attr('y',d => d.id === 'first' ? -23 : 24)   // the 2024–25 label sits below its dot: the line above it is busy
       .attr('text-anchor',d => d.id === 'first' ? 'start':'end').text(d => `${format(d.value)} min`);
-    point.select('.drop-end-period').attr('x',d => d.id === 'first' ? 8 : -8).attr('y',-9)
+    point.select('.drop-end-period').attr('x',d => d.id === 'first' ? 8 : -8).attr('y',d => d.id === 'first' ? -9 : 38)
       .attr('text-anchor',d => d.id === 'first' ? 'start':'end').text(d => d.period);
     // Leaders keep crowded age-group labels readable at the right edge.
-    const i = story.data.years.indexOf(2025);
-    const labData = visibleAges().map(a => ({age:a, actualY:y(story.series(a,'600024')[i])})).sort((a,b) => a.actualY-b.actualY);
+    // Labels sit at the end of what's drawn: 2003 on step 0 (just the starts), 2025 after that.
+    const i = story.data.years.indexOf(state.step === 0 ? 2003 : 2025), lx = state.step === 0 ? x(2004) + 6 : x(2025);
+    const labData = visibleAges().filter(a => !(state.step === 0 && a === '020')).map(a =>   // pink's own label would sit on its 61.2 label
+       ({age:a, actualY:y(story.series(a,'600024')[i])})).sort((a,b) => a.actualY-b.actualY);
     labData.forEach((d,i) => { d.labelY = Math.max(d.actualY, i ? labData[i-1].labelY+19 : 22); });
     for (let i=labData.length-1; i>=0; i--) labData[i].labelY = Math.min(labData[i].labelY, i===labData.length-1 ? bottom-5 : labData[i+1].labelY-19);
-    const lab = labels.selectAll('g').data(state.step>=1 ? labData:[],d => d.age).join(enter => {
+    const lab = labels.selectAll('g').data(labData,d => d.age).join(enter => {
       const g=enter.append('g'); g.append('path'); g.append('text'); return g;
     });
-    lab.select('path').attr('d',d => `M${x(2025)+3},${d.actualY}L${x(2025)+12},${d.labelY}H${x(2025)+17}`)
+    lab.select('path').attr('d',d => `M${lx+3},${d.actualY}L${lx+12},${d.labelY}H${lx+17}`)
       .attr('fill','none').style('stroke',d => color(d.age)).style('opacity',.65);
-    lab.select('text').attr('x',x(2025)+21).attr('y',d => d.labelY+4).style('fill',d => color(d.age))
+    lab.select('text').attr('x',lx+21).attr('y',d => d.labelY+4).style('fill',d => color(d.age))
       .text(d => `${state.step===3 && d.age===story.you ? 'You · ':''}${story.ageName(d.age)}`);
     summary.textContent = state.step===0 ? `${format(start)} min/day for ages 20–24 in 2003–04.`
       : `Ages ${story.ageName(age)}: ${format(start)} → ${format(end)} min/day. Down ${format(start-end)} min (${Math.round((start-end)/start*100)}%).`;
@@ -103,9 +106,9 @@
       root=document.createElement('div'); root.className='opening-panel opening-drop';
       root.innerHTML=`<p class="opening-heading">Daily socializing, by age</p><p class="opening-summary"></p>
         <div class="opening-plot"></div><p class="opening-inspection"></p>
-        <p class="opening-caption">American Time Use Survey, BLS. Lines: annual averages. Endpoint dots: two-year averages. BLS published no estimates for 2020.</p>`;
+        <p class="opening-caption">Lines: annual averages. Endpoint dots: two-year averages.</p>`;
       el.append(root); plot=root.querySelector('.opening-plot'); summary=root.querySelector('.opening-summary'); inspection=root.querySelector('.opening-inspection');
-      root.insertBefore(story.howto(root, HOWTO), inspection);
+      { const h = story.howto(root, HOWTO); h.classList.add('sr-only'); root.insertBefore(h, inspection); }   // the step text says how; this stays for keyboard and screen-reader users
       svg=d3.select(plot).append('svg').attr('role','group').attr('aria-label','Socializing minutes per day, 2003–2025');
       svg.append('g').attr('class','drop-grid').attr('aria-hidden','true');
       gap=svg.append('g').attr('aria-hidden','true');

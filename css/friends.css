@@ -20,3 +20,15 @@
   #friends .viz { min-height: 560px; }
   .friends-summary { font-size: 11px; }
 }
+
+/* Exhibit C, continued: one table per kind of company (ch-who.js). Chairs and figures share the look above. */
+#who .viz { min-height: 520px; }
+.who-panel { height: 100%; display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 8px 0; }
+.who-panel p { margin: 0; }
+.who-heading { color: var(--ink); font: 600 14px var(--body); }
+.who-period { margin-left: 8px; color: var(--sand); font: 600 13px var(--mono); }
+.who-plot { position: relative; flex: 1; min-height: 300px; }
+.who-plot svg { width: 100%; height: 100%; overflow: visible; }
+.who-name { fill: var(--ink); font: 500 13px var(--body); dominant-baseline: middle; }
+.who-mins { fill: var(--muted); font: 12px var(--mono); dominant-baseline: middle; }
+.who-summary { min-height: 2.6em; color: var(--ink); font: 12px/1.5 var(--mono); }

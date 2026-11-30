@@ -21,3 +21,11 @@
 .balance-out { font: 600 18px var(--display); font-variation-settings: "SOFT" 100; min-width: 5ch; text-align: right; }
 .balance-note { font-size: 12px; color: var(--muted); margin: 0; }
 @media (max-width: 820px) { .balance-note { display: none; } }
+
+/* The scale stands in the desert itself: no card around it. */
+#balance .viz { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* Scroll drives the scale (2010–11, then today); the slider, its instruction and the figure note were a second, confusing layer. */
+#balance .balance-controls, #balance .chart-howto, #balance .balance-note { display: none; }
+/* Weights, not people: each is 1/24 of waking time. */
+.balance-viz .bp-weight { fill: #A9A2B4; stroke: #2A2320; stroke-width: 1; }
+.balance-viz .bp-handle { fill: none; stroke: #A9A2B4; stroke-width: 2; stroke-linecap: round; }

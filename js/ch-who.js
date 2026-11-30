@@ -1,115 +1,100 @@
 /*
- * Clue 3, continued · Who we lost time with
- * Owner: Chloe (Package 2). Only this package edits this file.
+ * Exhibit C, continued · Who else lost time: one table per kind of company
+ * Owner: Chloe (Package 2). Rebuilt Nov 30 from the five-line chart (git history has the lines).
  *
- * Five lines, 2010 → 2025, all ages: waking minutes a day spent with friends, coworkers, own kids,
- * family elsewhere, and a spouse or partner. Ends are labeled directly (no legend) with two-year
- * averages, 2010–11 and 2024–25. Companion categories overlap, so the lines must not be added up.
- * "Who with" data starts in 2010 and isn't published by age for these companions, so this chapter
- * covers everyone 15 and older and ignores the "I'm…" menu.
- * One step: the lines draw in, with friends, spouse and coworkers (the three the copy names) lit.
+ * Carries on from Exhibit C's empty chairs. Each kind of company gets its own table, ordered from
+ * the people you live with to the people you have to make plans to see. One chair = 10 waking
+ * minutes a day (two-year averages, rounded). Step 0 shows 2010–11, every seat filled; step 1 runs
+ * to 2024–25: figures leave, and their chairs stay, dashed, so what's missing stays visible.
+ * Companion categories overlap (time can be with family and friends at once), so tables aren't summed.
+ * "Who with" data starts in 2010 and isn't published by age, so this covers everyone 15 and older.
  */
 (function () {
+  const PER = 10;   // minutes a day per chair
   const START = [2010, 2011], END = [2024, 2025];
-  const LINES = [
-    { who: '03', id: 'spouse', name: 'Spouse or partner' },
-    { who: '35', id: 'work', name: 'Coworkers' },
-    { who: '36', id: 'kids', name: 'Own kids' },
-    { who: '42', id: 'family', name: 'Family elsewhere' },
-    { who: '43', id: 'friends', name: 'Friends' },
+  const TABLES = [
+    { who: '24', name: 'Family at home' },
+    { who: '03', name: 'Spouse or partner' },
+    { who: '35', name: 'Coworkers' },
+    { who: '42', name: 'Family elsewhere' },
+    { who: '43', name: 'Friends' },
   ];
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let root, plot, svg, rows, period, summary, now = false;
 
-  const state = { drawn: false };
-  let root, plot, svg, grid, xAxis, yAxis, paths, marks, summary;
-
-  const series = d => story.data.who[`${d.who}|000|00`];
-  const lit = d => ['friends', 'spouse', 'work'].includes(d.id);
+  const avg = (who, ys) => story.avg(story.data.who[`${who}|000|00`] || [], ys);
 
   function render(animate = false) {
     if (!root) return;
-    const width = Math.max(260, plot.clientWidth), height = Math.max(240, plot.clientHeight);
-    const narrow = width < 450;
-    const left = 40, right = narrow ? 96 : 176, top = 24, bottom = height - 26;
+    const width = Math.max(280, plot.clientWidth), height = Math.max(300, plot.clientHeight);
+    const narrow = width < 520;
+    const labelW = narrow ? 0 : 150, left = 8 + labelW, right = 64;
+    const rowH = Math.min(78, (height - 10) / TABLES.length);
+    const maxChairs = d3.max(TABLES, t => t.seats);
+    const cell = Math.min(26, (width - left - right) / maxChairs);
     svg.attr('viewBox', `0 0 ${width} ${height}`);
-    const years = story.data.years.filter(y => y >= 2010);
-    const x = d3.scaleLinear().domain([2010, 2025]).range([left, width - right]);
-    const y = d3.scaleLinear().domain([0, 180]).range([bottom, top]);
+    period.textContent = now ? '2024–25' : '2010–11';
 
-    grid.selectAll('line').data([0, 60, 120, 180]).join('line').attr('class', 'who-gridline')
-      .attr('x1', left).attr('x2', x(2025)).attr('y1', y).attr('y2', y);
-    xAxis.attr('transform', `translate(0,${bottom})`)
-      .call(d3.axisBottom(x).tickValues(narrow ? [2010, 2015, 2020, 2025] : [2010, 2013, 2016, 2019, 2022, 2025]).tickFormat(d3.format('d')).tickSize(0).tickPadding(8))
-      .call(g => g.select('.domain').remove());
-    yAxis.attr('transform', `translate(${left},0)`)
-      .call(d3.axisLeft(y).tickValues([0, 60, 120, 180]).tickSize(0).tickPadding(8))
-      .call(g => g.select('.domain').remove());
-    svg.select('.who-unit').attr('x', left).attr('y', top - 10).text('waking min/day with…, all ages');
-    svg.select('.who-gap').attr('x', x(2020)).attr('y', bottom - 8).attr('text-anchor', 'middle').text('2020: no survey');
+    rows.attr('transform', (t, i) => `translate(0,${i * rowH + (narrow ? 22 : 10)})`);
+    rows.select('.who-name').attr('x', narrow ? 8 : 8).attr('y', narrow ? -6 : rowH / 2 - 2).text(t => t.name);
+    rows.select('.who-mins').text(t => `${Math.round(now ? t.b : t.a)} min`)
+      .attr('x', t => left + t.seats * cell + 10).attr('y', rowH / 2 - 2);
+    rows.select('.who-table').attr('x1', left).attr('x2', t => left + t.seats * cell).attr('y1', rowH / 2 + 6).attr('y2', rowH / 2 + 6);
 
-    const line = d3.line().defined(d => d[1] != null).x(d => x(d[0])).y(d => y(d[1]));
-    const duration = animate && !state.drawn && !still() ? 1200 : 0;
-    paths.selectAll('path').data(LINES, d => d.id).join('path')
-      .attr('class', d => `who-line who-${d.id}`).classed('is-lit', lit)
-      .attr('d', d => line(years.map(yr => [yr, series(d)[story.data.years.indexOf(yr)]])))
-      .each(function () {
-        if (!duration) return;
-        const len = this.getTotalLength();
-        d3.select(this).attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len)
-          .transition().duration(duration).ease(d3.easeCubicInOut).attr('stroke-dashoffset', 0)
-          .on('end', function () { d3.select(this).attr('stroke-dasharray', null); });
+    rows.each(function (t) {
+      const filled = now ? t.seatsNow : t.seats;
+      const seat = d3.select(this).selectAll('g.who-seat').data(d3.range(t.seats)).join(e => {
+        const g = e.append('g').attr('class', 'who-seat');
+        g.append('rect').attr('class', 'friends-chair').attr('x', -6).attr('y', 1).attr('width', 12).attr('height', 15).attr('rx', 2);
+        const p = g.append('g').attr('class', 'friends-person');
+        p.append('circle').attr('cy', -4).attr('r', 3.2);
+        p.append('path').attr('d', 'M-4.5,3Q0,-1.5 4.5,3L4.5,12H-4.5Z');
+        return g;
       });
-    if (duration) state.drawn = true;
-
-    // End labels, nudged apart so they never overlap
-    const ends = LINES.map(d => ({ ...d, a: story.avg(series(d), START), b: story.avg(series(d), END) }));
-    const placed = ends.map(d => ({ d, y: y(d.b) })).sort((p, q) => p.y - q.y);
-    placed.forEach((p, i) => { if (i && p.y - placed[i - 1].y < 15) p.y = placed[i - 1].y + 15; });
-    const label = marks.selectAll('g.who-end').data(placed, p => p.d.id).join(enter => {
-      const g = enter.append('g').attr('class', 'who-end');
-      g.append('circle').attr('class', 'a').attr('r', 3.5); g.append('circle').attr('class', 'b').attr('r', 3.5);
-      g.append('text').attr('class', 'start'); g.append('text').attr('class', 'name');
-      return g;
+      seat.attr('transform', i => `translate(${left + (i + 0.5) * cell},${rowH / 2 - 12})`);
+      seat.select('.friends-chair').classed('is-empty', i => i >= filled);
+      const people = seat.select('.friends-person').interrupt();
+      const dur = animate && !still() ? 650 : 0;
+      // The figures nearest the end of the table leave first, one after another.
+      (dur ? people.transition().delay(i => Math.max(0, t.seats - 1 - i) * 60).duration(dur).ease(d3.easeCubicInOut) : people)
+        .style('opacity', i => (i < filled ? 1 : 0))
+        .attr('transform', i => `translate(0,${i < filled ? 0 : 12})`);
     });
-    label.attr('data-line', p => p.d.id).classed('is-lit', p => lit(p.d))
-      .style('opacity', 0).transition().delay(duration).duration(duration ? 400 : 0).style('opacity', 1);
-    label.select('.a').attr('cx', x(2010.5)).attr('cy', p => y(p.d.a));
-    label.select('.b').attr('cx', x(2024.5)).attr('cy', p => y(p.d.b));
-    // Start labels: nudged apart the same way
-    const starts = ends.map(d => ({ id: d.id, y: y(d.a) - 7 })).sort((p, q) => p.y - q.y);
-    starts.forEach((p, i) => { if (i && p.y - starts[i - 1].y < 13) p.y = starts[i - 1].y + 13; });
-    const startY = Object.fromEntries(starts.map(p => [p.id, p.y]));
-    label.select('.start').attr('x', x(2010.5) + 7).attr('y', p => startY[p.d.id]).text(p => Math.round(p.d.a));
-    label.select('.name').attr('x', x(2025) + 8).attr('y', p => p.y + 4)
-      .text(p => `${narrow ? p.d.name.split(' ')[0] : p.d.name} ${Math.round(p.d.b)}`);
 
-    const f = ends.find(d => d.id === 'friends'), s = ends.find(d => d.id === 'spouse'), w = ends.find(d => d.id === 'work');
-    summary.textContent = `2010–11 → 2024–25: friends ${Math.round(f.a)} → ${Math.round(f.b)}, spouse ${Math.round(s.a)} → ${Math.round(s.b)}, coworkers ${Math.round(w.a)} → ${Math.round(w.b)} min/day.`;
-    svg.attr('aria-label', `Waking minutes a day spent with each kind of company, all ages, 2010–11 to 2024–25. ${ends.map(d => `${d.name}: ${Math.round(d.a)} to ${Math.round(d.b)}`).join('. ')}.`);
+    const lines = TABLES.map(t => `${t.name}: ${Math.round(now ? t.b : t.a)} minutes a day`).join('. ');
+    svg.attr('aria-label', `Waking time with each kind of company, all ages 15 and older, ${now ? '2024–25' : '2010–11'}. One chair is about ${PER} minutes a day. ${lines}.`);
+    summary.textContent = now
+      ? 'The people at home kept their seats. Coworkers lost 4 chairs, most of them after 2020. Friends lost half.'
+      : 'Every seat filled: 2010–11.';
   }
 
   story.chapter('who', {
     init(el) {
+      TABLES.forEach(t => {
+        t.a = avg(t.who, START); t.b = avg(t.who, END);
+        t.seats = Math.round(t.a / PER); t.seatsNow = Math.round(t.b / PER);
+      });
       root = document.createElement('div');
       root.className = 'who-panel';
-      root.innerHTML = `<p class="who-heading">Who we spend waking time with <span class="chart-tag">All ages 15+</span></p>
-        <p class="who-summary"></p>
+      root.innerHTML = `<p class="who-heading">Who we spend waking time with <span class="chart-tag">All ages 15+</span> <span class="who-period"></span></p>
         <div class="who-plot"></div>
-        <p class="who-caption">American Time Use Survey, BLS. Waking minutes a day in the company of each group, from 2010 ("who with" data starts then). Groups overlap, so the lines don't add up. Numbers at the ends average two survey years. No estimates exist for 2020.</p>`;
+        <p class="who-summary" role="status" aria-live="polite"></p>
+        <p class="friends-caption">One chair ≈ ${PER} minutes a day, not one person. Empty chairs compare with 2010–11.</p>`;
       el.append(root);
       plot = root.querySelector('.who-plot');
+      period = root.querySelector('.who-period');
       summary = root.querySelector('.who-summary');
       svg = d3.select(plot).append('svg').attr('role', 'img');
-      grid = svg.append('g').attr('aria-hidden', 'true');
-      xAxis = svg.append('g').attr('class', 'axis').attr('aria-hidden', 'true');
-      yAxis = svg.append('g').attr('class', 'axis').attr('aria-hidden', 'true');
-      svg.append('text').attr('class', 'who-unit').attr('aria-hidden', 'true');
-      svg.append('text').attr('class', 'who-gap').attr('aria-hidden', 'true');
-      paths = svg.append('g').attr('aria-hidden', 'true');
-      marks = svg.append('g').attr('aria-hidden', 'true');
+      rows = svg.selectAll('g.who-row').data(TABLES).join(e => {
+        const g = e.append('g').attr('class', 'who-row');
+        g.append('text').attr('class', 'who-name');
+        g.append('line').attr('class', 'friends-table who-table');
+        g.append('text').attr('class', 'who-mins');
+        return g;
+      });
       new ResizeObserver(() => render()).observe(plot);
       render();
     },
-    step() { render(true); },
+    step(n) { const next = n >= 1; if (next !== now) { now = next; render(true); } },
   });
 })();

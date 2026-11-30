@@ -72,7 +72,7 @@
     // Socializing is the only luminous color; everything else stays at dusk. These match the
     // --c-* tokens in css/base.css, so the 3D face and the 2D charts name a day the same way.
     act: {
-      '600001': '#34466A', '600013': '#7C6B45', '600016': '#66603F', '600003': '#594F47', '600007': '#4F463F',
+      '600001': '#34466A', '600013': '#9A7A3E', '600016': '#3E6F73', '600003': '#7B4A3A', '600007': '#4F463F',
       '600010': '#4F463F', '600018': '#4A453F', '600022': '#40604A', '600025': '#4F4588', 'leis': '#6F63B8',
       '600030': '#343741', '600033': '#343741', '600034': '#343741',
     },
@@ -139,7 +139,7 @@
   let ready = false, starting = null, age = '020', year = 2003;
   let renderer, scene, camera, sun, hemi, skyMat, clockGroup, mirrorClock, faceTex, faceCtx, grooves;
   let distant = [];
-  let clockY = 4, deformables = [], walkers, walkerShadows, drips = [], ripples = [], pinkPool, clouds = [];
+  let clockY = 4, leaks = [], leakOn = false, introAway = false, focusPink = false, faceLabels = true, deformables = [], walkers, walkerShadows, drips = [], ripples = [], pinkPool, clouds = [];
   const target = { arcs: null, lost: 0, share: 0.3, dusk: 0 };
   const cur = { arcs: null, lost: 0, share: 0.3, dusk: 0, melt: -1 };
   const mouse = { x: 0, y: 0 };
@@ -218,15 +218,16 @@
     shade.addColorStop(0, 'rgba(255,250,240,0.16)'); shade.addColorStop(1, 'rgba(60,40,30,0.16)');
     g.fillStyle = shade; g.beginPath(); g.arc(C0, C0, RPX, 0, Math.PI * 2); g.fill();
   }
-  function drawFace() { paintFace(faceCtx, cur.arcs, 1); faceTex.needsUpdate = true; }
-  function paintFace(g, arcs, k) {   // k scales the TEX-sized drawing onto a smaller canvas
+  function drawFace() { paintFace(faceCtx, cur.arcs, 1, focusPink, faceLabels); faceTex.needsUpdate = true; }
+  function paintFace(g, arcs, k, focus = false, labels = true) {   // k scales the TEX-sized drawing onto a smaller canvas; focus: only pink is lit
     g.setTransform(k, 0, 0, k, 0, 0);
     g.clearRect(0, 0, TEX, TEX);
     g.fillStyle = PAL.face; g.beginPath(); g.arc(C0, C0, RPX, 0, Math.PI * 2); g.fill();
     const r0 = RPX * 0.2, r1 = RPX * 0.84;
     // canvas angle: 0 = top, clockwise (matches the 2D clock); ctx.arc uses 0 = right, so subtract 90°
     arcs.forEach(d => {
-      g.fillStyle = d.code === SOCIAL ? PAL.social : PAL.act[d.code];
+      const lit = !focus || d.code === (focus === true ? SOCIAL : focus);   // focus: true = pink, or one activity code
+      g.fillStyle = lit ? (d.code === SOCIAL ? PAL.social : PAL.act[d.code]) : '#3E3849';   // unlit slices go to one dark dusk tone, so the lit one pops
       g.beginPath(); g.arc(C0, C0, r1, d.s - Math.PI / 2, d.e - Math.PI / 2); g.arc(C0, C0, r0, d.e - Math.PI / 2, d.s - Math.PI / 2, true); g.closePath(); g.fill();
       g.strokeStyle = PAL.face; g.lineWidth = 3; g.stroke();
     });
@@ -247,7 +248,7 @@
     // labels on the bigger regions
     g.textAlign = 'center'; g.textBaseline = 'middle';
     arcs.forEach(d => {
-      if (d.e - d.s < 0.36 || d.code === SOCIAL) return;
+      if (focus || !labels || d.e - d.s < 0.36 || d.code === SOCIAL) return;
       const m = (d.s + d.e) / 2, rm = (r0 + r1) / 2, x = C0 + Math.sin(m) * rm, y = C0 - Math.cos(m) * rm;
       g.fillStyle = 'rgba(255,250,240,0.92)';
       g.font = `500 ${TEX * 0.024}px "IBM Plex Sans", system-ui, sans-serif`; g.fillText(SHORT[d.code], x, y - TEX * 0.013);
@@ -257,7 +258,7 @@
     // socializing label sits just inside the hub side of its region
     const soc = arcs.find(d => d.code === SOCIAL);
     g.fillStyle = PAL.ink; g.font = `600 ${TEX * 0.026}px "IBM Plex Mono", ui-monospace, monospace`;
-    g.fillText(`${Math.round(soc.min)} min`, C0, C0 + RPX * 0.13);
+    if (!focus && labels) g.fillText(`${Math.round(soc.min)} min`, C0, C0 + RPX * 0.13);
     // hub
     g.fillStyle = PAL.face; g.beginPath(); g.arc(C0, C0, r0 - 6, 0, Math.PI * 2); g.fill();
   }
@@ -486,6 +487,12 @@
     });
     pinkPool = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: puffTexture('#FF8DB8'), transparent: true, depthWrite: false, opacity: 0.7 }));
     pinkPool.rotation.x = -Math.PI / 2; pinkPool.renderOrder = 3; scene.add(pinkPool);
+    // Hero only: single minutes slipping off the pink slice. A teaser, not a measurement — the
+    // melt (above) is the one that's proportional to minutes lost.
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.26, 14, 12), new THREE.MeshLambertMaterial({ color: PAL.social, emissive: PAL.social, emissiveIntensity: 0.35, transparent: true }));
+      m.visible = false; m.userData = { t: -i * 0.85, dx: 0 }; leaks.push(m); scene.add(m);
+    }
     for (let i = 0; i < 6; i++) {
       const rg = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 64), new THREE.MeshBasicMaterial({ color: PAL.social, transparent: true, opacity: 0, depthWrite: false }));
       rg.rotation.x = -Math.PI / 2; rg.renderOrder = 4; rg.userData.t = 99;
@@ -604,6 +611,32 @@
     });
   }
 
+  function updateLeak(dt, where) {
+    const on = leakOn && where === 'hero' && !reduceMotion && cur.melt <= 0.02;
+    leaks.forEach(m => {
+      if (!on) { m.visible = false; return; }
+      const d = m.userData;
+      d.t += dt;
+      if (d.t > 2.4) { d.t = -0.3 - Math.random() * 0.9; d.start = null; }
+      if (d.t < 0) { m.visible = false; return; }
+      if (!d.start) { d.dx = (Math.random() - 0.5) * 2.2; d.start = frontEdge(0, d.dx); }   // a spot on the rim of the pink sliver (±1.1 stays inside its 15°)
+      // Each drop swells on the rim of the pink sliver, hangs, lets go, and stretches as it falls.
+      const t = d.t, HANG = 0.7;
+      m.visible = true;
+      if (t < HANG) {
+        const g = t / HANG;
+        m.position.set(d.start.x, d.start.y - 0.12 - g * 0.18, d.start.z + 0.05);
+        m.scale.set(0.35 + g * 0.65, 0.35 + g * 0.85, 0.35 + g * 0.65);
+        m.material.opacity = 1;
+      } else {
+        const u = t - HANG, v = 4 * u;
+        m.position.set(d.start.x, d.start.y - 0.3 - 0.5 * 4 * u * u, d.start.z + 0.05 + u * 0.4);
+        m.scale.set(0.85, 1.2 + Math.min(1.4, v * 0.35), 0.85);
+        m.material.opacity = Math.max(0, 1 - Math.max(0, u - 1.2) / 0.5);
+      }
+    });
+  }
+
   const dummy = new THREE.Object3D();
   const SIZES = [2, 3, 2, 2, 4, 2, 3];
   const FRONT_GAP = 1.15;   // walkers stay off the melting front (radians either side of front)
@@ -652,6 +685,7 @@
     evidence: { pos: [-20, 5.2, 24], look: [2, 7, -26], veil: 0.72 },
     verdict: { pos: [0, 5.5, 16], look: [-1, 6.9, -24], veil: 0.04 },   // eye level too, so nothing floats above the painted horizon
   };
+  const INTRO = { pos: [0, 5.2, 10], look: [-90, 9, 4], veil: 0 };   // hero opener: facing away from the clock, at the empty desert
   const SHOTS_NARROW = {
     hero: { pos: [0, 15, 46], look: [0, 1.5, -32], veil: 0 },
     evidence: SHOTS.evidence,
@@ -693,9 +727,10 @@
     if (document.hidden) { requestAnimationFrame(frame); return; }   // nothing to draw in a background tab
     const t = now / 1000, k = lerpK(dt, 2.4);
     const where = sceneFor();
-    const shot = (narrow() ? SHOTS_NARROW : SHOTS)[where];
+    const shot = introAway && where === 'hero' && !narrow() ? INTRO : (narrow() ? SHOTS_NARROW : SHOTS)[where];
     const pos = new THREE.Vector3(...shot.pos).add(new THREE.Vector3(mouse.x * 1.4, -mouse.y * 0.7, 0));
-    camPos.lerp(pos, lerpK(dt, 1.2)); camLook.lerp(new THREE.Vector3(...shot.look), lerpK(dt, 1.2));
+    const camK = lerpK(dt, where === 'hero' ? 2.2 : 1.2);   // the opener's turn to the clock should land quickly
+    camPos.lerp(pos, camK); camLook.lerp(new THREE.Vector3(...shot.look), camK);
     camera.position.copy(camPos); camera.lookAt(camLook);
     veilNow += (shot.veil - veilNow) * lerpK(dt, 2);
     tiltNow += ((where !== 'evidence' && !narrow() ? HERO_TILT : TILT) - tiltNow) * lerpK(dt, 1.2);
@@ -710,6 +745,7 @@
 
     updateFace(k);
     updateMelt(dt, k);
+    updateLeak(dt, where);
     updateWalkers(t, dt, k);
     placeClock();
     watchdog(dt);
@@ -780,6 +816,33 @@
     // f: 0 = on the plinth, 1 = landed on `target` ({x, y, r}: the face's screen circle, CSS px). hidden: once the chart has taken over.
     flyClock(f, target, hidden = false) { flight.f = f; flight.to = target; flight.hidden = hidden; },
     holdHero(on) { hold = on; },
-    onFrame(fn) { frameHooks.push(fn); },   // runs right after each render, so overlays line up with the frame
+    onFrame(fn) { frameHooks.push(fn); },
+    leak(on) { leakOn = on; },   // hero: minutes slipping off the pink slice
+    // Screen position (CSS px) of the middle of one slice of the main face, for labels drawn over it. null if unknown.
+    slicePoint(code) {
+      if (!ready || !cur.arcs || !clockGroup.visible) return null;
+      const d = cur.arcs.find(v => v.code === code);
+      if (!d) return null;
+      const m = (d.s + d.e) / 2, r = R * 0.58;
+      clockGroup.updateMatrixWorld();
+      const v = clockGroup.localToWorld(new THREE.Vector3(Math.sin(m) * r, 0.42, -Math.cos(m) * r)).project(camera);
+      if (v.z > 1) return null;
+      return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight };
+    },
+    // Hero opener. away: the camera faces the empty desert, clock out of frame. focus: true lights only pink, an activity code lights only that slice.
+    intro({ away, focus, snap, labels } = {}) {
+      if (labels !== undefined && labels !== faceLabels) { faceLabels = labels; faceDirty = true; }
+      if (away !== undefined) introAway = away;
+      if (focus !== undefined && focus !== focusPink) { focusPink = focus; faceDirty = true; }
+      if (snap && ready) { const sh = introAway ? INTRO : (narrow() ? SHOTS_NARROW : SHOTS).hero; camPos.set(...sh.pos); camLook.set(...sh.look); }
+    },
+    // Screen position (CSS px) of the middle of the pink slice, for the hero's callout. null off screen.
+    socialPoint() {
+      if (!ready || !clockGroup.visible) return null;
+      clockGroup.updateMatrixWorld();
+      const v = clockGroup.localToWorld(new THREE.Vector3(0, 0.42, R * 0.55)).project(camera);
+      if (v.z > 1) return null;
+      return { x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight };
+    },   // runs right after each render, so overlays line up with the frame
   };
 })();
