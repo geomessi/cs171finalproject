@@ -1,0 +1,990 @@
+who_code,who_with,age_code,age_group,day_code,day_type,year,waking_minutes_per_day
+01,Alone,000,All ages 15+,00,All days,2003,
+01,Alone,000,All ages 15+,00,All days,2004,
+01,Alone,000,All ages 15+,00,All days,2005,
+01,Alone,000,All ages 15+,00,All days,2006,
+01,Alone,000,All ages 15+,00,All days,2007,
+01,Alone,000,All ages 15+,00,All days,2008,
+01,Alone,000,All ages 15+,00,All days,2009,
+01,Alone,000,All ages 15+,00,All days,2010,336.6
+01,Alone,000,All ages 15+,00,All days,2011,334.2
+01,Alone,000,All ages 15+,00,All days,2012,330.6
+01,Alone,000,All ages 15+,00,All days,2013,330.6
+01,Alone,000,All ages 15+,00,All days,2014,332.4
+01,Alone,000,All ages 15+,00,All days,2015,339.6
+01,Alone,000,All ages 15+,00,All days,2016,344.4
+01,Alone,000,All ages 15+,00,All days,2017,344.4
+01,Alone,000,All ages 15+,00,All days,2018,352.8
+01,Alone,000,All ages 15+,00,All days,2019,362.4
+01,Alone,000,All ages 15+,00,All days,2020,
+01,Alone,000,All ages 15+,00,All days,2021,408.6
+01,Alone,000,All ages 15+,00,All days,2022,394.2
+01,Alone,000,All ages 15+,00,All days,2023,403.8
+01,Alone,000,All ages 15+,00,All days,2024,399.6
+01,Alone,000,All ages 15+,00,All days,2025,409.2
+01,Alone,000,All ages 15+,16,Weekends and holidays,2003,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2004,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2005,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2006,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2007,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2008,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2009,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2010,291.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2011,295.8
+01,Alone,000,All ages 15+,16,Weekends and holidays,2012,295.2
+01,Alone,000,All ages 15+,16,Weekends and holidays,2013,291.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2014,296.4
+01,Alone,000,All ages 15+,16,Weekends and holidays,2015,300.6
+01,Alone,000,All ages 15+,16,Weekends and holidays,2016,316.2
+01,Alone,000,All ages 15+,16,Weekends and holidays,2017,303.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2018,307.8
+01,Alone,000,All ages 15+,16,Weekends and holidays,2019,317.4
+01,Alone,000,All ages 15+,16,Weekends and holidays,2020,
+01,Alone,000,All ages 15+,16,Weekends and holidays,2021,345.6
+01,Alone,000,All ages 15+,16,Weekends and holidays,2022,333.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2023,351.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2024,342.0
+01,Alone,000,All ages 15+,16,Weekends and holidays,2025,357.6
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2003,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2004,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2005,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2006,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2007,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2008,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2009,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2010,355.8
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2011,349.8
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2012,345.6
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2013,348.0
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2014,348.0
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2015,355.8
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2016,355.8
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2017,362.4
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2018,371.4
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2019,382.2
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2020,
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2021,435.0
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2022,420.0
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2023,426.6
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2024,424.2
+01,Alone,000,All ages 15+,19,Nonholiday weekdays,2025,431.4
+02,Others present (not alone),000,All ages 15+,00,All days,2003,
+02,Others present (not alone),000,All ages 15+,00,All days,2004,
+02,Others present (not alone),000,All ages 15+,00,All days,2005,
+02,Others present (not alone),000,All ages 15+,00,All days,2006,
+02,Others present (not alone),000,All ages 15+,00,All days,2007,
+02,Others present (not alone),000,All ages 15+,00,All days,2008,
+02,Others present (not alone),000,All ages 15+,00,All days,2009,
+02,Others present (not alone),000,All ages 15+,00,All days,2010,526.8
+02,Others present (not alone),000,All ages 15+,00,All days,2011,526.8
+02,Others present (not alone),000,All ages 15+,00,All days,2012,530.4
+02,Others present (not alone),000,All ages 15+,00,All days,2013,527.4
+02,Others present (not alone),000,All ages 15+,00,All days,2014,525.0
+02,Others present (not alone),000,All ages 15+,00,All days,2015,514.2
+02,Others present (not alone),000,All ages 15+,00,All days,2016,510.6
+02,Others present (not alone),000,All ages 15+,00,All days,2017,510.6
+02,Others present (not alone),000,All ages 15+,00,All days,2018,504.0
+02,Others present (not alone),000,All ages 15+,00,All days,2019,490.8
+02,Others present (not alone),000,All ages 15+,00,All days,2020,
+02,Others present (not alone),000,All ages 15+,00,All days,2021,443.4
+02,Others present (not alone),000,All ages 15+,00,All days,2022,451.8
+02,Others present (not alone),000,All ages 15+,00,All days,2023,438.6
+02,Others present (not alone),000,All ages 15+,00,All days,2024,444.0
+02,Others present (not alone),000,All ages 15+,00,All days,2025,435.0
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2003,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2004,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2005,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2006,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2007,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2008,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2009,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2010,544.2
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2011,539.4
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2012,540.0
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2013,543.6
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2014,535.8
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2015,530.4
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2016,511.2
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2017,526.2
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2018,521.4
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2019,507.6
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2020,
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2021,481.2
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2022,486.6
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2023,465.0
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2024,478.8
+02,Others present (not alone),000,All ages 15+,16,Weekends and holidays,2025,458.4
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2003,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2004,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2005,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2006,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2007,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2008,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2009,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2010,519.6
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2011,521.4
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2012,526.8
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2013,520.2
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2014,520.2
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2015,507.0
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2016,510.6
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2017,504.0
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2018,496.2
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2019,483.6
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2020,
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2021,427.8
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2022,436.2
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2023,427.2
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2024,429.0
+02,Others present (not alone),000,All ages 15+,19,Nonholiday weekdays,2025,425.4
+03,Spouse only,000,All ages 15+,00,All days,2003,
+03,Spouse only,000,All ages 15+,00,All days,2004,
+03,Spouse only,000,All ages 15+,00,All days,2005,
+03,Spouse only,000,All ages 15+,00,All days,2006,
+03,Spouse only,000,All ages 15+,00,All days,2007,
+03,Spouse only,000,All ages 15+,00,All days,2008,
+03,Spouse only,000,All ages 15+,00,All days,2009,
+03,Spouse only,000,All ages 15+,00,All days,2010,160.8
+03,Spouse only,000,All ages 15+,00,All days,2011,155.4
+03,Spouse only,000,All ages 15+,00,All days,2012,159.6
+03,Spouse only,000,All ages 15+,00,All days,2013,161.4
+03,Spouse only,000,All ages 15+,00,All days,2014,157.8
+03,Spouse only,000,All ages 15+,00,All days,2015,159.0
+03,Spouse only,000,All ages 15+,00,All days,2016,159.0
+03,Spouse only,000,All ages 15+,00,All days,2017,161.4
+03,Spouse only,000,All ages 15+,00,All days,2018,157.8
+03,Spouse only,000,All ages 15+,00,All days,2019,157.8
+03,Spouse only,000,All ages 15+,00,All days,2020,
+03,Spouse only,000,All ages 15+,00,All days,2021,160.8
+03,Spouse only,000,All ages 15+,00,All days,2022,162.0
+03,Spouse only,000,All ages 15+,00,All days,2023,156.6
+03,Spouse only,000,All ages 15+,00,All days,2024,156.6
+03,Spouse only,000,All ages 15+,00,All days,2025,156.6
+24,Family (living in HH),000,All ages 15+,00,All days,2003,
+24,Family (living in HH),000,All ages 15+,00,All days,2004,
+24,Family (living in HH),000,All ages 15+,00,All days,2005,
+24,Family (living in HH),000,All ages 15+,00,All days,2006,
+24,Family (living in HH),000,All ages 15+,00,All days,2007,
+24,Family (living in HH),000,All ages 15+,00,All days,2008,
+24,Family (living in HH),000,All ages 15+,00,All days,2009,
+24,Family (living in HH),000,All ages 15+,00,All days,2010,265.2
+24,Family (living in HH),000,All ages 15+,00,All days,2011,258.0
+24,Family (living in HH),000,All ages 15+,00,All days,2012,264.6
+24,Family (living in HH),000,All ages 15+,00,All days,2013,264.6
+24,Family (living in HH),000,All ages 15+,00,All days,2014,261.0
+24,Family (living in HH),000,All ages 15+,00,All days,2015,257.4
+24,Family (living in HH),000,All ages 15+,00,All days,2016,255.0
+24,Family (living in HH),000,All ages 15+,00,All days,2017,259.8
+24,Family (living in HH),000,All ages 15+,00,All days,2018,253.2
+24,Family (living in HH),000,All ages 15+,00,All days,2019,247.8
+24,Family (living in HH),000,All ages 15+,00,All days,2020,
+24,Family (living in HH),000,All ages 15+,00,All days,2021,250.2
+24,Family (living in HH),000,All ages 15+,00,All days,2022,251.4
+24,Family (living in HH),000,All ages 15+,00,All days,2023,237.6
+24,Family (living in HH),000,All ages 15+,00,All days,2024,242.4
+24,Family (living in HH),000,All ages 15+,00,All days,2025,243.6
+29,WHO data not available,000,All ages 15+,00,All days,2003,
+29,WHO data not available,000,All ages 15+,00,All days,2004,
+29,WHO data not available,000,All ages 15+,00,All days,2005,
+29,WHO data not available,000,All ages 15+,00,All days,2006,
+29,WHO data not available,000,All ages 15+,00,All days,2007,
+29,WHO data not available,000,All ages 15+,00,All days,2008,
+29,WHO data not available,000,All ages 15+,00,All days,2009,
+29,WHO data not available,000,All ages 15+,00,All days,2010,57.0
+29,WHO data not available,000,All ages 15+,00,All days,2011,56.4
+29,WHO data not available,000,All ages 15+,00,All days,2012,55.2
+29,WHO data not available,000,All ages 15+,00,All days,2013,57.6
+29,WHO data not available,000,All ages 15+,00,All days,2014,54.6
+29,WHO data not available,000,All ages 15+,00,All days,2015,56.4
+29,WHO data not available,000,All ages 15+,00,All days,2016,57.6
+29,WHO data not available,000,All ages 15+,00,All days,2017,56.4
+29,WHO data not available,000,All ages 15+,00,All days,2018,54.6
+29,WHO data not available,000,All ages 15+,00,All days,2019,56.4
+29,WHO data not available,000,All ages 15+,00,All days,2020,
+29,WHO data not available,000,All ages 15+,00,All days,2021,51.0
+29,WHO data not available,000,All ages 15+,00,All days,2022,53.4
+29,WHO data not available,000,All ages 15+,00,All days,2023,52.8
+29,WHO data not available,000,All ages 15+,00,All days,2024,54.0
+29,WHO data not available,000,All ages 15+,00,All days,2025,53.4
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2003,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2004,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2005,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2006,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2007,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2008,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2009,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2010,44.4
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2011,43.2
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2012,41.4
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2013,45.6
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2014,44.4
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2015,45.0
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2016,44.4
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2017,45.0
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2018,43.2
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2019,45.0
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2020,
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2021,42.0
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2022,42.0
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2023,42.6
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2024,43.2
+29,WHO data not available,000,All ages 15+,16,Weekends and holidays,2025,43.2
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2003,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2004,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2005,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2006,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2007,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2008,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2009,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2010,61.8
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2011,62.4
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2012,60.6
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2013,63.0
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2014,59.4
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2015,61.2
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2016,63.6
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2017,61.2
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2018,60.0
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2019,61.2
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2020,
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2021,54.6
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2022,58.2
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2023,57.6
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2024,58.8
+29,WHO data not available,000,All ages 15+,19,Nonholiday weekdays,2025,58.2
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2003,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2004,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2005,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2006,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2007,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2008,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2009,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2010,143.4
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2011,151.8
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2012,151.8
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2013,145.8
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2014,154.2
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2015,147.6
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2016,148.8
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2017,142.2
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2018,141.0
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2019,141.0
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2020,
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2021,105.0
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2022,108.0
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2023,115.2
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2024,114.0
+35,"Co-workers, colleagues, clients",000,All ages 15+,00,All days,2025,101.4
+36,Own household child under age 18,000,All ages 15+,00,All days,2003,
+36,Own household child under age 18,000,All ages 15+,00,All days,2004,
+36,Own household child under age 18,000,All ages 15+,00,All days,2005,
+36,Own household child under age 18,000,All ages 15+,00,All days,2006,
+36,Own household child under age 18,000,All ages 15+,00,All days,2007,
+36,Own household child under age 18,000,All ages 15+,00,All days,2008,
+36,Own household child under age 18,000,All ages 15+,00,All days,2009,
+36,Own household child under age 18,000,All ages 15+,00,All days,2010,94.2
+36,Own household child under age 18,000,All ages 15+,00,All days,2011,93.6
+36,Own household child under age 18,000,All ages 15+,00,All days,2012,91.2
+36,Own household child under age 18,000,All ages 15+,00,All days,2013,92.4
+36,Own household child under age 18,000,All ages 15+,00,All days,2014,91.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2015,88.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2016,87.6
+36,Own household child under age 18,000,All ages 15+,00,All days,2017,86.4
+36,Own household child under age 18,000,All ages 15+,00,All days,2018,84.0
+36,Own household child under age 18,000,All ages 15+,00,All days,2019,79.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2020,
+36,Own household child under age 18,000,All ages 15+,00,All days,2021,81.0
+36,Own household child under age 18,000,All ages 15+,00,All days,2022,79.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2023,76.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2024,76.8
+36,Own household child under age 18,000,All ages 15+,00,All days,2025,73.8
+40,Household members,000,All ages 15+,00,All days,2003,
+40,Household members,000,All ages 15+,00,All days,2004,
+40,Household members,000,All ages 15+,00,All days,2005,
+40,Household members,000,All ages 15+,00,All days,2006,
+40,Household members,000,All ages 15+,00,All days,2007,
+40,Household members,000,All ages 15+,00,All days,2008,
+40,Household members,000,All ages 15+,00,All days,2009,
+40,Household members,000,All ages 15+,00,All days,2010,281.4
+40,Household members,000,All ages 15+,00,All days,2011,275.4
+40,Household members,000,All ages 15+,00,All days,2012,282.6
+40,Household members,000,All ages 15+,00,All days,2013,282.0
+40,Household members,000,All ages 15+,00,All days,2014,278.4
+40,Household members,000,All ages 15+,00,All days,2015,275.4
+40,Household members,000,All ages 15+,00,All days,2016,270.6
+40,Household members,000,All ages 15+,00,All days,2017,279.0
+40,Household members,000,All ages 15+,00,All days,2018,272.4
+40,Household members,000,All ages 15+,00,All days,2019,267.0
+40,Household members,000,All ages 15+,00,All days,2020,
+40,Household members,000,All ages 15+,00,All days,2021,268.2
+40,Household members,000,All ages 15+,00,All days,2022,271.8
+40,Household members,000,All ages 15+,00,All days,2023,254.4
+40,Household members,000,All ages 15+,00,All days,2024,261.6
+40,Household members,000,All ages 15+,00,All days,2025,258.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2003,
+41,Nonhousehold members,000,All ages 15+,00,All days,2004,
+41,Nonhousehold members,000,All ages 15+,00,All days,2005,
+41,Nonhousehold members,000,All ages 15+,00,All days,2006,
+41,Nonhousehold members,000,All ages 15+,00,All days,2007,
+41,Nonhousehold members,000,All ages 15+,00,All days,2008,
+41,Nonhousehold members,000,All ages 15+,00,All days,2009,
+41,Nonhousehold members,000,All ages 15+,00,All days,2010,292.8
+41,Nonhousehold members,000,All ages 15+,00,All days,2011,293.4
+41,Nonhousehold members,000,All ages 15+,00,All days,2012,292.2
+41,Nonhousehold members,000,All ages 15+,00,All days,2013,291.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2014,288.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2015,281.4
+41,Nonhousehold members,000,All ages 15+,00,All days,2016,279.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2017,270.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2018,270.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2019,262.2
+41,Nonhousehold members,000,All ages 15+,00,All days,2020,
+41,Nonhousehold members,000,All ages 15+,00,All days,2021,205.2
+41,Nonhousehold members,000,All ages 15+,00,All days,2022,209.4
+41,Nonhousehold members,000,All ages 15+,00,All days,2023,213.0
+41,Nonhousehold members,000,All ages 15+,00,All days,2024,214.8
+41,Nonhousehold members,000,All ages 15+,00,All days,2025,208.8
+42,Family (not living in household),000,All ages 15+,00,All days,2003,
+42,Family (not living in household),000,All ages 15+,00,All days,2004,
+42,Family (not living in household),000,All ages 15+,00,All days,2005,
+42,Family (not living in household),000,All ages 15+,00,All days,2006,
+42,Family (not living in household),000,All ages 15+,00,All days,2007,
+42,Family (not living in household),000,All ages 15+,00,All days,2008,
+42,Family (not living in household),000,All ages 15+,00,All days,2009,
+42,Family (not living in household),000,All ages 15+,00,All days,2010,63.0
+42,Family (not living in household),000,All ages 15+,00,All days,2011,58.8
+42,Family (not living in household),000,All ages 15+,00,All days,2012,58.8
+42,Family (not living in household),000,All ages 15+,00,All days,2013,61.8
+42,Family (not living in household),000,All ages 15+,00,All days,2014,53.4
+42,Family (not living in household),000,All ages 15+,00,All days,2015,56.4
+42,Family (not living in household),000,All ages 15+,00,All days,2016,53.4
+42,Family (not living in household),000,All ages 15+,00,All days,2017,53.4
+42,Family (not living in household),000,All ages 15+,00,All days,2018,55.8
+42,Family (not living in household),000,All ages 15+,00,All days,2019,51.0
+42,Family (not living in household),000,All ages 15+,00,All days,2020,
+42,Family (not living in household),000,All ages 15+,00,All days,2021,48.6
+42,Family (not living in household),000,All ages 15+,00,All days,2022,45.0
+42,Family (not living in household),000,All ages 15+,00,All days,2023,42.0
+42,Family (not living in household),000,All ages 15+,00,All days,2024,42.6
+42,Family (not living in household),000,All ages 15+,00,All days,2025,43.2
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2003,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2004,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2005,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2006,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2007,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2008,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2009,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2010,64.8
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2011,62.4
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2012,61.8
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2013,62.4
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2014,55.8
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2015,54.6
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2016,54.6
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2017,50.4
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2018,48.0
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2019,43.2
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2020,
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2021,33.6
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2022,33.6
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2023,34.2
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2024,30.0
+43,"Friends, neighbors, or acquaintances",000,All ages 15+,00,All days,2025,33.0
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2003,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2004,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2005,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2006,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2007,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2008,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2009,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2010,40.8
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2011,35.4
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2012,33.6
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2013,38.4
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2014,39.6
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2015,36.6
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2016,36.6
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2017,37.8
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2018,39.6
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2019,39.0
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2020,
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2021,25.8
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2022,31.2
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2023,33.0
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2024,37.8
+44,"Other, nonhousehold members",000,All ages 15+,00,All days,2025,40.2
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2003,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2004,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2005,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2006,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2007,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2008,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2009,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2010,21.0
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2011,22.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2012,24.0
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2013,23.4
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2014,22.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2015,23.4
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2016,21.0
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2017,24.0
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2018,23.4
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2019,23.4
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2020,
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2021,22.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2022,25.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2023,19.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2024,22.8
+45,Nonfamily (living in household),000,All ages 15+,00,All days,2025,18.0
+01,Alone,020,20-24,00,All days,2003,
+01,Alone,020,20-24,00,All days,2004,
+01,Alone,020,20-24,00,All days,2005,
+01,Alone,020,20-24,00,All days,2006,
+01,Alone,020,20-24,00,All days,2007,
+01,Alone,020,20-24,00,All days,2008,
+01,Alone,020,20-24,00,All days,2009,
+01,Alone,020,20-24,00,All days,2010,252.6
+01,Alone,020,20-24,00,All days,2011,253.8
+01,Alone,020,20-24,00,All days,2012,261.0
+01,Alone,020,20-24,00,All days,2013,265.8
+01,Alone,020,20-24,00,All days,2014,255.0
+01,Alone,020,20-24,00,All days,2015,270.6
+01,Alone,020,20-24,00,All days,2016,304.8
+01,Alone,020,20-24,00,All days,2017,271.2
+01,Alone,020,20-24,00,All days,2018,305.4
+01,Alone,020,20-24,00,All days,2019,322.8
+01,Alone,020,20-24,00,All days,2020,
+01,Alone,020,20-24,00,All days,2021,404.4
+01,Alone,020,20-24,00,All days,2022,370.2
+01,Alone,020,20-24,00,All days,2023,354.6
+01,Alone,020,20-24,00,All days,2024,343.8
+01,Alone,020,20-24,00,All days,2025,329.4
+02,Others present (not alone),020,20-24,00,All days,2003,
+02,Others present (not alone),020,20-24,00,All days,2004,
+02,Others present (not alone),020,20-24,00,All days,2005,
+02,Others present (not alone),020,20-24,00,All days,2006,
+02,Others present (not alone),020,20-24,00,All days,2007,
+02,Others present (not alone),020,20-24,00,All days,2008,
+02,Others present (not alone),020,20-24,00,All days,2009,
+02,Others present (not alone),020,20-24,00,All days,2010,599.4
+02,Others present (not alone),020,20-24,00,All days,2011,585.6
+02,Others present (not alone),020,20-24,00,All days,2012,587.4
+02,Others present (not alone),020,20-24,00,All days,2013,575.4
+02,Others present (not alone),020,20-24,00,All days,2014,574.2
+02,Others present (not alone),020,20-24,00,All days,2015,562.8
+02,Others present (not alone),020,20-24,00,All days,2016,525.0
+02,Others present (not alone),020,20-24,00,All days,2017,537.0
+02,Others present (not alone),020,20-24,00,All days,2018,532.8
+02,Others present (not alone),020,20-24,00,All days,2019,512.4
+02,Others present (not alone),020,20-24,00,All days,2020,
+02,Others present (not alone),020,20-24,00,All days,2021,436.8
+02,Others present (not alone),020,20-24,00,All days,2022,449.4
+02,Others present (not alone),020,20-24,00,All days,2023,454.2
+02,Others present (not alone),020,20-24,00,All days,2024,470.4
+02,Others present (not alone),020,20-24,00,All days,2025,481.2
+29,WHO data not available,020,20-24,00,All days,2003,
+29,WHO data not available,020,20-24,00,All days,2004,
+29,WHO data not available,020,20-24,00,All days,2005,
+29,WHO data not available,020,20-24,00,All days,2006,
+29,WHO data not available,020,20-24,00,All days,2007,
+29,WHO data not available,020,20-24,00,All days,2008,
+29,WHO data not available,020,20-24,00,All days,2009,
+29,WHO data not available,020,20-24,00,All days,2010,47.4
+29,WHO data not available,020,20-24,00,All days,2011,48.6
+29,WHO data not available,020,20-24,00,All days,2012,46.8
+29,WHO data not available,020,20-24,00,All days,2013,51.6
+29,WHO data not available,020,20-24,00,All days,2014,51.0
+29,WHO data not available,020,20-24,00,All days,2015,49.8
+29,WHO data not available,020,20-24,00,All days,2016,49.8
+29,WHO data not available,020,20-24,00,All days,2017,50.4
+29,WHO data not available,020,20-24,00,All days,2018,47.4
+29,WHO data not available,020,20-24,00,All days,2019,43.8
+29,WHO data not available,020,20-24,00,All days,2020,
+29,WHO data not available,020,20-24,00,All days,2021,47.4
+29,WHO data not available,020,20-24,00,All days,2022,45.6
+29,WHO data not available,020,20-24,00,All days,2023,47.4
+29,WHO data not available,020,20-24,00,All days,2024,49.8
+29,WHO data not available,020,20-24,00,All days,2025,44.4
+01,Alone,031,25-34,00,All days,2003,
+01,Alone,031,25-34,00,All days,2004,
+01,Alone,031,25-34,00,All days,2005,
+01,Alone,031,25-34,00,All days,2006,
+01,Alone,031,25-34,00,All days,2007,
+01,Alone,031,25-34,00,All days,2008,
+01,Alone,031,25-34,00,All days,2009,
+01,Alone,031,25-34,00,All days,2010,264.0
+01,Alone,031,25-34,00,All days,2011,267.6
+01,Alone,031,25-34,00,All days,2012,252.0
+01,Alone,031,25-34,00,All days,2013,252.0
+01,Alone,031,25-34,00,All days,2014,247.8
+01,Alone,031,25-34,00,All days,2015,255.6
+01,Alone,031,25-34,00,All days,2016,270.0
+01,Alone,031,25-34,00,All days,2017,268.8
+01,Alone,031,25-34,00,All days,2018,282.6
+01,Alone,031,25-34,00,All days,2019,283.8
+01,Alone,031,25-34,00,All days,2020,
+01,Alone,031,25-34,00,All days,2021,357.6
+01,Alone,031,25-34,00,All days,2022,339.6
+01,Alone,031,25-34,00,All days,2023,354.0
+01,Alone,031,25-34,00,All days,2024,350.4
+01,Alone,031,25-34,00,All days,2025,382.2
+02,Others present (not alone),031,25-34,00,All days,2003,
+02,Others present (not alone),031,25-34,00,All days,2004,
+02,Others present (not alone),031,25-34,00,All days,2005,
+02,Others present (not alone),031,25-34,00,All days,2006,
+02,Others present (not alone),031,25-34,00,All days,2007,
+02,Others present (not alone),031,25-34,00,All days,2008,
+02,Others present (not alone),031,25-34,00,All days,2009,
+02,Others present (not alone),031,25-34,00,All days,2010,613.8
+02,Others present (not alone),031,25-34,00,All days,2011,613.8
+02,Others present (not alone),031,25-34,00,All days,2012,619.8
+02,Others present (not alone),031,25-34,00,All days,2013,624.0
+02,Others present (not alone),031,25-34,00,All days,2014,622.8
+02,Others present (not alone),031,25-34,00,All days,2015,605.4
+02,Others present (not alone),031,25-34,00,All days,2016,601.2
+02,Others present (not alone),031,25-34,00,All days,2017,601.8
+02,Others present (not alone),031,25-34,00,All days,2018,586.8
+02,Others present (not alone),031,25-34,00,All days,2019,578.4
+02,Others present (not alone),031,25-34,00,All days,2020,
+02,Others present (not alone),031,25-34,00,All days,2021,496.8
+02,Others present (not alone),031,25-34,00,All days,2022,511.2
+02,Others present (not alone),031,25-34,00,All days,2023,504.0
+02,Others present (not alone),031,25-34,00,All days,2024,505.8
+02,Others present (not alone),031,25-34,00,All days,2025,468.0
+29,WHO data not available,031,25-34,00,All days,2003,
+29,WHO data not available,031,25-34,00,All days,2004,
+29,WHO data not available,031,25-34,00,All days,2005,
+29,WHO data not available,031,25-34,00,All days,2006,
+29,WHO data not available,031,25-34,00,All days,2007,
+29,WHO data not available,031,25-34,00,All days,2008,
+29,WHO data not available,031,25-34,00,All days,2009,
+29,WHO data not available,031,25-34,00,All days,2010,46.8
+29,WHO data not available,031,25-34,00,All days,2011,42.6
+29,WHO data not available,031,25-34,00,All days,2012,42.6
+29,WHO data not available,031,25-34,00,All days,2013,44.4
+29,WHO data not available,031,25-34,00,All days,2014,43.8
+29,WHO data not available,031,25-34,00,All days,2015,46.2
+29,WHO data not available,031,25-34,00,All days,2016,46.2
+29,WHO data not available,031,25-34,00,All days,2017,44.4
+29,WHO data not available,031,25-34,00,All days,2018,43.2
+29,WHO data not available,031,25-34,00,All days,2019,45.6
+29,WHO data not available,031,25-34,00,All days,2020,
+29,WHO data not available,031,25-34,00,All days,2021,43.2
+29,WHO data not available,031,25-34,00,All days,2022,45.0
+29,WHO data not available,031,25-34,00,All days,2023,44.4
+29,WHO data not available,031,25-34,00,All days,2024,43.8
+29,WHO data not available,031,25-34,00,All days,2025,45.0
+01,Alone,038,35-44,00,All days,2003,
+01,Alone,038,35-44,00,All days,2004,
+01,Alone,038,35-44,00,All days,2005,
+01,Alone,038,35-44,00,All days,2006,
+01,Alone,038,35-44,00,All days,2007,
+01,Alone,038,35-44,00,All days,2008,
+01,Alone,038,35-44,00,All days,2009,
+01,Alone,038,35-44,00,All days,2010,295.2
+01,Alone,038,35-44,00,All days,2011,293.4
+01,Alone,038,35-44,00,All days,2012,284.4
+01,Alone,038,35-44,00,All days,2013,274.2
+01,Alone,038,35-44,00,All days,2014,286.8
+01,Alone,038,35-44,00,All days,2015,272.4
+01,Alone,038,35-44,00,All days,2016,283.2
+01,Alone,038,35-44,00,All days,2017,285.6
+01,Alone,038,35-44,00,All days,2018,310.8
+01,Alone,038,35-44,00,All days,2019,311.4
+01,Alone,038,35-44,00,All days,2020,
+01,Alone,038,35-44,00,All days,2021,349.8
+01,Alone,038,35-44,00,All days,2022,347.4
+01,Alone,038,35-44,00,All days,2023,341.4
+01,Alone,038,35-44,00,All days,2024,363.0
+01,Alone,038,35-44,00,All days,2025,366.0
+02,Others present (not alone),038,35-44,00,All days,2003,
+02,Others present (not alone),038,35-44,00,All days,2004,
+02,Others present (not alone),038,35-44,00,All days,2005,
+02,Others present (not alone),038,35-44,00,All days,2006,
+02,Others present (not alone),038,35-44,00,All days,2007,
+02,Others present (not alone),038,35-44,00,All days,2008,
+02,Others present (not alone),038,35-44,00,All days,2009,
+02,Others present (not alone),038,35-44,00,All days,2010,597.6
+02,Others present (not alone),038,35-44,00,All days,2011,597.0
+02,Others present (not alone),038,35-44,00,All days,2012,603.6
+02,Others present (not alone),038,35-44,00,All days,2013,609.6
+02,Others present (not alone),038,35-44,00,All days,2014,604.2
+02,Others present (not alone),038,35-44,00,All days,2015,602.4
+02,Others present (not alone),038,35-44,00,All days,2016,601.8
+02,Others present (not alone),038,35-44,00,All days,2017,594.6
+02,Others present (not alone),038,35-44,00,All days,2018,570.6
+02,Others present (not alone),038,35-44,00,All days,2019,570.6
+02,Others present (not alone),038,35-44,00,All days,2020,
+02,Others present (not alone),038,35-44,00,All days,2021,528.0
+02,Others present (not alone),038,35-44,00,All days,2022,525.0
+02,Others present (not alone),038,35-44,00,All days,2023,532.2
+02,Others present (not alone),038,35-44,00,All days,2024,512.4
+02,Others present (not alone),038,35-44,00,All days,2025,508.8
+29,WHO data not available,038,35-44,00,All days,2003,
+29,WHO data not available,038,35-44,00,All days,2004,
+29,WHO data not available,038,35-44,00,All days,2005,
+29,WHO data not available,038,35-44,00,All days,2006,
+29,WHO data not available,038,35-44,00,All days,2007,
+29,WHO data not available,038,35-44,00,All days,2008,
+29,WHO data not available,038,35-44,00,All days,2009,
+29,WHO data not available,038,35-44,00,All days,2010,43.2
+29,WHO data not available,038,35-44,00,All days,2011,44.4
+29,WHO data not available,038,35-44,00,All days,2012,41.4
+29,WHO data not available,038,35-44,00,All days,2013,44.4
+29,WHO data not available,038,35-44,00,All days,2014,44.4
+29,WHO data not available,038,35-44,00,All days,2015,45.0
+29,WHO data not available,038,35-44,00,All days,2016,45.0
+29,WHO data not available,038,35-44,00,All days,2017,45.6
+29,WHO data not available,038,35-44,00,All days,2018,45.0
+29,WHO data not available,038,35-44,00,All days,2019,44.4
+29,WHO data not available,038,35-44,00,All days,2020,
+29,WHO data not available,038,35-44,00,All days,2021,43.8
+29,WHO data not available,038,35-44,00,All days,2022,43.8
+29,WHO data not available,038,35-44,00,All days,2023,41.4
+29,WHO data not available,038,35-44,00,All days,2024,42.6
+29,WHO data not available,038,35-44,00,All days,2025,44.4
+01,Alone,042,45-54,00,All days,2003,
+01,Alone,042,45-54,00,All days,2004,
+01,Alone,042,45-54,00,All days,2005,
+01,Alone,042,45-54,00,All days,2006,
+01,Alone,042,45-54,00,All days,2007,
+01,Alone,042,45-54,00,All days,2008,
+01,Alone,042,45-54,00,All days,2009,
+01,Alone,042,45-54,00,All days,2010,368.4
+01,Alone,042,45-54,00,All days,2011,365.4
+01,Alone,042,45-54,00,All days,2012,360.0
+01,Alone,042,45-54,00,All days,2013,351.0
+01,Alone,042,45-54,00,All days,2014,337.2
+01,Alone,042,45-54,00,All days,2015,354.6
+01,Alone,042,45-54,00,All days,2016,355.8
+01,Alone,042,45-54,00,All days,2017,355.2
+01,Alone,042,45-54,00,All days,2018,357.6
+01,Alone,042,45-54,00,All days,2019,363.6
+01,Alone,042,45-54,00,All days,2020,
+01,Alone,042,45-54,00,All days,2021,428.4
+01,Alone,042,45-54,00,All days,2022,391.2
+01,Alone,042,45-54,00,All days,2023,415.2
+01,Alone,042,45-54,00,All days,2024,396.6
+01,Alone,042,45-54,00,All days,2025,412.8
+02,Others present (not alone),042,45-54,00,All days,2003,
+02,Others present (not alone),042,45-54,00,All days,2004,
+02,Others present (not alone),042,45-54,00,All days,2005,
+02,Others present (not alone),042,45-54,00,All days,2006,
+02,Others present (not alone),042,45-54,00,All days,2007,
+02,Others present (not alone),042,45-54,00,All days,2008,
+02,Others present (not alone),042,45-54,00,All days,2009,
+02,Others present (not alone),042,45-54,00,All days,2010,531.6
+02,Others present (not alone),042,45-54,00,All days,2011,527.4
+02,Others present (not alone),042,45-54,00,All days,2012,529.8
+02,Others present (not alone),042,45-54,00,All days,2013,532.2
+02,Others present (not alone),042,45-54,00,All days,2014,542.4
+02,Others present (not alone),042,45-54,00,All days,2015,538.2
+02,Others present (not alone),042,45-54,00,All days,2016,530.4
+02,Others present (not alone),042,45-54,00,All days,2017,527.4
+02,Others present (not alone),042,45-54,00,All days,2018,524.4
+02,Others present (not alone),042,45-54,00,All days,2019,516.0
+02,Others present (not alone),042,45-54,00,All days,2020,
+02,Others present (not alone),042,45-54,00,All days,2021,450.6
+02,Others present (not alone),042,45-54,00,All days,2022,480.0
+02,Others present (not alone),042,45-54,00,All days,2023,454.8
+02,Others present (not alone),042,45-54,00,All days,2024,474.6
+02,Others present (not alone),042,45-54,00,All days,2025,461.4
+29,WHO data not available,042,45-54,00,All days,2003,
+29,WHO data not available,042,45-54,00,All days,2004,
+29,WHO data not available,042,45-54,00,All days,2005,
+29,WHO data not available,042,45-54,00,All days,2006,
+29,WHO data not available,042,45-54,00,All days,2007,
+29,WHO data not available,042,45-54,00,All days,2008,
+29,WHO data not available,042,45-54,00,All days,2009,
+29,WHO data not available,042,45-54,00,All days,2010,44.4
+29,WHO data not available,042,45-54,00,All days,2011,45.0
+29,WHO data not available,042,45-54,00,All days,2012,45.0
+29,WHO data not available,042,45-54,00,All days,2013,46.2
+29,WHO data not available,042,45-54,00,All days,2014,46.2
+29,WHO data not available,042,45-54,00,All days,2015,45.6
+29,WHO data not available,042,45-54,00,All days,2016,46.8
+29,WHO data not available,042,45-54,00,All days,2017,47.4
+29,WHO data not available,042,45-54,00,All days,2018,47.4
+29,WHO data not available,042,45-54,00,All days,2019,48.0
+29,WHO data not available,042,45-54,00,All days,2020,
+29,WHO data not available,042,45-54,00,All days,2021,42.0
+29,WHO data not available,042,45-54,00,All days,2022,45.0
+29,WHO data not available,042,45-54,00,All days,2023,43.2
+29,WHO data not available,042,45-54,00,All days,2024,43.2
+29,WHO data not available,042,45-54,00,All days,2025,46.2
+01,Alone,049,55-64,00,All days,2003,
+01,Alone,049,55-64,00,All days,2004,
+01,Alone,049,55-64,00,All days,2005,
+01,Alone,049,55-64,00,All days,2006,
+01,Alone,049,55-64,00,All days,2007,
+01,Alone,049,55-64,00,All days,2008,
+01,Alone,049,55-64,00,All days,2009,
+01,Alone,049,55-64,00,All days,2010,412.8
+01,Alone,049,55-64,00,All days,2011,405.0
+01,Alone,049,55-64,00,All days,2012,397.8
+01,Alone,049,55-64,00,All days,2013,405.0
+01,Alone,049,55-64,00,All days,2014,416.4
+01,Alone,049,55-64,00,All days,2015,423.6
+01,Alone,049,55-64,00,All days,2016,414.0
+01,Alone,049,55-64,00,All days,2017,428.4
+01,Alone,049,55-64,00,All days,2018,417.6
+01,Alone,049,55-64,00,All days,2019,433.8
+01,Alone,049,55-64,00,All days,2020,
+01,Alone,049,55-64,00,All days,2021,451.2
+01,Alone,049,55-64,00,All days,2022,444.6
+01,Alone,049,55-64,00,All days,2023,450.6
+01,Alone,049,55-64,00,All days,2024,456.0
+01,Alone,049,55-64,00,All days,2025,455.4
+02,Others present (not alone),049,55-64,00,All days,2003,
+02,Others present (not alone),049,55-64,00,All days,2004,
+02,Others present (not alone),049,55-64,00,All days,2005,
+02,Others present (not alone),049,55-64,00,All days,2006,
+02,Others present (not alone),049,55-64,00,All days,2007,
+02,Others present (not alone),049,55-64,00,All days,2008,
+02,Others present (not alone),049,55-64,00,All days,2009,
+02,Others present (not alone),049,55-64,00,All days,2010,474.0
+02,Others present (not alone),049,55-64,00,All days,2011,481.2
+02,Others present (not alone),049,55-64,00,All days,2012,492.0
+02,Others present (not alone),049,55-64,00,All days,2013,479.4
+02,Others present (not alone),049,55-64,00,All days,2014,471.0
+02,Others present (not alone),049,55-64,00,All days,2015,457.8
+02,Others present (not alone),049,55-64,00,All days,2016,468.0
+02,Others present (not alone),049,55-64,00,All days,2017,459.6
+02,Others present (not alone),049,55-64,00,All days,2018,457.8
+02,Others present (not alone),049,55-64,00,All days,2019,441.6
+02,Others present (not alone),049,55-64,00,All days,2020,
+02,Others present (not alone),049,55-64,00,All days,2021,421.8
+02,Others present (not alone),049,55-64,00,All days,2022,426.6
+02,Others present (not alone),049,55-64,00,All days,2023,413.4
+02,Others present (not alone),049,55-64,00,All days,2024,405.6
+02,Others present (not alone),049,55-64,00,All days,2025,411.6
+29,WHO data not available,049,55-64,00,All days,2003,
+29,WHO data not available,049,55-64,00,All days,2004,
+29,WHO data not available,049,55-64,00,All days,2005,
+29,WHO data not available,049,55-64,00,All days,2006,
+29,WHO data not available,049,55-64,00,All days,2007,
+29,WHO data not available,049,55-64,00,All days,2008,
+29,WHO data not available,049,55-64,00,All days,2009,
+29,WHO data not available,049,55-64,00,All days,2010,42.6
+29,WHO data not available,049,55-64,00,All days,2011,45.6
+29,WHO data not available,049,55-64,00,All days,2012,42.6
+29,WHO data not available,049,55-64,00,All days,2013,45.6
+29,WHO data not available,049,55-64,00,All days,2014,46.8
+29,WHO data not available,049,55-64,00,All days,2015,48.6
+29,WHO data not available,049,55-64,00,All days,2016,46.2
+29,WHO data not available,049,55-64,00,All days,2017,47.4
+29,WHO data not available,049,55-64,00,All days,2018,45.0
+29,WHO data not available,049,55-64,00,All days,2019,46.2
+29,WHO data not available,049,55-64,00,All days,2020,
+29,WHO data not available,049,55-64,00,All days,2021,42.6
+29,WHO data not available,049,55-64,00,All days,2022,42.6
+29,WHO data not available,049,55-64,00,All days,2023,42.6
+29,WHO data not available,049,55-64,00,All days,2024,45.0
+29,WHO data not available,049,55-64,00,All days,2025,45.0
+01,Alone,078,75+,00,All days,2003,
+01,Alone,078,75+,00,All days,2004,
+01,Alone,078,75+,00,All days,2005,
+01,Alone,078,75+,00,All days,2006,
+01,Alone,078,75+,00,All days,2007,
+01,Alone,078,75+,00,All days,2008,
+01,Alone,078,75+,00,All days,2009,
+01,Alone,078,75+,00,All days,2010,473.4
+01,Alone,078,75+,00,All days,2011,474.6
+01,Alone,078,75+,00,All days,2012,474.6
+01,Alone,078,75+,00,All days,2013,468.0
+01,Alone,078,75+,00,All days,2014,479.4
+01,Alone,078,75+,00,All days,2015,472.8
+01,Alone,078,75+,00,All days,2016,464.4
+01,Alone,078,75+,00,All days,2017,477.0
+01,Alone,078,75+,00,All days,2018,474.6
+01,Alone,078,75+,00,All days,2019,487.8
+01,Alone,078,75+,00,All days,2020,
+01,Alone,078,75+,00,All days,2021,489.0
+01,Alone,078,75+,00,All days,2022,480.0
+01,Alone,078,75+,00,All days,2023,490.2
+01,Alone,078,75+,00,All days,2024,498.6
+01,Alone,078,75+,00,All days,2025,498.6
+02,Others present (not alone),078,75+,00,All days,2003,
+02,Others present (not alone),078,75+,00,All days,2004,
+02,Others present (not alone),078,75+,00,All days,2005,
+02,Others present (not alone),078,75+,00,All days,2006,
+02,Others present (not alone),078,75+,00,All days,2007,
+02,Others present (not alone),078,75+,00,All days,2008,
+02,Others present (not alone),078,75+,00,All days,2009,
+02,Others present (not alone),078,75+,00,All days,2010,361.2
+02,Others present (not alone),078,75+,00,All days,2011,360.0
+02,Others present (not alone),078,75+,00,All days,2012,370.8
+02,Others present (not alone),078,75+,00,All days,2013,366.6
+02,Others present (not alone),078,75+,00,All days,2014,363.6
+02,Others present (not alone),078,75+,00,All days,2015,365.4
+02,Others present (not alone),078,75+,00,All days,2016,373.2
+02,Others present (not alone),078,75+,00,All days,2017,375.6
+02,Others present (not alone),078,75+,00,All days,2018,368.4
+02,Others present (not alone),078,75+,00,All days,2019,359.4
+02,Others present (not alone),078,75+,00,All days,2020,
+02,Others present (not alone),078,75+,00,All days,2021,352.8
+02,Others present (not alone),078,75+,00,All days,2022,355.8
+02,Others present (not alone),078,75+,00,All days,2023,338.4
+02,Others present (not alone),078,75+,00,All days,2024,336.0
+02,Others present (not alone),078,75+,00,All days,2025,346.8
+29,WHO data not available,078,75+,00,All days,2003,
+29,WHO data not available,078,75+,00,All days,2004,
+29,WHO data not available,078,75+,00,All days,2005,
+29,WHO data not available,078,75+,00,All days,2006,
+29,WHO data not available,078,75+,00,All days,2007,
+29,WHO data not available,078,75+,00,All days,2008,
+29,WHO data not available,078,75+,00,All days,2009,
+29,WHO data not available,078,75+,00,All days,2010,46.8
+29,WHO data not available,078,75+,00,All days,2011,46.2
+29,WHO data not available,078,75+,00,All days,2012,50.4
+29,WHO data not available,078,75+,00,All days,2013,50.4
+29,WHO data not available,078,75+,00,All days,2014,47.4
+29,WHO data not available,078,75+,00,All days,2015,50.4
+29,WHO data not available,078,75+,00,All days,2016,51.6
+29,WHO data not available,078,75+,00,All days,2017,48.6
+29,WHO data not available,078,75+,00,All days,2018,49.8
+29,WHO data not available,078,75+,00,All days,2019,51.6
+29,WHO data not available,078,75+,00,All days,2020,
+29,WHO data not available,078,75+,00,All days,2021,46.2
+29,WHO data not available,078,75+,00,All days,2022,45.6
+29,WHO data not available,078,75+,00,All days,2023,46.2
+29,WHO data not available,078,75+,00,All days,2024,45.0
+29,WHO data not available,078,75+,00,All days,2025,49.8
+01,Alone,102,15-19,00,All days,2003,
+01,Alone,102,15-19,00,All days,2004,
+01,Alone,102,15-19,00,All days,2005,
+01,Alone,102,15-19,00,All days,2006,
+01,Alone,102,15-19,00,All days,2007,
+01,Alone,102,15-19,00,All days,2008,
+01,Alone,102,15-19,00,All days,2009,
+01,Alone,102,15-19,00,All days,2010,216.0
+01,Alone,102,15-19,00,All days,2011,201.6
+01,Alone,102,15-19,00,All days,2012,210.0
+01,Alone,102,15-19,00,All days,2013,218.4
+01,Alone,102,15-19,00,All days,2014,226.2
+01,Alone,102,15-19,00,All days,2015,241.2
+01,Alone,102,15-19,00,All days,2016,221.4
+01,Alone,102,15-19,00,All days,2017,235.8
+01,Alone,102,15-19,00,All days,2018,237.0
+01,Alone,102,15-19,00,All days,2019,256.8
+01,Alone,102,15-19,00,All days,2020,
+01,Alone,102,15-19,00,All days,2021,313.8
+01,Alone,102,15-19,00,All days,2022,303.6
+01,Alone,102,15-19,00,All days,2023,350.4
+01,Alone,102,15-19,00,All days,2024,310.8
+01,Alone,102,15-19,00,All days,2025,309.6
+02,Others present (not alone),102,15-19,00,All days,2003,
+02,Others present (not alone),102,15-19,00,All days,2004,
+02,Others present (not alone),102,15-19,00,All days,2005,
+02,Others present (not alone),102,15-19,00,All days,2006,
+02,Others present (not alone),102,15-19,00,All days,2007,
+02,Others present (not alone),102,15-19,00,All days,2008,
+02,Others present (not alone),102,15-19,00,All days,2009,
+02,Others present (not alone),102,15-19,00,All days,2010,475.2
+02,Others present (not alone),102,15-19,00,All days,2011,488.4
+02,Others present (not alone),102,15-19,00,All days,2012,477.6
+02,Others present (not alone),102,15-19,00,All days,2013,461.4
+02,Others present (not alone),102,15-19,00,All days,2014,474.6
+02,Others present (not alone),102,15-19,00,All days,2015,439.2
+02,Others present (not alone),102,15-19,00,All days,2016,445.8
+02,Others present (not alone),102,15-19,00,All days,2017,450.6
+02,Others present (not alone),102,15-19,00,All days,2018,474.0
+02,Others present (not alone),102,15-19,00,All days,2019,429.0
+02,Others present (not alone),102,15-19,00,All days,2020,
+02,Others present (not alone),102,15-19,00,All days,2021,388.2
+02,Others present (not alone),102,15-19,00,All days,2022,393.6
+02,Others present (not alone),102,15-19,00,All days,2023,331.2
+02,Others present (not alone),102,15-19,00,All days,2024,376.8
+02,Others present (not alone),102,15-19,00,All days,2025,366.0
+29,WHO data not available,102,15-19,00,All days,2003,
+29,WHO data not available,102,15-19,00,All days,2004,
+29,WHO data not available,102,15-19,00,All days,2005,
+29,WHO data not available,102,15-19,00,All days,2006,
+29,WHO data not available,102,15-19,00,All days,2007,
+29,WHO data not available,102,15-19,00,All days,2008,
+29,WHO data not available,102,15-19,00,All days,2009,
+29,WHO data not available,102,15-19,00,All days,2010,180.6
+29,WHO data not available,102,15-19,00,All days,2011,183.0
+29,WHO data not available,102,15-19,00,All days,2012,175.8
+29,WHO data not available,102,15-19,00,All days,2013,186.0
+29,WHO data not available,102,15-19,00,All days,2014,154.2
+29,WHO data not available,102,15-19,00,All days,2015,165.6
+29,WHO data not available,102,15-19,00,All days,2016,186.0
+29,WHO data not available,102,15-19,00,All days,2017,167.4
+29,WHO data not available,102,15-19,00,All days,2018,159.0
+29,WHO data not available,102,15-19,00,All days,2019,169.2
+29,WHO data not available,102,15-19,00,All days,2020,
+29,WHO data not available,102,15-19,00,All days,2021,139.2
+29,WHO data not available,102,15-19,00,All days,2022,162.0
+29,WHO data not available,102,15-19,00,All days,2023,162.6
+29,WHO data not available,102,15-19,00,All days,2024,168.6
+29,WHO data not available,102,15-19,00,All days,2025,156.6
+01,Alone,113,65-74,00,All days,2003,
+01,Alone,113,65-74,00,All days,2004,
+01,Alone,113,65-74,00,All days,2005,
+01,Alone,113,65-74,00,All days,2006,
+01,Alone,113,65-74,00,All days,2007,
+01,Alone,113,65-74,00,All days,2008,
+01,Alone,113,65-74,00,All days,2009,
+01,Alone,113,65-74,00,All days,2010,448.2
+01,Alone,113,65-74,00,All days,2011,438.6
+01,Alone,113,65-74,00,All days,2012,442.8
+01,Alone,113,65-74,00,All days,2013,448.8
+01,Alone,113,65-74,00,All days,2014,447.6
+01,Alone,113,65-74,00,All days,2015,456.0
+01,Alone,113,65-74,00,All days,2016,460.8
+01,Alone,113,65-74,00,All days,2017,444.6
+01,Alone,113,65-74,00,All days,2018,441.0
+01,Alone,113,65-74,00,All days,2019,455.4
+01,Alone,113,65-74,00,All days,2020,
+01,Alone,113,65-74,00,All days,2021,480.6
+01,Alone,113,65-74,00,All days,2022,478.8
+01,Alone,113,65-74,00,All days,2023,484.2
+01,Alone,113,65-74,00,All days,2024,466.8
+01,Alone,113,65-74,00,All days,2025,487.8
+02,Others present (not alone),113,65-74,00,All days,2003,
+02,Others present (not alone),113,65-74,00,All days,2004,
+02,Others present (not alone),113,65-74,00,All days,2005,
+02,Others present (not alone),113,65-74,00,All days,2006,
+02,Others present (not alone),113,65-74,00,All days,2007,
+02,Others present (not alone),113,65-74,00,All days,2008,
+02,Others present (not alone),113,65-74,00,All days,2009,
+02,Others present (not alone),113,65-74,00,All days,2010,420.6
+02,Others present (not alone),113,65-74,00,All days,2011,425.4
+02,Others present (not alone),113,65-74,00,All days,2012,435.0
+02,Others present (not alone),113,65-74,00,All days,2013,432.6
+02,Others present (not alone),113,65-74,00,All days,2014,415.2
+02,Others present (not alone),113,65-74,00,All days,2015,409.8
+02,Others present (not alone),113,65-74,00,All days,2016,409.8
+02,Others present (not alone),113,65-74,00,All days,2017,425.4
+02,Others present (not alone),113,65-74,00,All days,2018,420.6
+02,Others present (not alone),113,65-74,00,All days,2019,412.8
+02,Others present (not alone),113,65-74,00,All days,2020,
+02,Others present (not alone),113,65-74,00,All days,2021,385.2
+02,Others present (not alone),113,65-74,00,All days,2022,381.0
+02,Others present (not alone),113,65-74,00,All days,2023,376.2
+02,Others present (not alone),113,65-74,00,All days,2024,391.8
+02,Others present (not alone),113,65-74,00,All days,2025,375.0
+29,WHO data not available,113,65-74,00,All days,2003,
+29,WHO data not available,113,65-74,00,All days,2004,
+29,WHO data not available,113,65-74,00,All days,2005,
+29,WHO data not available,113,65-74,00,All days,2006,
+29,WHO data not available,113,65-74,00,All days,2007,
+29,WHO data not available,113,65-74,00,All days,2008,
+29,WHO data not available,113,65-74,00,All days,2009,
+29,WHO data not available,113,65-74,00,All days,2010,44.4
+29,WHO data not available,113,65-74,00,All days,2011,43.2
+29,WHO data not available,113,65-74,00,All days,2012,42.0
+29,WHO data not available,113,65-74,00,All days,2013,43.8
+29,WHO data not available,113,65-74,00,All days,2014,45.0
+29,WHO data not available,113,65-74,00,All days,2015,45.6
+29,WHO data not available,113,65-74,00,All days,2016,42.6
+29,WHO data not available,113,65-74,00,All days,2017,45.6
+29,WHO data not available,113,65-74,00,All days,2018,45.6
+29,WHO data not available,113,65-74,00,All days,2019,46.8
+29,WHO data not available,113,65-74,00,All days,2020,
+29,WHO data not available,113,65-74,00,All days,2021,41.4
+29,WHO data not available,113,65-74,00,All days,2022,41.4
+29,WHO data not available,113,65-74,00,All days,2023,42.6
+29,WHO data not available,113,65-74,00,All days,2024,40.8
+29,WHO data not available,113,65-74,00,All days,2025,39.6

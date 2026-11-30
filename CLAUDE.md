@@ -138,7 +138,6 @@ nothing (2020 included). Needs `BLS_CONTACT=you@email` set; BLS rejects anonymou
 
 - `act[age][day][activity]` — ages `000` all, `103` 15–24, `020` 20–24, `031` 25–34, `038` 35–44,
   `042` 45–54, `049` 55–64, `065` 65+. Days `00` all, `19` weekdays, `16` weekends.
-- `par['13'|'01'][day][activity]` — parent of a child under 18 / no kids at home.
 - `who["who|age|day"]` — waking minutes by companion, from 2010. `01` alone, `02` with others,
   `03` spouse, `24` family in household, `35` coworkers, `36` own children, `42` family elsewhere,
   `43` friends.
@@ -148,8 +147,7 @@ nothing (2020 included). Needs `BLS_CONTACT=you@email` set; BLS rejects anonymou
 
 **Honesty rules that stay on the page:** never claim causation — activities moved together, the
 survey can't say what displaced what. Mark the 2020 gap rather than drawing through it. Label any
-chapter locked to one age group (`data-scope` on the section does this automatically). BLS doesn't
-cross age with parent status, so there's no age-by-parent filter.
+chapter locked to one age group (`data-scope` on the section does this automatically).
 
 ---
 

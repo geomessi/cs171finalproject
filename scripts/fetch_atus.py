@@ -11,12 +11,10 @@ Output: data/atus.json, values in MINUTES per day, one value per year
 2003-2025 (null where BLS published nothing, e.g. 2020).
 
   act[age][day][activity]   activity series by age group
-  par[parent][day][activity] same, by presence of own child under 18
   who["who|age|day"]         waking time by companion (starts 2010)
 
 Codes: age 000 all, 103 15-24, 020 20-24, 031 25-34, 038 35-44, 042 45-54, 049 55-64,
 065 65+. day 00 all days, 19 nonholiday weekdays, 16 weekends/holidays.
-parent 13 own child <18 at home, 01 none.
 """
 import json, os, sys, urllib.request
 from pathlib import Path
@@ -25,7 +23,6 @@ BASE = "https://download.bls.gov/pub/time.series/tu/"
 YEARS = list(range(2003, 2026))
 AGES = ["000", "103", "020", "031", "038", "042", "049", "065"]
 DAYS = ["00", "19", "16"]
-PARENTS = ["01", "13"]
 ACTS = ["600001", "600003", "600007", "600010", "600013", "600016", "600018",
         "600022", "600023", "600030", "600033", "600034",  # 12 groups that sum to 24h
         "600024", "600025",  # socializing, TV (both inside 600023 leisure)
@@ -62,12 +59,10 @@ def main():
         a = r["actcode_code"]
         if a in ACTS and only(r, ["age_code", "pertype_code"]) and r["age_code"] in AGES and r["pertype_code"] in DAYS:
             want[r["series_id"]] = ("act", r["age_code"], r["pertype_code"], a)
-        elif a in ACTS and only(r, ["prownhhchild_code", "pertype_code"]) and r["prownhhchild_code"] in PARENTS and r["pertype_code"] in DAYS:
-            want[r["series_id"]] = ("par", r["prownhhchild_code"], r["pertype_code"], a)
         elif a == AWAKE and only(r, ["age_code", "who_code", "pertype_code"]) and set(r["who_code"]) != {"0"}:
             want[r["series_id"]] = ("who", r["who_code"], r["age_code"], r["pertype_code"])
 
-    out = {"years": YEARS, "act": {}, "par": {}, "who": {}}
+    out = {"years": YEARS, "act": {}, "who": {}}
     for line in fetch("tu.data.1.AllData").split("\n")[1:]:
         p = [c.strip() for c in line.split("\t")]
         if len(p) < 4 or p[0] not in want or p[2] != "A01":

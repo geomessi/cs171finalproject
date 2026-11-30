@@ -8,7 +8,6 @@
  *   C · alone vs. together: waking time alone and with others (BLS publishes it by age, from 2010)
  * Brushing a year range in A or C sets "then" (the first two years of the range) and "now" (the last
  * two) for all three panels. The From/To menus do the same for keyboard users.
- * BLS doesn't cross age with parent status, so groups are one list, not two filters.
  */
 (function () {
   const SOCIAL = '600024', FIRST = 2003, LAST = 2025, WHO_FIRST = 2010;
@@ -20,8 +19,6 @@
     { id: '042', name: 'Ages 45–54', who: '042' },
     { id: '049', name: 'Ages 55–64', who: '049' },
     { id: '065', name: 'Ages 65+', who: '113', whoNote: 'Alone vs. together uses ages 65–74, the closest band BLS publishes.' },
-    { id: 'p13', name: 'Parents of a child under 18', par: '13' },
-    { id: 'p01', name: 'No kids at home', par: '01' },
   ];
   const DAYS = [{ id: '00', name: 'All days' }, { id: '19', name: 'Weekdays' }, { id: '16', name: 'Weekends' }];
   const SHORT = { '600001': 'Sleep & care', '600007': 'Care: household', '600010': 'Care: others', '600018': 'Shopping', 'leis': 'Other leisure', '600030': 'Civic & religious', '600033': 'Calls & mail' };
@@ -34,7 +31,7 @@
 
   // ----- data -----
   function series(code, g = state.group, day = state.day) {
-    const s = g.par ? story.data.par[g.par][day] : story.data.act[g.id][day];
+    const s = story.data.act[g.id][day];
     if (!s) return null;
     if (code === 'leis') return s['600023'].map((v, i) => (v == null || s[SOCIAL][i] == null || s['600025'][i] == null ? null : v - s[SOCIAL][i] - s['600025'][i]));
     return s[code] || null;
@@ -154,7 +151,7 @@
     p.svg.style('display', has ? null : 'none');
     p.plot.style.display = has ? '' : 'none';
     if (!has) {
-      p.readout.textContent = 'BLS doesn\'t publish time alone vs. with others for parent groups, so there\'s nothing honest to draw here.';
+      p.readout.textContent = 'BLS doesn\'t publish time alone vs. with others for this group, so there\'s nothing honest to draw here.';
       p.note.textContent = '';
       return;
     }
@@ -240,7 +237,7 @@
     // Follow the "I'm…" menu when the picker is on an age group
     age(code) {
       const g = GROUPS.find(v => v.id === code);
-      if (!g || !root || state.group.par) return;
+      if (!g || !root) return;
       state.group = g; this.groupSel.value = g.id; render(true);
     },
   });

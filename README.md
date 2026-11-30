@@ -51,7 +51,7 @@ Source: [BLS American Time Use Survey](https://www.bls.gov/tus/), published annu
 
 ATUS data is published by a U.S. federal agency and is in the public domain.
 
-Full definitions are in the Methods and notes section at the end of the site.
+Every field and code is described in [data/README.md](data/README.md). The same numbers are in two spreadsheet-friendly files, `data/atus_activities.csv` and `data/atus_who_with.csv` (rebuild with `python3 scripts/export_csv.py`). Full definitions are also in the Methods and notes section at the end of the site.
 
 ### Refreshing the data
 
