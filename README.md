@@ -2,9 +2,15 @@
 
 A scrollytelling detective story about where young Americans' social time went. In 2003–04, 20–24-year-olds spent about 61 minutes a day socializing; by 2024–25 it was 35. Built on the BLS American Time Use Survey, the story runs as a case: a missing hour, four exhibits, a lineup of suspects and a verdict.
 
+![The opener: a day of 1,440 minutes, and the socializing slice goes missing](docs/opener.gif)
+
 **Live site:** https://cs171finalproject.pages.dev
 
 CS171, Fall 2026 · Georgia Messinger, Chloe Nelson-Arzuaga, Mariah Crawford
+
+## Browser support
+
+Tested in current Chrome and Safari on desktop. The 3D scene needs WebGL; the charts work without it. The site respects the reduced-motion setting.
 
 ## Run it locally
 
@@ -43,6 +49,8 @@ Source: [BLS American Time Use Survey](https://www.bls.gov/tus/), published annu
 - "Who with" data starts in 2010, counts waking time, and its categories overlap. By person (friends, coworkers, family) it is published only for all ages 15+.
 - The survey has no phone or social media category.
 
+ATUS data is published by a U.S. federal agency and is in the public domain.
+
 Full definitions are in the Methods and notes section at the end of the site.
 
 ### Refreshing the data
@@ -52,6 +60,15 @@ BLS_CONTACT=you@college.harvard.edu python3 scripts/fetch_atus.py
 ```
 
 BLS blocks anonymous scripts, so the request carries a contact email. To add series, edit the code lists at the top of the script; [tu.txt](https://download.bls.gov/pub/time.series/tu/tu.txt) explains the codes.
+
+## Earlier prototypes
+
+Frozen snapshots of each milestone:
+
+1. [Milestone 5 dashboards](https://cs171finalproject.pages.dev/prototypes/)
+2. [Prototype 1](https://prototype1.cs171finalproject.pages.dev/)
+3. [Prototype 2](https://prototype-2.cs171finalproject.pages.dev/)
+4. [Prototype 3](https://prototype-3.cs171finalproject.pages.dev/)
 
 ## Deployment
 
