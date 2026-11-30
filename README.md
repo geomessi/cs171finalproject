@@ -1,62 +1,83 @@
-# CS171 Final Project: Where Our Time Goes
+# The Case of the Shrinking Hour
 
-Georgia Messinger, Chloe Nelson-Arzuaga, Mariah Crawford
-
-How Americans, especially young adults, have reallocated their days since 2003, built on the BLS American Time Use Survey (ATUS).
+A scrollytelling detective story about where young Americans' social time went. In 2003–04, 20–24-year-olds spent about 61 minutes a day socializing; by 2024–25 it was 35. The site works the case exhibit by exhibit, using the BLS American Time Use Survey.
 
 **Live site:** https://cs171finalproject.pages.dev
 
-## Deploys
+CS171, Fall 2026 · Georgia Messinger, Chloe Nelson-Arzuaga, Mariah Crawford
 
-Cloudflare Pages builds from this repo automatically. A push to `main` updates the live site; any other branch or PR gets its own preview URL (`https://<branch>.cs171finalproject.pages.dev`), linked in a comment on the PR. No build step: Pages serves the repo root as-is.
+## The story
 
-## What's here
-
-| Path | What it is |
+| Section | What it shows |
 | --- | --- |
-| `index.html` | The story page (Prototype V1 in progress). See `WORKPLAN.md` for who builds what |
-| `js/`, `css/` | Shared runtime (`main.js`, `base.css`) plus one script and stylesheet per chapter |
-| `prototypes/` | Landing page for the Milestone 5 dashboards |
-| `STYLEGUIDE.md`, `styleguide/` | Colors, type, chart and motion rules; `/styleguide/` shows them live |
-| `prototype-a/` | Where the hours went: brush years on the socializing-by-age chart; a change chart and 24-hour day bars update together |
-| `prototype-b/` | Alone or together: one filter bar (group, day type, year) drives a balance scale, a time-alone trend and a who-with breakdown |
-| `data/atus.json` | Shared data, minutes per day, 2003–2025 |
-| `scripts/fetch_atus.py` | Rebuilds `atus.json` from BLS |
-
-Plain HTML plus D3 v7 from a CDN. No build step.
+| Opener | A day of 1,440 minutes; the socializing slice goes missing |
+| Your guess | Readers guess today's socializing minutes, then see the answer |
+| Exhibit A | Socializing by age, 2003–2025: 20–24 fell the most |
+| Exhibit B · Suspects | A day can't grow, so who took the minutes? Work, TV, sleep, chores, games and the phone each get checked |
+| Exhibit C | Time with friends fell; the chairs and lines show who else lost time |
+| Exhibit D | The scale: time alone now outweighs time with others |
+| The answer · Verdict | The people we live with kept their seats; the ones we have to plan for lost theirs |
+| Case file | Explore any group and day type yourself |
+| Methods and notes | Sources, definitions and limits |
 
 ## Run it locally
 
-The pages load `data/atus.json` with `fetch`, so open them through a local server, not by double-clicking:
+No build step. The page loads `data/atus.json` with `fetch`, so serve it rather than opening the file directly:
 
 ```bash
 python3 -m http.server 8000
-# then open http://localhost:8000
 ```
 
-## Refresh or extend the data
+Then open http://localhost:8000.
+
+## Project structure
+
+```
+index.html          The story page
+js/main.js          Shared runtime: loads data, tracks scroll steps (story.chapter)
+js/world.js         Three.js background: the 3D day clock
+js/clock.js         Opener and verdict
+js/ch-*.js          One script per chapter (guess, drop, moved, friends, lines, who, file)
+js/balance.js       Exhibit D scale
+css/                base.css plus one stylesheet per chapter
+data/atus.json      Minutes per day, 2003–2025
+scripts/fetch_atus.py   Rebuilds atus.json from BLS
+styleguide/         Colors, type and chart rules (see STYLEGUIDE.md)
+prototype-a/, prototype-b/, prototypes/   Earlier milestone prototypes (frozen)
+```
+
+Built with plain HTML/CSS/JS, [D3 v7](https://d3js.org) and [three.js](https://threejs.org) (r149), both from a CDN.
+
+## Data
+
+Source: [BLS American Time Use Survey](https://www.bls.gov/tus/), published annual estimates, 2003–2025.
+
+- No estimates exist for 2020 (collection paused). Those values are `null`, and every chart marks the gap.
+- Two-year labels (2003–04, 2024–25) are means of the two annual estimates.
+- "Who with" data starts in 2010, counts waking time, and its categories overlap. By person (friends, coworkers, family) it is published only for all ages 15+.
+- The survey has no phone or social media category.
+
+Full definitions are in the Methods and notes section at the end of the site.
+
+### Refreshing the data
 
 ```bash
 BLS_CONTACT=you@college.harvard.edu python3 scripts/fetch_atus.py
 ```
 
-BLS blocks anonymous scripts, so the request carries your email. To add series (more activities, age bands, "who with" categories), edit the code lists at the top of the script. `https://download.bls.gov/pub/time.series/tu/tu.txt` explains the file layout, and the `tu.actcode`, `tu.age`, `tu.who` and `tu.pertype` files map the codes.
+BLS blocks anonymous scripts, so the request carries a contact email. To add series, edit the code lists at the top of the script; [tu.txt](https://download.bls.gov/pub/time.series/tu/tu.txt) explains the codes.
 
-Data notes:
-- No estimates exist for 2020 (pandemic interruption). Those values are `null`.
-- "Who with" data starts in 2010 and counts waking time. Categories overlap.
-- By age, "who with" only splits alone vs. not alone, and the age bands differ from the activity data (20–24 instead of 15–24, 65–74 instead of 65+).
-- Parent-status splits exist for activities but not for "who with."
+## Deployment
 
-## Deploy (Cloudflare Pages)
+Cloudflare Pages serves the repo root as is. A push to `main` updates the live site; every other branch and pull request gets a preview URL (`https://<branch>.cs171finalproject.pages.dev`).
 
-Pushes to `main` deploy automatically. Every other branch and pull request gets its own preview URL, so work on a branch and share that link for feedback.
+## Contributing
 
-Setup (once): Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo. Framework preset: None. Build command: empty. Build output directory: `/`.
+1. `git pull origin main` before you start.
+2. Work on a branch, e.g. `git checkout -b chloe/heatmap`.
+3. Push and open a pull request; Cloudflare comments a preview link.
+4. Merge once the team has looked.
 
-## Working together
+## Credits
 
-1. `git pull` before you start.
-2. Make a branch: `git checkout -b chloe/heatmap`.
-3. Push it and open a pull request. Cloudflare comments a preview link.
-4. Merge when the team is happy.
+Data: U.S. Bureau of Labor Statistics. Charts: D3. 3D scene: three.js. AI tools assisted implementation; the team reviewed the data and is responsible for the interpretations.

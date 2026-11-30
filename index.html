@@ -174,31 +174,33 @@
   <section class="case-notes" id="methods" aria-labelledby="methods-title">
     <div class="case-notes-card">
       <p class="kicker">Methods and notes</p>
-      <h2 id="methods-title">What is in the file</h2>
-      <p class="methods-intro">The figures are survey averages. They describe how groups' days changed, not what happened to the same people over twenty years.</p>
+      <h2 id="methods-title">How we built the case</h2>
+      <p class="methods-intro">Every number on this site is a published survey average. Here is where each one comes from, and what it can't tell us.</p>
       <dl class="methods-list">
         <dt>Source and population</dt>
-        <dd>The <a href="https://www.bls.gov/tus/" target="_blank" rel="noopener">BLS American Time Use Survey</a> describes the U.S. civilian noninstitutional population ages 15 and older. This site uses published annual time series for 2003–2025, converted from hours to minutes in <a href="scripts/fetch_atus.py">our extraction script</a> and stored in <a href="data/atus.json">the shared data file</a>. See the <a href="https://www.bls.gov/tus/atususersguide.pdf" target="_blank" rel="noopener">ATUS User's Guide</a>.</dd>
-        <dt>What counts as socializing?</dt>
-        <dd>The socializing series is BLS “socializing and communicating,” activity code <code>600024</code>: face-to-face social communication and social functions. Phone calls, texting, and email are classified separately, and social media use is not a category in this survey at all. It is different from “time with friends,” which can include other activities done in a friend's company. See <a href="https://www.bls.gov/opub/hom/atus/concepts.htm" target="_blank" rel="noopener">BLS concepts and definitions</a>.</dd>
-        <dt>Why there is no “phone” suspect</dt>
-        <dd>ATUS records what a person was doing, not the device they were doing it on. There is no phone or smartphone category, so time on a phone is distributed across many activity codes. The site says this on the page rather than implying the survey cleared or convicted phones.</dd>
-        <dt>The ladder of company</dt>
-        <dd>The companion series records who was present during activities for which ATUS collects that information. It is not a second 24-hour budget, and the categories can overlap, so they must not be added together. The ordering by “how much choosing it takes” is our editorial framing, not a BLS classification; the minutes themselves are published figures for all ages 15 and older, from 2010 onward.</dd>
-        <dt>Annual values and two-year averages</dt>
-        <dd>Labels such as 2003–04 and 2024–25 are arithmetic means of the two annual estimates in our file. They are not a new calculation from pooled microdata. Labels round for readability; inspection text keeps one decimal.</dd>
-        <dt>A fixed day, with a small rounding adjustment</dt>
-        <dd>The day column contains fourteen mutually exclusive display categories. Other leisure and sports is total leisure minus socializing and TV, so these are not counted twice. Published rounding makes both endpoint totals 1,440.3 minutes. Block heights are scaled by 1,440 divided by the reported total; the minute labels are unchanged. Positions between the endpoints are illustrative blends, not observed years.</dd>
+        <dd>All figures come from the <a href="https://www.bls.gov/tus/" target="_blank" rel="noopener">BLS American Time Use Survey</a>, which covers the U.S. civilian noninstitutional population ages 15 and older. We use the published annual estimates for 2003–2025, converted from hours to minutes by <a href="scripts/fetch_atus.py">our extraction script</a> and stored in <a href="data/atus.json">the shared data file</a>. See the <a href="https://www.bls.gov/tus/atususersguide.pdf" target="_blank" rel="noopener">ATUS User's Guide</a>.</dd>
+        <dt>Who the story follows</dt>
+        <dd>The case follows 20–24-year-olds, the youngest group BLS publishes for every activity and for time alone. Time with specific people (friends, coworkers, family) is published only for everyone 15 and older, so those charts are marked “All ages 15+”.</dd>
+        <dt>What counts as socializing</dt>
+        <dd>“Socializing” is the BLS category “socializing and communicating” (activity code <code>600024</code>): face-to-face conversation and social events. Calls, texts and email are counted elsewhere. “Time with friends” is different: it counts any activity done with a friend present. See <a href="https://www.bls.gov/opub/hom/atus/concepts.htm" target="_blank" rel="noopener">BLS concepts and definitions</a>.</dd>
+        <dt>The suspects</dt>
+        <dd>A day is always 1,440 minutes, so minutes lost in one place show up in another. The lineup compares each suspect's minutes for 20–24-year-olds in 2003–04 and 2024–25. “Games” is the BLS category for playing games, including video games.</dd>
+        <dt>Why the phone has no record</dt>
+        <dd>The survey records what people were doing, not the device they used. There is no phone or social media category, so phone time is spread across many activities. The phone is shown as unmeasured, not cleared and not convicted.</dd>
+        <dt>Chairs, lines and company</dt>
+        <dd>The companion data records who was present during waking activities, from 2010 onward. It is not a second 24-hour day, and the groups overlap (an hour can be with family and friends at once), so they should never be added together. In the tables, one chair stands for about 10 minutes a day, rounded; it is not one person. Ordering the tables from the people we live with to the people we have to plan for is our framing, not a BLS classification.</dd>
+        <dt>The scale</dt>
+        <dd>The scale weighs waking hours spent with other people against hours spent alone, for 20–24-year-olds. Its tilt is proportional to the difference between the two.</dd>
+        <dt>Two-year averages</dt>
+        <dd>Labels such as 2003–04 and 2024–25 are the mean of the two annual estimates. This smooths year-to-year noise; it is not a new estimate from the raw survey data. Displayed values are rounded.</dd>
         <dt>Why 2020 is missing</dt>
-        <dd>BLS suspended collection for part of spring 2020 and did not publish a comparable annual estimate. Every chart on this site marks that year rather than drawing through it; it is neither zero nor an interpolated observation. See <a href="https://www.bls.gov/tus/notices/2021/covid19.htm" target="_blank" rel="noopener">BLS's explanation of the 2020 gap</a>.</dd>
-        <dt>Day types and parent groups</dt>
-        <dd>Weekdays are nonholiday weekdays; weekends include holidays. Parent groups mean people with or without an own child under 18 at home. Our published-series extract does not cross age with parent status, so it cannot isolate young parents or provide an age-by-parent filter.</dd>
-        <dt>Age bands</dt>
-        <dd>The story follows 20–24-year-olds, the youngest group BLS publishes for every activity and for time alone and with others. Time with specific people (friends, coworkers, family) is published for all ages only, so those charts cover everyone 15 and older and say so.</dd>
-        <dt>The AI question at the end</dt>
-        <dd>In July 2026 the Bureau of Labor Statistics proposed adding questions about AI use to this survey, with collection proposed for January 2027. That notice sought approval; it did not announce a final decision. See the <a href="https://www.govinfo.gov/content/pkg/FR-2026-07-10/pdf/2026-13928.pdf" target="_blank" rel="noopener">Federal Register notice</a>. Nothing shown on this site measures AI's effect on time use.</dd>
-        <dt>What the evidence can—and cannot—say</dt>
-        <dd>Activities moved together; the survey does not identify which activity displaced another or establish that screens, the pandemic, or AI caused a change. Subgroup estimates have sampling uncertainty; small year-to-year differences should not be treated as precise individual changes.</dd>
+        <dd>BLS paused collection in spring 2020 and published no comparable annual estimate. Every chart marks the gap instead of drawing through it. See <a href="https://www.bls.gov/tus/notices/2021/covid19.htm" target="_blank" rel="noopener">BLS's explanation</a>.</dd>
+        <dt>Day types and parents</dt>
+        <dd>In the case file, weekdays are nonholiday weekdays and weekends include holidays. Parents are people with their own child under 18 at home. The published series do not split age by parent status, so young parents cannot be singled out.</dd>
+        <dt>The AI line at the end</dt>
+        <dd>In July 2026 BLS proposed adding questions about AI use to the survey, starting January 2027. That was a proposal, not a final decision. See the <a href="https://www.govinfo.gov/content/pkg/FR-2026-07-10/pdf/2026-13928.pdf" target="_blank" rel="noopener">Federal Register notice</a>. Nothing on this site measures AI's effect on time use.</dd>
+        <dt>What the evidence can and cannot say</dt>
+        <dd>These are averages for groups, not the same people followed over time. They show which activities moved together, not what caused what: the survey cannot prove that phones, the pandemic or remote work took the hour. Estimates for smaller groups carry sampling error, so small year-to-year changes are not precise.</dd>
       </dl>
       <p class="methods-credits">Georgia Messinger · Chloe Nelson-Arzuaga · Mariah Crawford<br>CS171, Fall 2026. Charts use D3; the background world uses Three.js. AI tools assisted implementation; the team is responsible for reviewing the data and the final interpretations.</p>
       <p><a href="#top">Back to the beginning ↑</a></p>
