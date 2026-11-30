@@ -12,13 +12,12 @@
 <link rel="stylesheet" href="css/opening.css">   <!-- Mariah -->
 <link rel="stylesheet" href="css/day.css">       <!-- Mariah · the day column -->
 <link rel="stylesheet" href="css/ladder.css">    <!-- Mariah · the ladder (the answer) -->
+<link rel="stylesheet" href="css/friends.css">   <!-- the empty chair -->
 <link rel="stylesheet" href="css/notes.css">     <!-- Mariah · methods -->
 <link rel="stylesheet" href="css/moved.css">     <!-- Chloe -->
-<link rel="stylesheet" href="css/parents.css">   <!-- Chloe · the kids -->
 <link rel="stylesheet" href="css/file.css">      <!-- Chloe · your case file -->
 <link rel="stylesheet" href="css/clock.css">     <!-- Georgia -->
 <link rel="stylesheet" href="css/balance.css">   <!-- Georgia -->
-<link rel="stylesheet" href="css/lineup.css">    <!-- Georgia -->
 </head>
 <body>
 
@@ -31,8 +30,8 @@
   <a class="brand" href="#top">The Case of the Shrinking Hour</a>
   <nav aria-label="Chapters">
     <a href="#guess">Guess</a><a href="#drop">The case</a><a href="#moved">The day</a>
-    <a href="#kids">The kids</a><a href="#balance">The scale</a><a href="#ladder">The answer</a>
-    <a href="#lineup">Lineup</a><a href="#clock">Verdict</a><a href="#file">Your file</a><a href="#methods">Methods</a>
+    <a href="#friends">Friends</a><a href="#balance">The scale</a><a href="#ladder">The answer</a>
+    <a href="#clock">Verdict</a><a href="#file">Your file</a><a href="#methods">Methods</a>
   </nav>
   <label class="you">I'm
     <select id="you-age" data-age-picker aria-label="Your age group">
@@ -72,18 +71,21 @@
     <div class="viz" id="guess-viz" data-owner="Mariah · ch-guess.js" data-placeholder="Drag the 2003 wedge to your guess, then reveal"></div>
   </section>
 
-  <!-- ===== 3 · The case · the tide-mark clock · Mariah ===== -->
+  <!-- ===== 3 · The case · socializing by age, line chart (restored from prototype 2) ===== -->
   <section class="chapter" id="drop" data-chapter="drop">
     <div class="steps">
       <div class="step" data-step="0">
         <p class="kicker">The case</p><h2>Nearly 40% gone</h2>
-        <p>One clock, one age group, twenty-two years. Every year the wedge narrows and leaves a mark where its edge used to be.</p>
+        <p>In 2003–04, 15–24-year-olds spent 59 minutes a day socializing.</p>
+      </div>
+      <div class="step" data-step="1"><p>By 2024–25 it was 36. <strong>Twenty-three minutes a day, gone.</strong></p><p class="stake">Twenty-three minutes a day is six full days a year. Not six days of errands. Six days of being with people.</p></div>
+      <div class="step" data-step="2"><p>Every age group lost some. Young people lost the most.</p></div>
+      <div class="step" data-step="3">
+        <p>Find your own line.</p>
         <p class="inline-age">Show me <select data-age-picker aria-label="Your age group"><option value="103" selected>15–24</option><option value="031">25–34</option><option value="038">35–44</option><option value="042">45–54</option><option value="049">55–64</option><option value="065">65+</option></select></p>
       </div>
-      <div class="step" data-step="1"><p>In 2003–04 it was 59 minutes a day.</p></div>
-      <div class="step" data-step="2"><p>By 2024–25 it was 36. <strong>Twenty-three minutes a day, gone</strong> — and the marks behind it show it going.</p><p class="stake">Twenty-three minutes a day is six full days a year. Not six days of errands. Six days of being with people.</p></div>
     </div>
-    <div class="viz" id="drop-viz" data-owner="Mariah · ch-drop.js" data-placeholder="One clock, the wedge retreating, a tide mark per year"></div>
+    <div class="viz" id="drop-viz" data-placeholder="Socializing by age, 2003–2025, stepped with scroll"></div>
   </section>
 
   <!-- "A day can't grow" now opens the suspects chapter below (Chloe, Nov 2026). Mariah's ch-day.js is kept; restore its <section> from git history to bring the 24-hour column back. -->
@@ -102,15 +104,25 @@
     <div class="viz" id="moved-viz" data-owner="Chloe · ch-moved.js" data-placeholder="The day's blocks in a lineup, each with its alibi"></div>
   </section>
 
-  <!-- ===== 6 · Suspect: the kids · twin melting clocks · Chloe ===== -->
-  <section class="chapter" id="kids" data-chapter="kids">
+  <!-- The kids section (ch-parents.js) was removed Nov 29; restore it from git history if needed. -->
+
+  <!-- ===== Clue 3 · the empty chair (restored from prototype 2, Nov 29) ===== -->
+  <section class="chapter" id="friends" data-chapter="friends" aria-labelledby="friends-title">
     <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">The suspects</p><h2>Then it has to be the kids</h2><p>A small child eats a day whole. If anyone lost a social life in twenty years, it should be parents.</p><p class="scope-note">These numbers cover everyone 15 and older, whichever group you pick above. BLS doesn't publish parent status by age.</p></div>
-      <div class="step" data-step="1"><p><strong>Cleared, and then some.</strong> Parents of a child under 18 lost 6 minutes a day. People with no kids at home lost 13.</p></div>
-      <div class="step" data-step="2"><p>Weekends are starker still: parents down 4 minutes, people with no kids down 17.</p></div>
-      <div class="step" data-step="3"><p><strong>Whatever took the hour took most of it from the people with the fewest obligations.</strong> Hold onto that — it's the thread that leads somewhere.</p></div>
+      <div class="step" data-step="0"><p class="kicker">Clue 3</p><h2 id="friends-title">The empty chair</h2><p>Across all ages, time with friends fell from 65 minutes a day in 2010 to 32 in 2024–25.</p><p class="scope-note">These numbers cover all ages 15 and older, whichever group you pick above. Time with friends includes activities beyond socializing.</p></div>
+      <div class="step" data-step="1"><p>And it was going before anything closed. By 2019 it was already down to 43 minutes. The decline was underway before the pandemic.</p></div>
+      <div class="step" data-step="2"><p>There is no annual estimate for 2020. By 2021, time with friends was 34 minutes a day. The missing year is a gap in the survey, not a day with nobody there.</p></div>
+      <div class="step" data-step="3"><p>In 2024–25, the average was 32 minutes. Each figure stands for about one minute of an average day, not one person followed through the years.</p></div>
     </div>
-    <div class="viz" id="kids-viz" data-owner="Chloe · ch-parents.js" data-placeholder="Two clocks: parents and no kids at home, melting at different speeds"></div>
+    <div class="viz" id="friends-viz" data-placeholder="Minutes with friends, as a table emptying"></div>
+  </section>
+
+  <!-- ===== Clue 3, continued · who we spend time with (restored from prototype 2) ===== -->
+  <section class="chapter" id="who" data-chapter="who">
+    <div class="steps">
+      <div class="step" data-step="0"><p class="kicker">Clue 3</p><p>Not everyone left. Time with a spouse or partner didn't move — 158 minutes, then 157. Family held. Coworkers fell by 40 minutes. The people we lose are the ones we have to choose.</p><p class="scope-note">These numbers cover all ages 15 and older, whichever group you pick above.</p></div>
+    </div>
+    <div class="viz" id="who-viz" data-placeholder="Who we spend time with, 2010–2025"></div>
   </section>
 
   <!-- ===== 7 · The day went quiet · the scale, absorbs Clue 2 · Georgia ===== -->
@@ -142,15 +154,7 @@
     <div class="viz" id="ladder-viz" data-owner="Mariah · ch-ladder.js" data-placeholder="Five rungs, ordered by how much choosing it takes"></div>
   </section>
 
-  <!-- ===== 9 · The lineup · six melting clocks (novel, linked) · Georgia ===== -->
-  <section class="chapter" id="lineup" data-chapter="lineup">
-    <div class="steps">
-      <div class="step" data-step="0"><p class="kicker">The lineup</p><h2>Everyone's clock is melting</h2><p>Six age groups, one clock each, all on the same year. The pink wedge is socializing; the rim sags under it as the minutes go.</p></div>
-      <div class="step" data-step="1"><p>Young adults melt fastest — 23 minutes gone. 25–34 and people 65 and older lost 12. The middle of life lost 6. <strong>Nobody's clock holds its shape.</strong></p></div>
-      <div class="step" data-step="2"><p>This slider is the same year as the scale above and the verdict below, so all three move together. Your own group is marked in sand.</p></div>
-    </div>
-    <div class="viz" id="lineup-viz" data-owner="Georgia · lineup.js" data-placeholder="Six melting clocks on one year"></div>
-  </section>
+  <!-- "Everyone's clock is melting" (lineup.js) was removed Nov 29; restore it from git history if needed. -->
 
   <!-- ===== 10 · The verdict · the closing folded in · Georgia ===== -->
   <section class="chapter wide" id="clock" data-chapter="clock">
@@ -221,12 +225,12 @@
 <script src="js/ch-day.js"></script>       <!-- Mariah -->
 <script src="js/ch-ladder.js"></script>    <!-- Mariah · the answer -->
 <script src="js/ch-moved.js"></script>     <!-- Chloe -->
-<script src="js/ch-parents.js"></script>   <!-- Chloe -->
+<script src="js/ch-friends.js"></script>   <!-- the empty chair -->
+<script src="js/ch-who.js"></script>       <!-- who we spend time with -->
 <script src="js/ch-file.js"></script>      <!-- Chloe -->
 <script src="js/world.js"></script>        <!-- Georgia -->
 <script src="js/clock.js"></script>        <!-- Georgia -->
 <script src="js/balance.js"></script>      <!-- Georgia -->
-<script src="js/lineup.js"></script>       <!-- Georgia -->
 <script>story.start();</script>
 </body>
 </html>

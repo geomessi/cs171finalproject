@@ -170,7 +170,7 @@
       });
     out = c.append('output').attr('for', 'balance-year').attr('class', 'balance-out');
     // Testing: "So what am I doing here? What am I doing here?" — say it, where the chart is.
-    story.howto(el, 'Drag the slider to move through the years. The lineup and the verdict below are on the same year, so they move with it.');
+    story.howto(el, 'Drag the slider to move through the years. The verdict below is on the same year, so it moves with it.');
     d3.select(el).append('p').attr('class', 'balance-note')
       .text('Each figure is about 1/24 of waking time. Tilt and figures are proportional to the hours. BLS American Time Use Survey, "who with" data; no 2020 estimates.');
 
