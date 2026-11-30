@@ -5,6 +5,8 @@
   const format = v => d3.format('.1f')(v).replace(/\.0$/, '');
   const state = { step: 0, year: null, inspectAge: '020' };
   const HOWTO = 'Hover or tap a line to read a year. Keyboard: focus the chart, then ← / →.';
+  // TOP leaves room above the plot for the 2003–04 label, so it never runs into the min/day unit.
+  const TOP = 48;
   let root, plot, svg, clip, gap, bridges, paths, labels, endpoints, cursor, input, summary, inspection, x, y, height;
   const average = (age, years) => story.avg(story.series(age, '600024'), years);
   const primary = () => state.step === 3 ? story.you : '020';
@@ -20,7 +22,7 @@
     const value = year == null ? null : story.series(age, '600024')[story.data.years.indexOf(year)];
     cursor.attr('display', year == null ? 'none' : null);
     if (year != null) {
-      cursor.select('line').attr('x1', x(year)).attr('x2', x(year)).attr('y1', 22).attr('y2', height - 38);
+      cursor.select('line').attr('x1', x(year)).attr('x2', x(year)).attr('y1', TOP).attr('y2', height - 38);
       cursor.select('circle').attr('display', value == null ? 'none' : null)
         .attr('cx', x(year)).attr('cy', value == null ? 0 : y(value)).style('fill', color(age));
     }
@@ -37,7 +39,7 @@
     height = Math.max(220, plot.clientHeight);
     const left = 38, right = width < 450 ? 88 : 104, bottom = height - 38;
     x = d3.scaleLinear().domain([2003,2025]).range([left, width - right]);
-    y = d3.scaleLinear().domain([0,70]).range([bottom,22]);
+    y = d3.scaleLinear().domain([0,70]).range([bottom,TOP]);
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     const ticks = width < 450 ? [2003,2010,2017,2025] : [2003,2008,2013,2018,2025];
     svg.select('.drop-x').attr('transform', `translate(0,${bottom})`)
@@ -59,7 +61,7 @@
       .style('opacity', age => state.step === 1 && age !== '020' ? 0 : age === primary() ? 1 : 0.55);
     paths.selectAll('path').filter(age => age === primary()).raise();
     // 2020: BLS published nothing. Mark the gap and bridge each visible line across it.
-    story.gapMark(gap, x, 22, bottom);
+    story.gapMark(gap, x, TOP, bottom);
     const i2019 = story.data.years.indexOf(2019), i2021 = story.data.years.indexOf(2021);
     story.gapBridge(bridges, x, (state.step >= 1 ? visibleAges() : []).map(a => {
       const s = story.series(a, '600024');
@@ -85,7 +87,7 @@
     const i = story.data.years.indexOf(state.step === 0 ? 2003 : 2025), lx = state.step === 0 ? x(2004) + 6 : x(2025);
     const labData = visibleAges().filter(a => !(state.step === 0 && a === '020')).map(a =>   // pink's own label would sit on its 61.2 label
        ({age:a, actualY:y(story.series(a,'600024')[i])})).sort((a,b) => a.actualY-b.actualY);
-    labData.forEach((d,i) => { d.labelY = Math.max(d.actualY, i ? labData[i-1].labelY+19 : 22); });
+    labData.forEach((d,i) => { d.labelY = Math.max(d.actualY, i ? labData[i-1].labelY+19 : TOP); });
     for (let i=labData.length-1; i>=0; i--) labData[i].labelY = Math.min(labData[i].labelY, i===labData.length-1 ? bottom-5 : labData[i+1].labelY-19);
     const lab = labels.selectAll('g').data(labData,d => d.age).join(enter => {
       const g=enter.append('g'); g.append('path'); g.append('text'); return g;
@@ -96,7 +98,7 @@
       .text(d => `${state.step===3 && d.age===story.you ? 'You · ':''}${story.ageName(d.age)}`);
     summary.textContent = state.step===0 ? `${format(start)} min/day for ages 20–24 in 2003–04.`
       : `Ages ${story.ageName(age)}: ${format(start)} → ${format(end)} min/day. Down ${format(start-end)} min (${Math.round((start-end)/start*100)}%).`;
-    input.attr('x',left).attr('y',20).attr('width',x(2025)-left).attr('height',bottom-20)
+    input.attr('x',left).attr('y',TOP-2).attr('width',x(2025)-left).attr('height',bottom-TOP+2)
       .attr('aria-valuemax',state.step===0 ? 2004:2025)
       .attr('aria-label',`Inspect annual socializing for ages ${story.ageName(state.step>=2 ? story.you:'020')}`);
     root.dataset.step=state.step; drawInspection();
@@ -104,7 +106,7 @@
   story.chapter('drop', {
     init(el) {
       root=document.createElement('div'); root.className='opening-panel opening-drop';
-      root.innerHTML=`<p class="opening-heading">Daily socializing, by age</p><p class="opening-summary"></p>
+      root.innerHTML=`<p class="opening-heading">Socializing fell for every age group, most for 20–24</p><p class="opening-summary"></p>
         <div class="opening-plot"></div><p class="opening-inspection"></p>
         <p class="opening-caption">Lines: annual averages. Endpoint dots: two-year averages.</p>`;
       el.append(root); plot=root.querySelector('.opening-plot'); summary=root.querySelector('.opening-summary'); inspection=root.querySelector('.opening-inspection');

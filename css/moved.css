@@ -145,15 +145,18 @@
 .games-note { color: var(--ink); font: 13px/1.5 var(--body); border-left: 2px solid var(--muted); padding-left: 10px; transition: opacity var(--med) var(--ease-melt); }
 
 /* Clue 3 · who-with slope. Friends is the story line; spouse and coworkers light up on step 1. */
-.who-line { stroke: var(--faint); stroke-width: 2; transition: stroke var(--med), stroke-width var(--med); }
-.who-line.is-lit { stroke: var(--muted); stroke-width: 2.5; }
-.who-line.who-friends.is-lit { stroke: var(--ink); stroke-width: 3; }
-.who-end circle { fill: var(--faint); stroke: var(--bg); stroke-width: 1.5; }
-.who-end.is-lit circle { fill: var(--muted); }
-.who-end.is-lit[data-line="friends"] circle { fill: var(--ink); }
-.who-panel .who-end text { font-size: 11px; fill: var(--faint); }
-.who-panel .who-end.is-lit text { fill: var(--muted); }
-.who-panel .who-end.is-lit[data-line="friends"] text { fill: var(--ink); font-weight: 500; }
+/* Each companion gets its own hue (nominal categories), labels in the same hue at >= 4.5:1. */
+.who-panel { --w: var(--muted); }
+.who-line { stroke: var(--w); stroke-width: 2; opacity: .85; transition: stroke-width var(--med); }
+.who-line.who-friends { stroke-width: 3; opacity: 1; }
+.who-end circle { fill: var(--w); stroke: var(--bg); stroke-width: 1.5; }
+.who-panel .who-end text { font-size: 11px; fill: var(--w); }
+.who-panel .who-end[data-line="friends"] text { font-weight: 500; }
+.who-spouse, .who-end[data-line="spouse"] { --w: var(--c-w-spouse); }
+.who-work, .who-end[data-line="work"] { --w: var(--c-w-work); }
+.who-kids, .who-end[data-line="kids"] { --w: var(--c-w-kids); }
+.who-family, .who-end[data-line="family"] { --w: var(--c-w-family); }
+.who-friends, .who-end[data-line="friends"] { --w: var(--ink); }
 
 @media (max-width: 820px) {
   #games .viz, #who .viz { min-height: 440px; }

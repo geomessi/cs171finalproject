@@ -14,12 +14,13 @@
 (function () {
   const BAND = { '000': ['000', 'all ages', 'Americans'], '020': ['020', '20–24', '20–24-year-olds'], '031': ['031', '25–34', '25–34-year-olds'], '038': ['038', '35–44', '35–44-year-olds'], '042': ['042', '45–54', '45–54-year-olds'], '049': ['049', '55–64', '55–64-year-olds'], '065': ['113', '65–74', '65–74-year-olds'] };
   const F = 24;                       // weights shared between the pans
+  const TAG_HALF = 80;               // half-width of the value tags, sized for 13px labels
   const W = 600, H = 560, PX = 300, PY = 168, ARM = 214, DROP = 150, GROUND = 478;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hm = m => `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m`;
   const words = ['No one', 'One person', 'Two people', 'Three people', 'Four people', 'Five people', 'Six people', 'Seven people', 'Eight people'];
 
-  let svg, beam, panL, panR, tagL, tagR, stringsL, stringsR, yearText, bandText, slider, out;
+  let svg, heading, beam, panL, panR, tagL, tagR, stringsL, stringsR, yearText, bandText, slider, out;
   let age = '020', theta = 0, mode = { kind: 'period', years: [2010, 2011] };
 
   function minutes(years) {
@@ -54,7 +55,7 @@
     [[panL, stringsL, tagL, ends[0]], [panR, stringsR, tagR, ends[1]]].forEach(([pan, strings, tag, [ex, ey]]) => {
       pan.attr('transform', `translate(${ex},${ey + DROP})`);
       strings.attr('d', `M${ex},${ey} L${ex - 86},${ey + DROP - 4} M${ex},${ey} L${ex + 86},${ey + DROP - 4} M${ex},${ey} L${ex},${ey + DROP - 10}`);
-      tag.attr('transform', `translate(${ex},${ey - 54})`);
+      tag.attr('transform', `translate(${Math.max(TAG_HALF, Math.min(W - TAG_HALF, ex))},${ey - 58})`);   // kept inside the frame
     });
   }
 
@@ -97,10 +98,16 @@
     document.querySelectorAll('[data-balance-band]').forEach(n => { n.textContent = b[2]; });
     const moved = counts(minutes([2010, 2011])).nO - counts(minutes([2024, 2025])).nO;
     document.querySelectorAll('[data-balance-moved]').forEach(n => { n.textContent = moved > 0 ? (words[moved] || `${moved} people`) : 'No one'; });
+    // A title that states the finding for the age group shown (§7: finding, not only topic).
+    if (heading) {
+      const a0 = minutes([2010, 2011]).A, a1 = minutes([2024, 2025]).A;
+      heading.text(`Time alone ${a1 >= a0 ? 'rose' : 'fell'} from ${hm(a0)} to ${hm(a1)} a day, 2010–11 to 2024–25`);
+    }
   }
 
   function build(el) {
     el.classList.add('balance-viz');
+    heading = d3.select(el).append('p').attr('class', 'balance-heading');
     svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
       .attr('aria-label', 'Balance scale: waking hours spent with other people versus alone');
     const defs = svg.append('defs');
@@ -139,10 +146,10 @@
 
     function makeTag(title) {
       const t = scene.append('g').attr('class', 'bp-tag');
-      t.append('rect').attr('x', -66).attr('y', -34).attr('width', 132).attr('height', 62).attr('rx', 10);
-      t.append('text').attr('class', 'bt-title').attr('y', -17).text(title);
-      t.append('text').attr('class', 'bt-value').attr('y', 6);
-      t.append('text').attr('class', 'bt-share').attr('y', 21);
+      t.append('rect').attr('x', -TAG_HALF).attr('y', -40).attr('width', 2 * TAG_HALF).attr('height', 76).attr('rx', 10);
+      t.append('text').attr('class', 'bt-title').attr('y', -19).text(title);
+      t.append('text').attr('class', 'bt-value').attr('y', 7);
+      t.append('text').attr('class', 'bt-share').attr('y', 27);
       return t;
     }
     tagL = makeTag('WITH OTHERS'); tagR = makeTag('ALONE');
@@ -160,7 +167,7 @@
       });
     out = c.append('output').attr('for', 'balance-year').attr('class', 'balance-out');
     // Testing: "So what am I doing here? What am I doing here?" — say it, where the chart is.
-    story.howto(el, 'Drag the slider to move through the years. The verdict below is on the same year, so it moves with it.');
+    story.howto(el, 'Drag the slider to move through the years. The verdict clock, further down the page, follows the same year.');
     d3.select(el).append('p').attr('class', 'balance-note')
       .text('Each weight is about 1/24 of waking time.');
 

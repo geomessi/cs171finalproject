@@ -31,8 +31,15 @@
   --c-tv: #4F4588;
   --c-leis: #6F63B8;
   --c-other: #343741;
-  --c-less: var(--c-social);  /* diverging: time lost */
+  --c-less: #E9765F;          /* diverging: time lost. Not pink: pink means socializing only */
   --c-more: #8FD8CB;          /* diverging: time gained */
+
+  /* Who-with companions (the "who we spend time with" chart): one distinct hue per category,
+     similar lightness so none reads as ranked. Friends, the focal line, is --ink. */
+  --c-w-spouse: #B39DFF;
+  --c-w-work: #E3C25B;
+  --c-w-kids: #93CF6B;
+  --c-w-family: #62C6E8;
 
   /* Type */
   --display: "Fraunces", Georgia, "Times New Roman", serif;

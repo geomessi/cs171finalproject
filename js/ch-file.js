@@ -168,9 +168,11 @@
     const line = d3.line().defined(d => d[1] != null).x(d => p.x(d[0])).y(d => y(d[1]));
     const pts = s => years.filter(yr => yr >= WHO_FIRST).map(yr => [yr, s[years.indexOf(yr)]]);
     p.pathA.attr('d', line(pts(alone))); p.pathO.attr('d', line(pts(others)));
-    const [tp, np] = r1 - lo >= 1 ? periods(lo) : [[lo], [r1]];
-    const a0 = avg(alone, tp), a1 = avg(alone, np);
-    p.readout.innerHTML = a0 == null || a1 == null ? 'No estimate for this range.'
+    // A range that ends by 2010 leaves one "who with" year or none: there's nothing to compare.
+    const [tp, np] = r1 - lo >= 1 ? periods(lo) : [null, null];
+    const a0 = tp && avg(alone, tp), a1 = np && avg(alone, np);
+    p.readout.innerHTML = !tp ? 'No comparison: "who with" data starts in 2010. Pick a range that ends after 2010.'
+      : a0 == null || a1 == null ? 'No estimate for this range.'
       : `Alone <b>${hm(a0)}</b> in ${label(tp)} → <b>${hm(a1)}</b> in ${label(np)}`;
     p.note.textContent = [state.range[0] < WHO_FIRST ? '"Who with" data starts in 2010.' : '', g.whoNote || '',
       state.day !== '00' ? 'BLS publishes this by day type only for all ages, so it shows all days.' : ''].filter(Boolean).join(' ');

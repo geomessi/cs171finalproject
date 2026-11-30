@@ -23,7 +23,7 @@
   ];
   const N = 20;                      // figures per row: each row starts at its own 2010 level
   const BASE = [2010, 2011], NOW = [2024, 2025];
-  const W = 940, ROW_H = 96, PAD_T = 66, LABEL_W = 268, FIG_W = 25;
+  const W = 940, ROW_H = 96, PAD_T = 88, LABEL_W = 268, FIG_W = 25;
   const H = PAD_T + RUNGS.length * ROW_H + 34;
 
   let svg, rows = [], yearText, slider, playBtn, out, timer = null, year = 2010, built = false, focus = -1;
@@ -54,9 +54,9 @@
     svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
 
     yearText = svg.append('text').attr('class', 'ld-year year-big').attr('x', W - 6).attr('y', 38).attr('text-anchor', 'end');
-    svg.append('text').attr('class', 'ld-head-left').attr('x', 0).attr('y', 24)
+    svg.append('text').attr('class', 'ld-head-left').attr('x', 0).attr('y', 26)
       .text('HOW MUCH OF A DECISION IT TAKES TO SEE THEM');
-    svg.append('text').attr('class', 'ld-head-left').attr('x', 0).attr('y', 42).attr('opacity', .72)
+    svg.append('text').attr('class', 'ld-head-left ld-head-sub').attr('x', 0).attr('y', 54)
       .text('Each row starts at its own 2010–11 level · one figure ≈ 5% of that row');
 
     // the arrow down the left edge: less choosing at the top, more at the bottom
@@ -145,7 +145,7 @@
       if (!built) return;
       if (n === 0) { stop(); focus = -1; render(2010); }
       else if (n >= 1 && n <= 5) { stop(); focus = n - 1; render(2024); }   // one rung at a time, at the end state
-      else if (n === 6) { focus = -1; if (dir === 'down') play(); else render(year); }
+      else if (n === 6) { stop(); focus = -1; render(2024); }   // the main message: hold the full comparison on screen
     },
   });
 })();
