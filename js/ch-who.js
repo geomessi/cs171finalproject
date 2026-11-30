@@ -30,7 +30,9 @@
     if (!root) return;
     const width = Math.max(260, plot.clientWidth), height = Math.max(240, plot.clientHeight);
     const narrow = width < 450;
-    const left = 40, right = narrow ? 96 : 176, top = 24, bottom = height - 26;
+    // The left gutter holds two columns: the 2010–11 start values (in each line's hue) next to the
+    // plot, and the grey axis ticks further out, so start values never sit on top of the lines.
+    const left = 72, right = narrow ? 96 : 176, top = 24, bottom = height - 26;
     svg.attr('viewBox', `0 0 ${width} ${height}`);
     const years = story.data.years.filter(y => y >= 2010);
     const x = d3.scaleLinear().domain([2010, 2025]).range([left, width - right]);
@@ -42,9 +44,9 @@
       .call(d3.axisBottom(x).tickValues(narrow ? [2010, 2015, 2020, 2025] : [2010, 2013, 2016, 2019, 2022, 2025]).tickFormat(d3.format('d')).tickSize(0).tickPadding(8))
       .call(g => g.select('.domain').remove());
     yAxis.attr('transform', `translate(${left},0)`)
-      .call(d3.axisLeft(y).tickValues([0, 60, 120, 180]).tickSize(0).tickPadding(8))
+      .call(d3.axisLeft(y).tickValues([0, 60, 120, 180]).tickSize(0).tickPadding(40))
       .call(g => g.select('.domain').remove());
-    svg.select('.who-unit').attr('x', left).attr('y', top - 10).text('waking min/day with…, all ages');
+    svg.select('.who-unit').attr('x', left - 40).attr('y', top - 10).text('waking min/day with…, all ages');
     svg.select('.who-gap').attr('x', x(2020)).attr('y', bottom - 8).attr('text-anchor', 'middle').text('2020: no survey');
 
     const line = d3.line().defined(d => d[1] != null).x(d => x(d[0])).y(d => y(d[1]));
@@ -76,10 +78,10 @@
     label.select('.a').attr('cx', x(2010.5)).attr('cy', p => y(p.d.a));
     label.select('.b').attr('cx', x(2024.5)).attr('cy', p => y(p.d.b));
     // Start labels: nudged apart the same way
-    const starts = ends.map(d => ({ id: d.id, y: y(d.a) - 7 })).sort((p, q) => p.y - q.y);
+    const starts = ends.map(d => ({ id: d.id, y: y(d.a) + 4 })).sort((p, q) => p.y - q.y);
     starts.forEach((p, i) => { if (i && p.y - starts[i - 1].y < 13) p.y = starts[i - 1].y + 13; });
     const startY = Object.fromEntries(starts.map(p => [p.id, p.y]));
-    label.select('.start').attr('x', x(2010.5) + 7).attr('y', p => startY[p.d.id]).text(p => Math.round(p.d.a));
+    label.select('.start').attr('x', left - 6).attr('text-anchor', 'end').attr('y', p => startY[p.d.id]).text(p => Math.round(p.d.a));
     label.select('.name').attr('x', x(2025) + 8).attr('y', p => p.y + 4)
       .text(p => `${narrow ? p.d.name.split(' ')[0] : p.d.name} ${Math.round(p.d.b)}`);
 
@@ -92,7 +94,7 @@
     init(el) {
       root = document.createElement('div');
       root.className = 'who-panel';
-      root.innerHTML = `<p class="who-heading">Who we spend waking time with <span class="chart-tag">All ages 15+</span></p>
+      root.innerHTML = `<p class="who-heading">Time with friends halved; time with a partner didn't move <span class="chart-tag">All ages 15+</span></p>
         <p class="who-summary"></p>
         <div class="who-plot"></div>
         <p class="who-caption">American Time Use Survey, BLS. Waking minutes a day in the company of each group, from 2010 ("who with" data starts then). Groups overlap, so the lines don't add up. Numbers at the ends average two survey years. No estimates exist for 2020.</p>`;

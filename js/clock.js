@@ -232,6 +232,8 @@
     el.innerHTML = `
       <div class="wc-panel">
         <div class="wc-top"><span class="wc-year" id="wc-year">2003</span><span class="wc-age" data-you-label>20–24-year-olds</span></div>
+        <figure class="wc-flat"><svg viewBox="-60 -60 120 120" aria-hidden="true"></svg>
+          <figcaption>The same day, face-on. The 3D clock is seen at an angle, which stretches the wedges nearest you, so read sizes here.</figcaption></figure>
         <dl class="wc-stats">
           <div><dt>Socializing</dt><dd class="soc" id="wc-soc">–</dd></div>
           <div><dt>Lost since 2003–04</dt><dd class="soc" id="wc-lost">–</dd></div>
@@ -242,13 +244,30 @@
           <input type="range" id="clock-year" min="2003" max="2025" step="1" value="2003" aria-label="Year">
         </div>
         <p class="chart-howto">Press play, or drag the slider. The scale above is on the same year.</p>
-        <p class="clock-note">The clock is one average day: each wedge's angle is exact, and the glowing one is socializing. Drips grow with the minutes lost. Figures walking alone match the share of waking time spent alone (BLS "who with" data, from 2010). No 2020 estimates.</p>
+        <p class="clock-note">The clock is one average day, and the glowing wedge is socializing. Drips grow with the minutes lost. Figures walking alone match the share of waking time spent alone (BLS "who with" data, from 2010). No 2020 estimates.</p>
       </div>`;
     const q = s => el.querySelector(s);
     let timer = null;
     const fmt = m => (m >= 60 ? `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m` : `${Math.round(m)} min`);
+    // The flat clock: exact angles (minutes / 1,440 × 360°), socializing pink, everything else at dusk.
+    const flat = d3.select(q('.wc-flat svg'));
+    const flatArc = d3.arc().innerRadius(26).outerRadius(56);
+    const flatPie = d3.pie().sort(null).value(d => d.min);
+    function drawFlat(y) {
+      const i = story.data.years.indexOf(y);
+      const parts = story.DAY_PARTS.map(code => ({ code, min: story.series(story.you, code)?.[i] }));
+      if (parts.some(p => p.min == null)) return;
+      const arcs = flatPie(parts);
+      const s = arcs.find(d => d.data.code === SOCIAL);
+      const turn = Math.PI - (s.startAngle + s.endAngle) / 2;   // socializing at the bottom, as on the 3D clock
+      arcs.forEach(d => { d.startAngle += turn; d.endAngle += turn; });
+      flat.selectAll('path').data(arcs, d => d.data.code).join('path')
+        .attr('d', flatArc).attr('stroke', 'var(--bg)').attr('stroke-width', 0.6)
+        .style('fill', d => (d.data.code === SOCIAL ? 'var(--c-social)' : `color-mix(in srgb, ${story.color(d.data.code)} 52%, var(--bg))`));
+    }
     function show(y) {
       world.setYear(y);
+      drawFlat(y);
       const r = world.readout();
       q('#wc-year').textContent = y;
       q('#clock-year').value = y;
@@ -302,12 +321,12 @@
       if (useWorld()) {
         if (n === 0) { main.stop(); main.show(2003); }
         if (n === 1 && dir === 'down') main.play();
-        if (n === 2 && world.year < 2025) { main.stop(); main.show(2025); }
+        if (n >= 2 && world.year < 2025) { main.stop(); main.show(2025); }   // the verdict and after: hold the end state
         return;
       }
       if (n === 0) { main.stop(); main.render(2003, { t: 400 }); }
       if (n === 1 && dir === 'down') main.play();
-      if (n === 2 && main.year < 2025) { main.stop(); main.render(2025, { t: 600, drip: true }); }
+      if (n >= 2 && main.year < 2025) { main.stop(); main.render(2025, { t: 600, drip: true }); }
     },
     age(code) { if (!useWorld()) main?.setAge(code); },
     // Another chapter moved the shared year (the lineup or the scale).
