@@ -170,6 +170,14 @@
     document.querySelectorAll('[data-age-picker]').forEach(s => { if (s.value !== code) s.value = code; });
     Object.values(chapters).forEach(h => h.age && h.age(code));
   }
+  // Hide the top bar's title while the hero's own title is on screen, so it isn't shown twice.
+  const heroTitle = document.querySelector('.hero h1');
+  if (heroTitle && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('hero-title-visible');
+    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('hero-title-visible', e.isIntersecting))
+      .observe(heroTitle);
+  }
+
   document.querySelectorAll('[data-age-picker]').forEach(s => {
     s.addEventListener('change', e => setAge(e.target.value));
   });

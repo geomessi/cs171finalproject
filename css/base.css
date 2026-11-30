@@ -59,6 +59,9 @@ h2 { font-size: clamp(26px, 3.4vw, 38px); }
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
   padding: 10px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .brand { font-family: var(--display); font-size: 18px; color: var(--ink); text-decoration: none; }
+/* While the hero title is on screen, the bar's copy of it would repeat it. */
+.brand { transition: opacity .3s; }
+.hero-title-visible .brand { opacity: 0; pointer-events: none; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
 .topbar nav a { color: var(--muted); text-decoration: none; }
 .topbar nav a:hover { color: var(--ink); }
